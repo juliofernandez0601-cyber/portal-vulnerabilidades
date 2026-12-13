@@ -1,0 +1,42 @@
+name: Actualizar informe diario
+
+on:
+  schedule:
+    # 10:57 UTC = 6:57 a. m. en Santo Domingo
+    - cron: '57 10 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Descargar datos oficiales y generar el informe
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: node scripts/actualizar.mjs
+
+      - name: Guardar el informe en el repositorio
+        run: |
+          git config user.name "portal-bot"
+          git config user.email "portal-bot@users.noreply.github.com"
+          git add site/data
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Informe del $(TZ=America/Santo_Domingo date +%F)"
+            git push
+          fi
