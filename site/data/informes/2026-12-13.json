@@ -1,0 +1,403 @@
+{
+ "date": "2026-12-13",
+ "summary": "Hoy se confirmaron 3 vulnerabilidades críticas o altas en tus tecnologías: 0 críticas y 3 altas. Ninguna de las nuevas aparece todavía como explotada. La más importante es CVE-2026-9020 en Simple User Registration (plugin de WordPress) (CVSS 8.8). Además, CISA añadió 2 vulnerabilidades explotadas en los últimos días: revisa la sección urgente.",
+ "urgent": [
+  {
+   "cve": "CVE-2026-147577",
+   "product": "Fortinet FortiAnalyzer and FortiManager",
+   "note": "Añadida al catálogo de CISA el 2026-12-10 porque ya se usa en ataques. Sigue la acción requerida por CISA.",
+   "sources": [
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-105519",
+   "product": "Microsoft Windows",
+   "note": "Añadida al catálogo de CISA el 2026-12-10 porque ya se usa en ataques. Sigue la acción requerida por CISA.",
+   "sources": [
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "tech": "Windows",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "Linux",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "WordPress",
+   "items": [
+    {
+     "cve": "CVE-2026-9020",
+     "product": "Simple User Registration (plugin de WordPress)",
+     "versions": "Hasta la 6.8 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 6.8; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Simple User Registration plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 6.8 This is due to a missing role validation on the wp_field array before it is passed to wp_insert_user() in WPR_Register::create_user(), allowing the attacker-supplied 'role' key to be accepted without restriction. This makes it possible for unauthenticated attackers to register accounts with arbitrary roles, including administrator, leading to full site compromise.",
+     "published": "2026-12-12T13:19:01.040",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9020"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-registration/tags/6.8/inc/classes/class.register.php#L49"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-registration/tags/6.8/inc/hooks.php#L30"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-registration/tags/6.8/wp-registration.php#L128"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/changeset/3625356/wp-registration/trunk/inc/classes/class.register.php"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-121654",
+     "product": "Complianz | GDPR/CCPA Cookie Consent (plugin de WordPress)",
+     "versions": "Hasta la 7.5.8 incluida",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 7.5.8; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Complianz | GDPR/CCPA Cookie Consent plugin for WordPress is vulnerable to unauthenticated Arbitrary File Read in versions up to, and including, 7.5.8 The cookie-blocker output filter scans rendered HTML for images with a regex but allows '|' as a quote delimiter. An unauthenticated user can submit a comment whose author name carries a pipe-quoted carrier URL. When the captured URL contains a google-maps service marker and the unanchored substring maps.googleapis.com/maps/api/staticmap, cmplz_download_to_site() fetches the attacker's server bytes server-side (no MIME check) and cmplz_create_webp() hands them to wp_get_image_editor()->save(image/webp). On an ImageMagick-6 stack with the SVG coder enabled, Imagick decodes the attacker SVG by magic bytes and its <image xlink:href=\"text:/path\"> renders the named local file's text into a web-served .webp, which the unauthenticated attacker then fetches and reads/OCRs. This allows an attacker to read arbitrary files on the server.",
+     "published": "2026-12-12T13:18:57.777",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121654"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/complianz-gdpr/tags/7.5.6/class-cookie-blocker.php#L539"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/complianz-gdpr/tags/7.5.6/functions.php#L1840"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/complianz-gdpr/tags/7.5.6/functions.php#L1937"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/complianz-gdpr/tags/7.5.6/integrations/services/google-maps.php#L36"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-132253",
+     "product": "wpDataTables – WordPress Data Table, Dynamic Tables & Table Charts Plugin (plugin de WordPress)",
+     "versions": "Hasta la 6.6.1.2 incluida",
+     "severity": "Alta",
+     "cvss": 7.5,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 6.6.1.2; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The wpDataTables – WordPress Data Table, Dynamic Tables & Table Charts Plugin plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 6.6.1.2 via the excelBasedConstruct function. This is due to missing file extension and content-type validation on the attacker-supplied source URL, combined with an unconditional file_put_contents write before the reader validates the response body. This makes it possible for authenticated attackers, with subscriber-level access and above, to upload files that may be executable, which makes remote code execution possible. Exploitation requires that an administrator has used the plugin's built-in Permissions screen to delegate the edit_tables or create_tables capability to a lower-privileged role such as Subscriber.",
+     "published": "2026-12-12T13:18:58.007",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132253"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wpdatatables/tags/6.6.1.2/controllers/wdt_admin_ajax_actions.php#L103"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wpdatatables/tags/6.6.1.2/controllers/wdt_admin_ajax_actions.php#L106"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wpdatatables/tags/6.6.1.2/source/class.wdtconfigcontroller.php#L708"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wpdatatables/tags/6.6.1.2/source/class.wpdatatable.php#L1800"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tech": "Otros",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  }
+ ],
+ "rd": {
+  "alertas": [
+   {
+    "title": "Explotación de Vulnerabilidad Crítica en React Server Components",
+    "date": "2025-12-23",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-critica-en-react-server-components/",
+    "summary": "Sistemas Afectados React Server Components: Versiones 19.0.0, 19.1.0, 19.1.1 y 19.2.0 paquetes (react-server-dom-webpack,react-server-dom-parcel,react-server-dom-turbopack) Next.js: Versiones 14.3.0-canary.77, 15.x y 16.x Descripción […]",
+    "cves": [
+     "CVE-2025-55182",
+     "CVE-2025-66478"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Explotacion de Vulnerabilidad de Dia Cero en FortiGate",
+    "date": "2025-01-17",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-de-dia-cero-en-fortigate/",
+    "summary": "Sistemas Afectados FortiOS: Versiones 7.0.0 a 7.0.6 y Versiones 7.2.0 a 7.2.1 FortiProxi: Versiones 7.0.0 a 7.0.6 o Versión 7.2.0 […]",
+    "cves": [
+     "CVE-2022-40684"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en productos de Cisco",
+    "date": "2024-01-26",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-productos-de-cisco/",
+    "summary": "Sistemas Afectados Unified Communications Manager (Unified CM) (CSCwd64245) Unified Communications Manager IM & Presence Service (Unified CM IM&P) (CSCwd64276) Unified […]",
+    "cves": [
+     "CVE-2024-20253"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos NetScaler",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-netscaler/",
+    "summary": "Sistemas Afectados NetScaler ADC y NetScaler Gateway 14.1 anteriores a 14.1-12.35 NetScaler ADC y NetScaler Gateway 13.1 anteriores a 13.1-51.15 […]",
+    "cves": [
+     "CVE-2023-6549",
+     "CVE-2023-6548"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en Microsoft SharePoint",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-microsoft-sharepoint/",
+    "summary": "Sistemas Afectados Microsoft SharePoint Server 2019 Descripción Recientemente el equipo de soporte Microsoft ha hecho público la identificación de una […]",
+    "cves": [
+     "CVE-2023-29357"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos Ivanti",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-ivanti/",
+    "summary": "Sistemas Afectados Ivanti ICS 9.x, 22.x e Ivanti Policy Secure Ivanti Connect Secure (9.x, 22.x) e Ivanti Policy Secure Descripción […]",
+    "cves": [
+     "CVE-2023-46805",
+     "CVE-2024-21887"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para enero 2024",
+    "date": "2024-01-17",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Unified Extensible Firmware Interface Windows Themes Windows Online Certificate Status Protocol (OCSP) SnapIn Windows TCP/IP Windows Collaborative Translation Framework […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad alta en Synology Router Manager",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/vulnerabilidad-alta-en-synology-router-manager/",
+    "summary": "Sistemas Afectados Synology Router Manager (SRM) versión 1.3 Synology Router Manager (SRM) versión 1.2 Descripción Recientemente el equipo de soporte […]",
+    "cves": [
+     "CVE-2023-0142"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad en Android para enero 2024",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-en-android-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Android Open Source Project (AOSP) en sus versiones 11, 12, 12L, 13 y 14 Componentes de Google Play, Arm, […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE Cero-Click en Microsoft Windows",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-cero-click-en-microsoft-windows/",
+    "summary": "Sistemas Afectados Microsoft Windows 10.1507 excepto 10.0.10240.20345 Microsoft Windows 10.1607 excepto 10.0.14393.6529 Microsoft Windows 10.1809 excepto 10.0.17763.5206 Microsoft Windows 10.21h2 […]",
+    "cves": [
+     "CVE-2023-35628"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para diciembre 2023",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-diciembre-2023/",
+    "summary": "SISTEMAS AFECTADOS Azure Connected Machine Agent Azure Machine Learning Microsoft Bluetooth Driver Microsoft Dynamics Microsoft Edge (Chromium-based) Microsoft Office Outlook Microsoft […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE en WordPress",
+    "date": "2023-12-08",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-en-wordpress/",
+    "summary": "Sistemas Afectados Versiones de WordPress 6.4.0 a 6.4.1 Descripción El equipo de WordPress Wordfence lanzó la versión 6.4.2 para su […]",
+    "cves": [],
+    "nueva": false
+   }
+  ],
+  "noticias": [
+   {
+    "title": "El CNCS presente en el Congreso Internacional de Educación APRENDO 2026",
+    "date": "2026-11-20",
+    "url": "https://cncs.gob.do/el-cncs-presente-en-el-congreso-internacional-de-educacion-aprendo-2026/",
+    "summary": "Desde el Centro Nacional de Ciberseguridad (CNCS), dependencia de la Dirección Nacional de Inteligencia (DNI), participamos en el Congreso Internacional […]"
+   },
+   {
+    "title": "República Dominicana inaugura CyberWeek@LAC4 2026 para fortalecer la cooperación regional en ciberseguridad",
+    "date": "2026-11-18",
+    "url": "https://cncs.gob.do/republica-dominicana-inaugura-cyberweeklac4-2026-para-fortalecer-la-cooperacion-regional-en-ciberseguridad/",
+    "summary": "Santo Domingo, República Dominicana, 17 de noviembre de 2026. La quinta edición de CyberWeek@LAC4 se inauguró en Santo Domingo bajo […]"
+   },
+   {
+    "title": "Centro Nacional de Ciberseguridad participa en el Séptimo Taller del Programa de Desarrollo de Capacidades Regulatorias en Chile",
+    "date": "2026-11-17",
+    "url": "https://cncs.gob.do/centro-nacional-de-ciberseguridad-participa-en-el-septimo-taller-del-programa-de-desarrollo-de-capacidades-regulatorias-en-chile/",
+    "summary": "Coquimbo, Chile. – El Centro Nacional de Ciberseguridad (CNCS), organismo adscrito a la Dirección Nacional de Inteligencia de la República […]"
+   },
+   {
+    "title": "CNCS fortalece capacidades en PHOENIX ante los nuevos desafíos de ciberseguridad e Inteligencia Artificial",
+    "date": "2026-11-10",
+    "url": "https://cncs.gob.do/cncs-fortalece-capacidades-en-phoenix-ante-los-nuevos-desafios-de-ciberseguridad-e-inteligencia-artificial/",
+    "summary": "Santo Domingo, R.D. — El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), desarrolló de […]"
+   },
+   {
+    "title": "República Dominicana y Chile suscriben acuerdo de cooperación para fortalecer la ciberseguridad",
+    "date": "2026-11-07",
+    "url": "https://cncs.gob.do/republica-dominicana-y-chile-suscriben-acuerdo-de-cooperacion-para-fortalecer-la-ciberseguridad/",
+    "summary": "El memorando establece mecanismos de colaboración para el intercambio de información, la cooperación técnica, la capacitación y el fortalecimiento de […]"
+   },
+   {
+    "title": "De la conciencia a la acción: Supérate fortalece su cultura de ciberseguridad junto al CNCS",
+    "date": "2026-11-05",
+    "url": "https://cncs.gob.do/de-la-conciencia-a-la-accion-superate-fortalece-su-cultura-de-ciberseguridad-junto-al-cncs/",
+    "summary": "Santo Domingo, R.D. — El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   }
+  ],
+  "prensa": [
+   {
+    "title": "Trump otorgó 90 días a agencias federales de EE.UU. para evaluar riesgos de ciberseguridad",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZmpDQVhDSWRJbFdEaVhXRGRuc1Z6VC1fZS1zcWwyZUowSEtDOXAtMjBFeF92YktMN01qOTVoWDJFeGs0ZnRiTTBPRzRtcExDVjR1cU9ydURYSEVMX3RwUnVYakxzM0g3T3ZSZlhJTnhUNUlhTkZIXzVZZm5OMzNsMUhmZFdfeW9nWko4?oc=5",
+    "source": "N Digital",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "Especialistas advierten que excluir proveedores no garantiza la seguridad de las redes de telecomunicaciones",
+    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQUTA1ZVFPQ25PdmpzYm5RVG5aT0otck1xUzV3TGhRVDZLVWJ0ZVNmR1FVSFFwOGxIMVFsblMzbGRTQXNKNFp3QTFTc3QtN2xJeWtvaEctZEFFa2FrYkN0UGIyMjQ5Y05ZbGtDb0I0Y0h0V0ZnUjZzMDl1Yk9pcjRLM19TTjRnYnJlZU5ELVFRYzZZa1dlcEpnQkRjUGJQSGJYVnlSNGJJYU5HOF9DQTByWHRCTmZNYXVROFdLazRibkZjamlYUUdyZ0dvaTY3a21hWUs3S083WXp2X2FhRXdPdEhNOXZ1LWNKQVHSAeoBQVVfeXFMUFEwNWVRT0NuT3Zqc2JuUVRuWk9KLXJNcVM1d0xoUVQ2S1VidGVTZkdRVUhRcDhsSDFRbG5TM2xkU0FzSjRad0ExU3N0LTdsSXlrb2hHLWRBRWtha2JDdFBiMjI0OWNOWWxrQ29CNGNIdFdGZ1I2czA5dWJPaXI0SzNfU040Z2JyZWVORC1RUWM2WWtXZXBKZ0JEY1BiUEhiWFZ5UjRiSWFORzhfQ0Ewclh0Qk5mTWF1UThXS2s0Ym5GY2ppWFFHcmdHb2k2N2ttYVlLN0tPN1l6dl9hYUV3T3RITTl2dS1jSkFR?oc=5",
+    "source": "Acento",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "Aerolíneas dicen que los datos de más de 500.000 clientes se han visto comprometidos",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPc2kwR184czloQnJ6TjVyR0FOaGViZ0tUd1VQSERVemJvWWNWRkxabzFMVGs5elpyM2VOZnRtSm8tTVZSUEdZRTBxWndfQ0tYUnVKNklRWmlpcjJJa2xNRlNyUG1ITlE3bmlkZU84WUpIR1JEcUd4VGhKWEdDRXBmMHpDSjRaRU5SMGY4ZThlUjlkWUxHU2dYLTY3LU1tZTRsS2hEYmFZT1duQQ?oc=5",
+    "source": "El Dia.com.do",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "República Checa apaga las webs de la Policía y los bomberos ante un ataque informático",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOFFoWXQwR0lwc1FidVBTY2pBOW5VNzhhT3NlUklfaTZaMTFYamJ1a0NLa0VRRHM5bFlZY1ZEa0c1NE5jc1MzYzJyRjhmVDZmLWJFaWxIM1pEaldJSXZhUHkyQWQ0ZktROER0TjRkZGxJM1Jpbm1MWnF5NE93bFFWZU1LbmN1d3g0MVd2Rll3ZkVWclZCTmVXZ2ZaaDdQTGZTb3lsNjFzT1ZyNFlZSWs3QkRBTldSYVY3dm82NGx4N2k5R3PSAcMBQVVfeXFMTThRaFl0MEdJcHNRYnVQU2NqQTluVTc4YU9zZVJJX2k2WjExWGpidWtDS2tFUURzOWxZWWNWRGtHNTROY3NTM2MyckY4ZlQ2Zi1iRWlsSDNaRGpXSUl2YVB5MkFkNGZLUThEdE40ZGRsSTNSaW5tTFpxeTRPd2xRVmVNS25jdXd4NDFXdkZZd2ZFVnJWQk5lV2dmWmg3UExmU295bDYxc09WcjRZWUlrN0JEQU5XUmFWN3ZvNjRseDdpOUdz?oc=5",
+    "source": "Noticias SIN",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "La Organización Nacional de Trasplantes sufre un ciberataque pero no paraliza los procesos",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQU15UXhyYlVOcVl2OG4zQzB0US1QZ3NxUVNzVXBWMHpHajVnMHBObjd4a2hNSHRfUjBCVkdnOUFNUzV2LWhQd3R6UGhqalQ3WG5Lbk8xTS14SGNwR0VxMUltY0cxNHZaZzNqeFcyb2owTnZuRGViVEozV2IzZU00d0p6TmFEY0xhcHJ2QURjZUhKendUakZiRlBBLUJ4SGE0WFlwOHhyeEMyb2VBeFo3UFVWMEVraGhELUNOejRpMTPSAcABQVVfeXFMTkFNeVF4cmJVTnFZdjhuM0MwdFEtUGdzcVFTc1VwVjB6R2o1ZzBwTm43eGtoTUh0X1IwQlZHZzlBTVM1di1oUHd0elBoampUN1huS25PMU0teEhjcEdFcTFJbWNHMTR2WmczanhXMm9qME52bkRlYlRKM1diM2VNNHdKek5hRGNMYXBydkFEY2VISnp3VGpGYkZQQS1CeEhhNFhZcDh4cnhDMm9lQXhaN1BVVjBFa2hoRC1DTno0aTEz?oc=5",
+    "source": "Noticias SIN",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "Nestlé confirma ciberataque que habría comprometido datos de empleados, clientes y socios comerciales",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPQXhVWXg3aHQ3MnI0SXV0WXhNMmp5enhOWGlPd1VLbUpCY2IyQks3R3VZZ3NJNTJOZ2dZckpneXVNRzZfcVdMY0NhZ0ZKWUN1TDF0ejVObzZ3bHN6WmdRdVFScDZtb19pTkZjLXZETUdRVWJvOHBOZkhPa2MxTnk5MmNPZ1hLTnFkUVNDS2M3SVc1U3UyeGxqY0xPamNUM1habXIyY0lvc3J2QzBvSmVkZldBUVJpZ3U2aXZjY3hiNDJaeHFJOVNzaA?oc=5",
+    "source": "N Digital",
+    "date": "2026-12-11"
+   },
+   {
+    "title": "Hacker asegura haber accedido y filtrado información migratoria de seis países",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPei1MT1pFdXIxejhsVS11RTBjY3V2R3pTbzh1MzNiMUxSTFVyREp4YVZRMzlzdFROeUZtMXNYSWtreXplOWduTTlGYTk0VVMyZ2o4M0dxdGI3YlVFdEl3eDdOVzFyX2RWZC1PZWdNakt4TkEydjk2UWdWNGhxaDNrbTlFNENfZThJUlNDaDRWWGdDbmpPR2FvLTgxYlE1UERRU2MzUHh0dHNFWlU?oc=5",
+    "source": "N Digital",
+    "date": "2026-12-11"
+   },
+   {
+    "title": "Gobernador de California pide reforzar sistemas digitales y cifrado por riesgos de IA",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNX204ZEhobHBtc2Z0cExnUk45Ym4wQ0RpMExfMmZzZU5CSnBhODVRTWlxaXhFSUU2bG1reDlFNlk1aDcxLWhZbUZ4WjFlSEFHN1I3aEJISWpDYUdscEp3ZzBnZTM2VlZwTXhLUDkxcl9rcnRJM2xzWjNaNENWcF9EcFNOdzVVcThxdnNpUGxWXzNfTzhiRzRVLXVUQ2RFREhLSWFfRF9iS1FLanpMRmRDaWVCaWZNcDRDTlZPZTk1dVEzVmxmTUHSAcYBQVVfeXFMTV9tOGRIaGxwbXNmdHBMZ1JOOWJuMENEaTBMXzJmc2VOQkpwYTg1UU1pcWl4RUlFNmxta3g5RTZZNWg3MS1oWW1GeFoxZUhBRzdSN2hCSElqQ2FHbHBKd2cwZ2UzNlZWcE14S1A5MXJfa3J0STNsc1ozWjRDVnBfRHBTTnc1VXE4cXZzaVBsVl8zX084Ykc0VS11VENkRURIS0lhX0RfYktRS2p6TEZkQ2llQmlmTXA0Q05WT2U5NXVRM1ZsZk1B?oc=5",
+    "source": "Noticias SIN",
+    "date": "2026-12-11"
+   }
+  ],
+  "avisos": []
+ },
+ "unconfirmed": [],
+ "sources_checked": [
+  {
+   "name": "CISA Known Exploited Vulnerabilities",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "name": "NVD — National Vulnerability Database (NIST)",
+   "url": "https://nvd.nist.gov/"
+  },
+  {
+   "name": "Avisos oficiales de cada fabricante (enlazados en cada vulnerabilidad)",
+   "url": "https://nvd.nist.gov/general/nvd-dashboard"
+  },
+  {
+   "name": "CNCS / CSIRT-RD — alertas de República Dominicana",
+   "url": "https://cncs.gob.do/category/alertas/"
+  },
+  {
+   "name": "Prensa dominicana reconocida (vía Google Noticias)",
+   "url": "https://news.google.com/"
+  }
+ ],
+ "stats": {
+  "nvd_revisados": 207,
+  "confirmadas": 3,
+  "mostradas": 3
+ },
+ "generated_at": "2026-12-13T11:58:48.817Z"
+}
