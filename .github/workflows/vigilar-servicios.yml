@@ -1,0 +1,36 @@
+name: Vigilar caídas de servicios
+
+on:
+  schedule:
+    # Cada 15 minutos (GitHub puede retrasarlo unos minutos)
+    - cron: '*/15 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vigilar-servicios
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Revisar caídas y avisar por correo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          PORTAL_URL: ${{ secrets.PORTAL_URL }}
+          PORTAL_USUARIO: ${{ secrets.PORTAL_USUARIO }}
+          WHATSAPP_TELEFONO: ${{ secrets.WHATSAPP_TELEFONO }}
+          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+        run: node scripts/notificar.mjs servicios
