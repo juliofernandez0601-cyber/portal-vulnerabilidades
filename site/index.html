@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal de vulnerabilidades</title>
-<meta name="claude:search" content="Panel privado de ciberseguridad que reúne un informe diario de vulnerabilidades críticas y altas verificadas en fuentes oficiales. Muestra cada fallo con su CVE, gravedad, si se está explotando, la solución concreta y los enlaces que lo confirman, agrupado por Windows, Linux, WordPress y otros productos. Tiene un archivo de días anteriores, búsqueda y filtros, con fondo azul marino y una franja de colores por gravedad.">
+<meta name="claude:search" content="Panel privado de ciberseguridad con el estado en vivo de servicios en la nube y un informe diario de vulnerabilidades críticas y altas verificadas en fuentes oficiales. Muestra cada fallo con su CVE, gravedad, si se está explotando, la solución concreta y los enlaces que lo confirman, agrupado por Windows, Linux, WordPress y otros productos. Tiene un archivo de días anteriores, búsqueda y filtros, con fondo azul marino y una franja de colores por gravedad.">
 <meta name="robots" content="noindex">
 <meta name="author" content="Julys Fernandez">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +59,37 @@ select{background:var(--bg2);border:1px solid var(--line);border-radius:10px;pad
   <p id="state">Cargando tus informes…</p>
  </div>
 </header>
+
+<style>
+.svc{background:var(--bg2);padding:28px 0;border-top:1px solid var(--line)}
+.svc .hd{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.svc h2{font-size:clamp(26px,3.5vw,34px)}
+.svc .upd{color:var(--mute);font-size:14px;display:flex;gap:10px;align-items:center}
+.svc .upd button{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+#svcAlert{border-radius:12px;padding:12px 16px;margin:0 0 14px;font-weight:700}
+#svcAlert.bad{background:var(--red);color:#fff}#svcAlert.good{background:rgba(79,193,198,.15);color:var(--ink)}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.sv{background:var(--bg);border-radius:12px;padding:12px 14px;border-left:6px solid var(--line)}
+.sv.ok{border-left-color:#3fbf7f}.sv.minor{border-left-color:var(--yel)}.sv.major{border-left-color:var(--red)}.sv.maint{border-left-color:var(--blue)}.sv.unknown,.sv.link{border-left-color:#7f88b5}
+.sv.major,.sv.minor{grid-column:1/-1}
+.sv .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.sv b{font-size:16px}.sv .grp{color:var(--mute);font-size:12px}
+.st{font-size:13px;font-weight:700;white-space:nowrap}
+.sv.ok .st{color:#3fbf7f}.sv.minor .st{color:var(--yel)}.sv.major .st{color:#ff7a62}.sv.maint .st{color:#8fa0ff}.sv.unknown .st,.sv.link .st{color:var(--mute)}
+.sv ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.sv li{background:var(--bg2);border-radius:8px;padding:8px 10px;font-size:14px}
+.sv li p{margin:4px 0 0;color:var(--mute)}
+.sv .nt{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.sv a.pg{font-size:13px}
+</style>
+<section class="svc" id="svcBox" aria-live="polite">
+ <div class="wrap">
+  <div class="hd"><h2>Estado de servicios</h2><div class="upd"><span id="svcTime">Consultando las páginas oficiales…</span><button type="button" id="svcBtn">Actualizar</button></div></div>
+  <p id="svcAlert" hidden></p>
+  <div class="sg" id="svcGrid"></div>
+  <p class="note" style="margin:12px 0 0">Datos en vivo de la página oficial de estado de cada proveedor; se actualizan solos cada 2 minutos. Las descripciones de las incidencias vienen en el idioma del proveedor. Un problema solo en tu cuenta (por ejemplo, tu suscripción de Azure o tu tenant de Microsoft 365) puede no aparecer aquí: revisa también Azure Service Health o el Centro de administración de Microsoft 365.</p>
+ </div>
+</section>
 
 <style>
 .urgent{background:var(--red);color:#fff;padding:28px 0}
@@ -228,6 +259,30 @@ $('day').addEventListener('change',async e=>{try{cur=await load(e.target.value);
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.t;render()});
 $('q').addEventListener('input',e=>{q=e.target.value;render()});
 
+
+const SVC_TXT={ok:'Funcionando',minor:'Incidencia',major:'Caída o problema grave',maint:'En mantenimiento',unknown:'Sin datos',link:'Ver página oficial'};
+const ST_TXT={investigating:'investigando',identified:'causa identificada',monitoring:'en seguimiento',update:'actualización',scheduled:'programado',in_progress:'en curso',verifying:'verificando'};
+function hace(iso){const t=Date.parse(iso);if(!t)return '';const m=Math.round((Date.now()-t)/60000);if(m<1)return 'hace un momento';if(m<60)return 'hace '+m+' min';const h=Math.round(m/60);if(h<48)return 'hace '+h+' h';return 'hace '+Math.round(h/24)+' días'}
+function svcRender(d){
+ const list=d.services||[];
+ const bad=list.filter(x=>x.state==='major'||x.state==='minor');
+ const al=$('svcAlert');al.hidden=false;
+ if(bad.length){al.className='bad';al.textContent='Atención: '+bad.map(x=>x.name.replace(/ \(.*\)$/,'')).join(', ')+(bad.length===1?' tiene':' tienen')+' incidencias activas ahora mismo.'}
+ else{al.className='good';al.textContent='Sin incidencias activas en los servicios que se pueden consultar automáticamente.'}
+ $('svcGrid').innerHTML=list.map(x=>{
+  const pg=url(x.page);
+  const inc=(x.incidents||[]).slice(0,4).map(i=>{const u=url(i.url);return `<li>${u?`<a href="${u}" target="_blank" rel="noopener">${esc(i.title)}</a>`:esc(i.title)}<p>${esc(ST_TXT[i.status]||i.status||'')}${i.since?' · desde '+esc(hace(i.since)):''}${i.afecta?' · afecta: '+esc(i.afecta):''}</p>${i.detail?`<p>${esc(i.detail)}</p>`:''}</li>`}).join('');
+  return `<article class="sv ${esc(x.state)}"><div class="top"><div><b>${esc(x.name)}</b><div class="grp">${esc(x.group)}</div></div><span class="st">${esc(SVC_TXT[x.state]||x.state)}</span></div>${inc?`<ul>${inc}</ul>`:''}${x.note?`<p class="nt">${esc(x.note)}</p>`:''}${pg?`<a class="pg" href="${pg}" target="_blank" rel="noopener">Página oficial de estado</a>`:''}</article>`}).join('');
+ $('svcTime').textContent='Actualizado '+new Date(d.checked_at||Date.now()).toLocaleTimeString('es-DO',{hour:'numeric',minute:'2-digit'});
+}
+async function svcLoad(){
+ $('svcBtn').disabled=true;
+ try{const r=await fetch('/api/estado',{cache:'no-store'});if(!r.ok)throw 0;svcRender(await r.json())}
+ catch{$('svcTime').textContent='No se pudo consultar el estado ahora. Se reintentará en 2 minutos.'}
+ finally{$('svcBtn').disabled=false}
+}
+$('svcBtn').addEventListener('click',svcLoad);
+svcLoad();setInterval(()=>{if(!document.hidden)svcLoad()},120000);
 const timer=setTimeout(()=>{$('state').textContent='Está tardando en cargar. Revisa tu conexión y recarga la página.'},10000);
 async function load(date){
  const r=await fetch('data/informes/'+encodeURIComponent(date)+'.json',{cache:'no-cache'});
