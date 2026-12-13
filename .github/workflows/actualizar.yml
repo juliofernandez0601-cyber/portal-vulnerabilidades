@@ -2,12 +2,13 @@ name: Actualizar informe diario
 
 on:
   schedule:
-    # 10:57 UTC = 6:57 a. m. en Santo Domingo
+    # 10:57 UTC = 6:57 a. m. en Santo Domingo (GitHub puede retrasarlo unos minutos)
     - cron: '57 10 * * *'
-  workflow_dispatch: {}
+  workflow_dispatch: {}   # botón "Run workflow" para ejecutarlo a mano
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: actualizar
@@ -40,3 +41,11 @@ jobs:
             git commit -m "Informe del $(TZ=America/Santo_Domingo date +%F)"
             git push
           fi
+
+      - name: Avisar por correo de urgencias y alertas del CSIRT-RD
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          WHATSAPP_TELEFONO: ${{ secrets.WHATSAPP_TELEFONO }}
+          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+        run: node scripts/notificar.mjs informe
