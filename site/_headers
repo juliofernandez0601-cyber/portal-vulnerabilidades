@@ -1,0 +1,7 @@
+/*
+  X-Robots-Tag: noindex
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+
+/data/*
+  Cache-Control: no-cache

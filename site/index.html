@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de vulnerabilidades</title>
+<meta name="claude:search" content="Panel privado de ciberseguridad que reúne un informe diario de vulnerabilidades críticas y altas verificadas en fuentes oficiales. Muestra cada fallo con su CVE, gravedad, si se está explotando, la solución concreta y los enlaces que lo confirman, agrupado por Windows, Linux, WordPress y otros productos. Tiene un archivo de días anteriores, búsqueda y filtros, con fondo azul marino y una franja de colores por gravedad.">
+<meta name="robots" content="noindex">
+<meta name="author" content="Julys Fernandez">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#121d47;--line:#24306a;--ink:#eef1ff;--mute:#a9b2dc;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}
+button,input,select{font:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.kick{color:var(--mute);font-size:14px;margin:0 0 8px}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+.pick{display:flex;gap:8px;align-items:center}
+.pick label{color:var(--mute);font-size:14px}
+select{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+#lead{font-size:clamp(18px,2.2vw,22px);max-width:62ch;margin:18px 0 0;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0 0}
+.stat{background:var(--bg2);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:800 36px/1 "Red Hat Display",sans-serif}
+.stat span{color:var(--mute);font-size:14px}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:4px;margin:24px 0 6px;min-height:28px}
+.heat a{display:block;aspect-ratio:1;border-radius:5px;text-decoration:none}
+.legend{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin-bottom:24px}
+.legend i{flex:1;max-width:320px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--yel),var(--red))}
+#state{color:var(--mute);padding:40px 0}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <p class="kick">Portal privado de Julys Fernandez · datos oficiales de CISA, NVD, fabricantes y CSIRT-RD</p>
+    <h1 id="title">Vigía de vulnerabilidades</h1>
+   </div>
+   <div class="pick"><label for="day">Informe del</label><select id="day" aria-label="Elegir día del informe"></select></div>
+  </div>
+  <p id="lead"></p>
+  <div class="stats" id="stats"></div>
+  <div class="heat" id="heat" aria-label="Mapa de gravedad de las vulnerabilidades del día"></div>
+  <div class="legend" id="legend" hidden>Alta <i></i> Crítica · cada cuadro es una vulnerabilidad</div>
+  <p id="state">Cargando tus informes…</p>
+ </div>
+</header>
+
+<style>
+.urgent{background:var(--red);color:#fff;padding:28px 0}
+.urgent h2{font-size:28px;margin-bottom:14px}
+.urgent ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.urgent li{background:rgba(0,0,0,.18);border-radius:12px;padding:12px 14px}
+.urgent a{color:#fff;font-weight:700}
+</style>
+<section class="urgent" id="urgentBox" hidden>
+ <div class="wrap"><h2>Urgente: ya se están explotando</h2><ul id="urgent"></ul></div>
+</section>
+
+<style>
+.rd{background:#f4f6ff;color:#0b1433;padding:32px 0}
+.rd h2{font-size:clamp(28px,4vw,40px);margin:0 0 6px}
+.rd .sub{color:#3a4470;margin:0 0 20px;max-width:70ch}
+.rdg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.col h3{font-size:20px;margin:0 0 4px}
+.col .who{font-size:13px;color:#3a4470;margin:0 0 10px}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.col li{background:#fff;border-radius:12px;padding:12px 14px;border-left:5px solid #c5cbe6}
+.col li.of{border-left-color:#002d62}.col li.new{border-left-color:#ce1126}
+.col a{color:#0b1433;font-weight:700;text-decoration-color:#9aa3cc}
+.col p{margin:4px 0 0;font-size:14px;color:#3a4470}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;margin:4px 4px 0 0;background:#e3e7f7;color:#0b1433}
+.pill.n{background:#ce1126;color:#fff}.pill.o{background:#002d62;color:#fff}
+.flag{display:inline-grid;grid-template-columns:1fr 1fr;width:30px;height:20px;gap:3px;background:#fff;vertical-align:-2px;margin-right:10px;border:1px solid #c5cbe6}
+.flag i:nth-child(1),.flag i:nth-child(4){background:#002d62}.flag i:nth-child(2),.flag i:nth-child(3){background:#ce1126}
+[data-theme=dark] .rd,:root:not([data-theme]) .rd{color-scheme:light}
+</style>
+<section class="rd" id="rdBox" hidden>
+ <div class="wrap">
+  <h2><span class="flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span>República Dominicana</h2>
+  <p class="sub" id="rdSub">Alertas oficiales del CSIRT-RD, noticias del Centro Nacional de Ciberseguridad y lo que publica la prensa dominicana reconocida.</p>
+  <div class="rdg">
+   <div class="col"><h3>Alertas del CSIRT-RD</h3><p class="who">Fuente oficial · CNCS</p><ul id="rdAl"></ul></div>
+   <div class="col"><h3>Noticias del CNCS</h3><p class="who">Fuente oficial · cncs.gob.do</p><ul id="rdNo"></ul></div>
+   <div class="col"><h3>En la prensa dominicana</h3><p class="who">Medios reconocidos · últimos 7 días · no es fuente oficial</p><ul id="rdPr"></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.tools{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+#q{flex:1 1 200px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px}
+@media(max-width:900px){.tools{position:static}}
+</style>
+<nav class="tools" id="tools" hidden>
+ <div class="wrap" id="chips"><input id="q" type="search" placeholder="Buscar CVE, producto o palabra…" aria-label="Buscar"></div>
+</nav>
+
+<style>
+main{padding:28px 0 8px}
+.sec{margin:0 0 36px}
+.sec h2{font-size:30px;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+.sec h2 small{font:500 15px "Red Hat Text",sans-serif;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.card{background:var(--bg2);border-radius:16px;padding:18px;border-top:6px solid var(--yel);display:flex;flex-direction:column;gap:8px}
+.card.crit{border-top-color:var(--red)}
+.card h3{font-size:20px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;background:var(--line)}
+.tag.rdt{background:#002d62;color:#fff;border:1px solid #ce1126}
+.tag.c{background:var(--red);color:#fff}.tag.h{background:var(--yel);color:#0b1433}.tag.x{background:#fff;color:var(--red)}
+.card p{margin:0}
+.lbl{color:var(--mute);font-size:13px;font-weight:700}
+.fix{background:rgba(79,193,198,.12);border-left:4px solid var(--teal);border-radius:8px;padding:10px 12px}
+details{font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}details p{margin-top:6px}
+.src{font-size:14px}
+.empty{color:var(--mute)}
+</style>
+<main><div class="wrap" id="secs"></div></main>
+
+<style>
+.foot{background:var(--bg2);padding:28px 0 40px;margin-top:12px}
+.foot h2{font-size:24px;margin:0 0 12px}
+.foot ul{margin:0 0 24px;padding-left:20px}
+.foot li{margin-bottom:8px}
+.note{color:var(--mute);font-size:14px}
+.credit{margin:28px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.credit b{font-family:"Red Hat Display",sans-serif}
+</style>
+<footer class="foot" id="foot" hidden>
+ <div class="wrap">
+  <div id="unconfBox"><h2>Sin confirmar</h2><ul id="unconf"></ul></div>
+  <h2>Fuentes consultadas</h2><ul id="srcs"></ul>
+  <p class="note">Cómo se verifica: cada vulnerabilidad sale de NVD (NIST) y solo se muestra si además la confirma otra fuente oficial: el catálogo de CISA, el aviso del propio fabricante o una alerta del CSIRT-RD. Las noticias de prensa se muestran como referencia y no cuentan como confirmación. Las explicaciones en español se generan a partir del tipo de fallo; la descripción original está en cada tarjeta. Antes de actuar en sistemas críticos, revisa siempre el aviso del fabricante.</p>
+  <p class="credit">Portal creado por <b>Julys Fernandez</b> · © <span id="yr"></span></p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+$('yr').textContent=new Date().getFullYear();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(String(u||''))?esc(u):'';
+const sevColor=v=>{const n=Number(v)||7;const t=Math.max(0,Math.min(1,(n-7)/3));return t<.5?mix('#4fc1c6','#f7e463',t*2):mix('#f7e463','#e8452c',(t-.5)*2)};
+function mix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const x=p(a),y=p(b);return 'rgb('+x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')+')'}
+const isCrit=it=>/cr[ií]tic/i.test(it.severity||'')||Number(it.cvss)>=9;
+let reports=[],cur=null,filter='Todas',q='';
+
+function fmtDate(d){const [y,m,dd]=String(d).split('-').map(Number);if(!y)return esc(d);return new Date(y,m-1,dd).toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function fmtShort(d){const [y,m,dd]=String(d).split('-').map(Number);if(!y)return d;return new Date(y,m-1,dd).toLocaleDateString('es-DO',{day:'numeric',month:'short',year:'numeric'})}
+function links(arr){return (arr||[]).map(s=>{const u=url(s.url);return u?`<a href="${u}" target="_blank" rel="noopener">${esc(s.name||s.url)}</a>`:esc(s.name)}).join(' · ')}
+function allItems(r){return (r.sections||[]).flatMap(s=>(s.items||[]).map(it=>({...it,_tech:s.tech})))}
+
+function card(it){
+ const c=isCrit(it);
+ return `<article class="card ${c?'crit':''}" id="${esc(it.cve)}">
+  <div class="meta"><span class="tag ${c?'c':'h'}">${esc(it.severity||(c?'Crítica':'Alta'))}${it.cvss?' · CVSS '+esc(it.cvss):''}</span>${it.exploited?'<span class="tag x">Explotada</span>':''}${it.rd?'<span class="tag rdt">Alerta CSIRT-RD</span>':''}<span class="tag">${esc(it.cve)}</span></div>
+  <h3>${esc(it.product)}</h3>
+  ${it.versions?`<p><span class="lbl">Versiones afectadas:</span> ${esc(it.versions)}</p>`:''}
+  <p>${esc(it.impact)}</p>
+  ${it.description_en?`<details><summary>Descripción oficial (inglés)</summary><p>${esc(it.description_en)}</p></details>`:''}
+  <div class="fix"><span class="lbl">Solución</span><p>${esc(it.solution)}</p></div>
+  <div class="src"><span class="lbl">Confirmado en:</span> ${links(it.sources)}</div>
+ </article>`}
+
+function render(){
+ const r=cur; if(!r)return;
+ $('title').textContent='Informe del '+fmtDate(r.date);
+ $('lead').textContent=r.summary||'';
+ const items=allItems(r),crit=items.filter(isCrit).length,ex=items.filter(i=>i.exploited).length;
+ $('stats').innerHTML=[[items.length,'vulnerabilidades verificadas'],[crit,'críticas'],[items.length-crit,'altas'],[ex,'ya explotadas']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+ $('heat').innerHTML=items.map(it=>`<a href="#${esc(it.cve)}" title="${esc(it.cve+' · '+it.product)}" style="background:${sevColor(it.cvss||(isCrit(it)?9.5:7.5))}"></a>`).join('');
+ $('legend').hidden=!items.length;
+ const urg=r.urgent||[];
+ $('urgentBox').hidden=!urg.length;
+ $('urgent').innerHTML=urg.map(u=>`<li><b>${esc(u.cve)}</b> · ${esc(u.product)} — ${esc(u.note)} ${links(u.sources)}</li>`).join('');
+
+ const rd=r.rd;
+ $('rdBox').hidden=!rd;
+ if(rd){
+  const day=d=>d?fmtShort(d):'';
+  const li=(cls,a,extra)=>{const u=url(a.url);return `<li class="${cls}">${u?`<a href="${u}" target="_blank" rel="noopener">${esc(a.title)}</a>`:esc(a.title)}${extra}</li>`};
+  $('rdAl').innerHTML=(rd.alertas||[]).slice(0,6).map(a=>li(a.nueva?'new':'of',a,`<div>${a.nueva?'<span class="pill n">Nueva</span>':''}<span class="pill">${esc(day(a.date))}</span>${(a.cves||[]).slice(0,4).map(c=>`<span class="pill o">${esc(c)}</span>`).join('')}</div>${a.summary?`<p>${esc(a.summary)}</p>`:''}`)).join('')||'<li>No hay alertas disponibles.</li>';
+  $('rdNo').innerHTML=(rd.noticias||[]).slice(0,5).map(a=>li('of',a,`<div><span class="pill">${esc(day(a.date))}</span></div>`)).join('')||'<li>No hay noticias disponibles.</li>';
+  $('rdPr').innerHTML=(rd.prensa||[]).map(a=>li('',a,`<p>${esc(a.source)}${a.date?' · '+esc(day(a.date)):''}</p>`)).join('')||'<li>No se encontraron noticias de ciberseguridad esta semana.</li>';
+  if((rd.avisos||[]).length)$('rdSub').textContent='Aviso: '+rd.avisos.join(' ');
+ }
+ const techs=['Todas',...(r.sections||[]).map(s=>s.tech)];
+ if(!techs.includes(filter))filter='Todas';
+ $('chips').querySelectorAll('.chip').forEach(b=>b.remove());
+ $('q').insertAdjacentHTML('beforebegin',techs.map(t=>`<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${t===filter}">${esc(t)}</button>`).join(''));
+ $('tools').hidden=false;
+ const ql=q.toLowerCase();
+ $('secs').innerHTML=(r.sections||[]).filter(s=>filter==='Todas'||s.tech===filter).map(s=>{
+  const its=(s.items||[]).filter(it=>!ql||JSON.stringify(it).toLowerCase().includes(ql));
+  return `<section class="sec"><h2>${esc(s.tech)} <small>${its.length} ${its.length===1?'vulnerabilidad':'vulnerabilidades'}</small></h2>${its.length?`<div class="cards">${its.map(card).join('')}</div>`:`<p class="empty">${esc(s.empty_note||'Nada crítico ni alto confirmado hoy.')}</p>`}</section>`}).join('');
+ const un=r.unconfirmed||[];
+ $('unconfBox').hidden=!un.length;
+ $('unconf').innerHTML=un.map(u=>`<li><b>${esc(u.title)}</b> — ${esc(u.reason)} ${links(u.sources)}</li>`).join('');
+ $('srcs').innerHTML=(r.sources_checked||[]).map(s=>`<li>${links([s])}</li>`).join('');
+ $('foot').hidden=false;
+}
+
+function fill(){
+ $('day').innerHTML=reports.map(r=>`<option value="${esc(r.date)}">${fmtDate(r.date)} · ${Number(r.total)||0}</option>`).join('');
+ if(cur)$('day').value=cur.date;
+}
+
+$('day').addEventListener('change',async e=>{try{cur=await load(e.target.value);history.replaceState(null,'','#'+cur.date);render();scrollTo({top:0})}catch{$('lead').textContent='No se pudo cargar ese informe.'}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.t;render()});
+$('q').addEventListener('input',e=>{q=e.target.value;render()});
+
+const timer=setTimeout(()=>{$('state').textContent='Está tardando en cargar. Revisa tu conexión y recarga la página.'},10000);
+async function load(date){
+ const r=await fetch('data/informes/'+encodeURIComponent(date)+'.json',{cache:'no-cache'});
+ if(!r.ok)throw new Error(r.status);
+ return r.json();
+}
+(async()=>{
+ try{
+  const a=await fetch('data/archivo.json',{cache:'no-cache'});
+  clearTimeout(timer);
+  const arch=a.ok?await a.json():[];
+  if(!arch.length){$('state').textContent='Aún no hay informes. El primero se generará en la próxima actualización diaria (6:57 a. m.).';return}
+  reports=arch;
+  const want=location.hash.slice(1);
+  cur=await load(arch.some(x=>x.date===want)?want:arch[0].date);
+  $('state').hidden=true;fill();render();
+ }catch(e){clearTimeout(timer);$('state').textContent='No se pudieron cargar los informes.'}
+})();
+}
+</script>
+</body>
+</html>
