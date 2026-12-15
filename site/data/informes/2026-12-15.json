@@ -1,0 +1,1064 @@
+{
+ "date": "2026-12-15",
+ "summary": "Hoy se confirmaron 24 vulnerabilidades críticas o altas en tus tecnologías: 4 críticas y 20 altas. Ninguna de las nuevas aparece todavía como explotada. La más importante es CVE-2026-132473 en A path handling issue was addressed with improved validation (CVSS 9.8).",
+ "urgent": [],
+ "sections": [
+  {
+   "tech": "Windows",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "Linux",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "WordPress",
+   "items": [
+    {
+     "cve": "CVE-2026-83529",
+     "product": "Front End Users (plugin de WordPress)",
+     "versions": "Hasta la 3.2.35 incluida",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 3.2.35; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Front End Users plugin for WordPress is vulnerable to privilege escalation via account takeover in all versions up to, and including, 3.2.35 This is due to the plugin not properly validating a user's identity prior to updating their details like change arbitrary users' email addresses and passwords, including administrators, and leverage that to gain access to their account. This makes it possible for unauthenticated attackers to change arbitrary user's email addresses, including administrators, and leverage that to reset the user's password and gain access to their account. This is further exploitable when the plugin's \"Include WP Users\" option is enabled, allowing the attacker to authenticate as the targeted WordPress user account via the overwritten password.",
+     "published": "2026-12-15T06:20:38.480",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-83529"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/front-end-only-users/tags/3.2.35/Functions/Prepare_Data_For_Insertion.php#L160"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/front-end-only-users/tags/3.2.35/Functions/Prepare_Data_For_Insertion.php#L43"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/front-end-only-users/tags/3.2.35/Functions/Prepare_Data_For_Insertion.php#L59"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/front-end-only-users/tags/3.2.35/Functions/Process_Front_End_Forms.php#L11"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-120523",
+     "product": "UserPro - Community and User Profile WordPress Plugin (plugin de WordPress)",
+     "versions": "Hasta la 5.1.17 incluida",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 5.1.17; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The UserPro - Community and User Profile WordPress Plugin plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 5.1.17 via the `form_role` parameter of the `wp_ajax_nopriv_userpro_fbconnect` AJAX action. This is due to missing allow-list validation of the attacker-supplied `form_role` value in the `default_role()` function, where the only restriction is a single case-sensitive exact-match deny of the literal string `administrator`, allowing all other values — including capability-shaped strings — to be forwarded verbatim to `WP_User::set_role()`. This makes it possible for unauthenticated attackers to register a new WordPress account granted an arbitrary capability such as `create_users`, then leverage that capability via the WordPress REST API to create a full administrator account. The Facebook Connect fresh-user registration branch passes the raw `$_POST` array directly to `new_user()` without invoking the configured allow-list check, and the publicly emitted `user_pro_nonce` nonce provides no meaningful authentication barrier, making this exploitable by any attacker in possession of a valid Facebook Graph access token.",
+     "published": "2026-12-15T07:17:51.193",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120523"
+      },
+      {
+       "name": "Wordfence Intelligence",
+       "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5be96c08-7fbe-41a6-bb4d-83e0a60912db?source=cve"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-149544",
+     "product": "Master Addons for Elementor – Elementor Addons, Widgets, Mega Menu Builder, Popup Builder, Widget Builder & Template Kits (plugin de WordPress)",
+     "versions": "Hasta la 3.2.8 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 3.2.8; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Master Addons for Elementor – Elementor Addons, Widgets, Mega Menu Builder, Popup Builder, Widget Builder & Template Kits plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 3.2.8 via the real_mimes function. This is due to insufficient file type validation due to the real_mimes() filter callback unconditionally overriding extension and MIME type checks for any filename containing the substring 'main', registered globally rather than scoped to the plugin's own import action, without ever setting proper_filename to enforce a safe stored extension. This makes it possible for authenticated attackers, with author-level access and above, to upload files that may be executable, which makes remote code execution possible. An Author-level user can exploit this trivially by uploading any file whose name contains the substring 'main' (e.g., main.php) via the standard WordPress media uploader, with no additional configuration or user interaction required.",
+     "published": "2026-12-15T06:20:30.010",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149544"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/master-addons/tags/3.2.7/inc/admin/templates/kits/class-importer.php#L1372"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/master-addons/tags/3.2.7/inc/admin/templates/kits/class-importer.php#L1390"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/master-addons/tags/3.2.7/inc/admin/templates/kits/class-importer.php#L64"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/changeset?reponame=&old=3861653%40master-addons&new=3861653%40master-addons"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-149698",
+     "product": "Post Type Transfer (plugin de WordPress)",
+     "versions": "Hasta la 1.7 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante enviar datos manipulados que ejecutan código al procesarse, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.7; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Post Type Transfer plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.7 via deserialization of untrusted input . This makes it possible for authenticated attackers, with contributor-level access and above, to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. The required import nonce is emitted inside the import modal on every post-type list screen the authenticated user can access, meaning a Contributor can trivially obtain it without any additional precondition.",
+     "published": "2026-12-15T06:20:30.900",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149698"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/post-type-transfer/tags/1.7/admin/class-ptt-csv-importer.php#L110"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/post-type-transfer/tags/1.7/admin/class-ptt-csv-importer.php#L350"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/post-type-transfer/tags/1.7/admin/class-ptt-csv-importer.php#L365"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/post-type-transfer/tags/1.7/admin/class-ptt-csv-importer.php#L512"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-110006",
+     "product": "Kids Online Store (tema de WordPress)",
+     "versions": "Hasta la 1.0.0 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.0.0; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Kids Online Store theme for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.0.0 via the kids_online_store_install_and_activate_plugin function. This is due to missing capability check and nonce verification on the kids_online_store_install_and_activate_plugin AJAX handler, allowing any authenticated user to supply an arbitrary plugin download URL. This makes it possible for authenticated attackers, with subscriber-level access and above, to upload files that may be executable, which makes remote code execution possible.",
+     "published": "2026-12-15T10:19:50.837",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110006"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/kids-online-store/0.9.8/functions.php#L564"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/kids-online-store/0.9.8/functions.php#L591"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/kids-online-store/0.9.8/functions.php#L633"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/kids-online-store/0.9.8/functions.php#L659"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-111742",
+     "product": "Mobile Repair Zone (tema de WordPress)",
+     "versions": "Hasta la 2.5.8 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 2.5.8; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Mobile Repair Zone theme for WordPress is vulnerable to arbitrary file upload due to a missing capability check and missing nonce verification on the mobile_repair_zone_install_and_activate_plugin() AJAX handler in versions up to, and including, 2.5.8. The handler registered via wp_ajax_mobile_repair_zone_install_and_activate_plugin reads attacker-controlled $_POST['plugin_details'] (plugin_url, plugin_text_domain, plugin_main_file) and passes them unchecked into a chain that downloads a ZIP from an attacker-supplied URL, writes it into wp-content/plugins/, unzips it with unzip_file(), and finally invokes activate_plugin() on an attacker-named main file. This makes it possible for authenticated attackers, with Subscriber-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+     "published": "2026-12-15T10:19:51.053",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111742"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/mobile-repair-zone/2.5.6/functions.php#L705"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/mobile-repair-zone/2.5.6/functions.php#L732"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/mobile-repair-zone/2.5.6/functions.php#L733"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/mobile-repair-zone/2.5.6/functions.php#L758"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-111743",
+     "product": "Hotel Booking Lite (tema de WordPress)",
+     "versions": "Hasta la 2.5.2 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 2.5.2; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Hotel Booking Lite theme for WordPress is vulnerable to arbitrary file upload in versions up to, and including, 2.5.2. This is due to the hotel_booking_lite_install_and_activate_plugin() AJAX handler being registered at wp_ajax_hotel_booking_lite_install_and_activate_plugin with no capability check and no nonce verification, allowing an authenticated user to supply an attacker-controlled URL that is downloaded via wp_safe_remote_get(), written into wp-content/plugins/ with file_put_contents(), extracted with unzip_file(), and then activated with activate_plugin(). This makes it possible for authenticated attackers, with Subscriber-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+     "published": "2026-12-15T10:19:51.250",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111743"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/hotel-booking-lite/2.5.0/functions.php#L572"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/hotel-booking-lite/2.5.0/functions.php#L599"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/hotel-booking-lite/2.5.0/functions.php#L650"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://themes.trac.wordpress.org/browser/hotel-booking-lite/2.5.0/functions.php#L667"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-150449",
+     "product": "Location Weather (plugin de WordPress)",
+     "versions": "Hasta la 3.1.3 incluida",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante hacer acciones para las que no tiene permiso, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 3.1.3; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Location Weather plugin for WordPress is vulnerable to Missing Authorization in versions up to, and including, 3.1.3 This is due to the save_block_content_css() REST handler, registered on the spl-weather/v2/weather-save-block-css route, gating access only with a current_user_can('edit_posts') permission callback and then, in its empty-block_css (delete) branch, omitting both the is_numeric() validation and the current_user_can('edit_post', $post_id) ownership check that the save branch enforces. This makes it possible for authenticated attackers, with contributor-level access and above, to delete the _spl_weather_css and _spl_weather_fonts post meta and the generated dynamic CSS file of any post, including posts and pages they do not own, breaking the stored dynamic styling of other users' content.",
+     "published": "2026-12-15T06:20:32.297",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150449"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/location-weather/tags/3.1.3/includes/Blocks/Includes/Manage_Dynamic_CSS.php#L227"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/location-weather/tags/3.1.3/includes/Blocks/Includes/Manage_Dynamic_CSS.php#L53"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/location-weather/tags/3.1.3/includes/Blocks/Includes/Manage_Dynamic_CSS.php#L69"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/changeset/3867512"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2025-12179",
+     "product": "Roneous - Creative Multi-Purpose WordPress Theme (tema de WordPress)",
+     "versions": "Hasta la 2.1.5 incluida",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante leer o escribir archivos fuera de las carpetas permitidas, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 2.1.5; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Roneous - Creative Multi-Purpose WordPress Theme theme for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 2.1.5 via the 'style' parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included. This can only be exploited in Windows environments or where the attacker can create a 'layout-' directory.",
+     "published": "2026-12-15T07:17:49.250",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-12179"
+      },
+      {
+       "name": "Wordfence Intelligence",
+       "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b9beb000-b9fc-4ee4-9cfc-ab72b779a9b2?source=cve"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-104731",
+     "product": "Realtyna Organic IDX plugin + WPL Real Estate (plugin de WordPress)",
+     "versions": "Hasta la 5.6.1 incluida",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante leer o escribir archivos fuera de las carpetas permitidas, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 5.6.1; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Realtyna Organic IDX plugin + WPL Real Estate plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the delete function in all versions up to, and including, 5.6.1. This makes it possible for authenticated attackers, with author-level access and above, to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). An attacker only needs to own a single WPL property listing to satisfy the nonce and assert_can_edit_property() ownership check, after which they can supply a path traversal payload in the pid parameter (e.g., <owned-pid>/../../..) to escape the plugin's WPL upload directory.",
+     "published": "2026-12-15T10:19:49.587",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104731"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/real-estate-listing-realtyna-wpl/tags/5.4.2/assets/packages/ajax_uploader/UploadHandler.php#L1066"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/real-estate-listing-realtyna-wpl/tags/5.4.2/assets/packages/ajax_uploader/UploadHandler.php#L195"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/real-estate-listing-realtyna-wpl/tags/5.4.2/assets/packages/ajax_uploader/UploadHandler.php#L219"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/real-estate-listing-realtyna-wpl/tags/5.4.2/views/backend/listing/wpl_gallery.php#L63"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146736",
+     "product": "KiviCare – Clinic & Patient Management System (EHR) (plugin de WordPress)",
+     "versions": "Hasta la 4.5.6 incluida",
+     "severity": "Alta",
+     "cvss": 7.5,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar consultas SQL y leer o modificar la base de datos, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 4.5.6; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The KiviCare – Clinic & Patient Management System (EHR) plugin for WordPress is vulnerable to generic SQL Injection via the 'appointmentStartDate' parameter in all versions up to, and including, 4.5.6 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. On a default WordPress installation without the KiviCare General settings page having been saved, patient self-registration is not enabled and exploitation requires an attacker to already possess a Patient-level (kiviCare_patient) or higher account. Exploitation by unauthenticated attackers requires that kiviCare's user_registration_shortcode_role_setting enables Patient (default-on after General settings are saved) OR WordPress 'Anyone can register' is on. On a default installation, where that is not configured, the vulnerability requires attackers with custom-level access and above.",
+     "published": "2026-12-15T06:20:27.990",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146736"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/kivicare-clinic-management-system/tags/4.5.6/app/baseClasses/KCQueryBuilder.php#L620"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/kivicare-clinic-management-system/tags/4.5.6/app/baseClasses/KCQueryBuilder.php#L843"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/kivicare-clinic-management-system/tags/4.5.6/app/controllers/api/AppointmentsController.php#L272"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/kivicare-clinic-management-system/tags/4.5.6/app/controllers/api/AppointmentsController.php#L3269"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-149586",
+     "product": "Groundhogg — AI CRM, Newsletters, and Marketing Automation (plugin de WordPress)",
+     "versions": "Hasta la 4.14 incluida",
+     "severity": "Alta",
+     "cvss": 7.5,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 4.14; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Groundhogg — AI CRM, Newsletters, and Marketing Automation plugin for WordPress is vulnerable to Authentication Bypass leading to Administrator Account Takeover in all versions up to, and including, 4.14 The vulnerability exists because the `/gh/v4/contacts/{ID}/meta` REST endpoint accepts arbitrary meta keys — including `user_id` — without an allow-list or deny-list, `Contact::handle_special_meta_keys()` does not reserve `user_id` as a protected column name, and the `Base_Object_With_Meta::__get()` fallback causes a `contactmeta` row named `user_id` to override the data-column value when that column is falsy; compounding this, `check_permissions_key()` binds the auto-login permissions key to the contact ID only and performs no WordPress user identity validation, so the key remains valid even after the contact's resolved user changes. This makes it possible for authenticated attackers with the `edit_contacts` capability — satisfied by Groundhogg's built-in `sales_rep`, `marketer`, and `sales_manager` roles — to escalate privileges by taking over an administrator account: the attacker writes a `user_id` contactmeta row pointing to an administrator, triggers an outgoing email containing `{auto_login_url}` to their own inbox to obtain the permissions key, flips the meta to the administrator's ID, then redeems the still-valid key via the `/auto-login/` endpoint, causing `template_redirect` to call `wp_set_auth_cookie` with the administrator's user ID and granting a fully authenticated administrator session. Successful exploitation gives the attacker control of a distinct, already-privileged administrator account; it does not promote the attacker's original account.",
+     "published": "2026-12-15T06:20:30.383",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149586"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/groundhogg/tags/4.14/api/v4/base-object-api.php#L970"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/groundhogg/tags/4.14/includes/classes/base-object-with-meta.php#L71"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/groundhogg/tags/4.14/includes/classes/contact.php#L1584"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/groundhogg/tags/4.14/includes/classes/contact.php#L259"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tech": "Otros",
+   "items": [
+    {
+     "cve": "CVE-2026-132473",
+     "product": "A path handling issue was addressed with improved validation",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante leer o escribir archivos fuera de las carpetas permitidas, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "A path handling issue was addressed with improved validation. This issue is fixed in macOS Golden Gate 27.3. A remote attacker may be able to cause arbitrary code execution.",
+     "published": "2026-12-14T22:18:33.180",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132473"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-145393",
+     "product": "A validation issue was addressed with improved input sanitization",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante enviar datos manipulados que el programa no valida bien, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "A validation issue was addressed with improved input sanitization. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. A remote user may cause an unexpected app termination or arbitrary code execution.",
+     "published": "2026-12-14T22:18:53.537",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145393"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150144"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150145"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-113959",
+     "product": "An out-of-bounds write issue was addressed with improved bounds checki",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante corromper la memoria y potencialmente ejecutar código, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+     "published": "2026-12-14T22:18:11.463",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113959"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150141"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-113962",
+     "product": "An out-of-bounds write issue was addressed with improved bounds checki",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante corromper la memoria y potencialmente ejecutar código, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+     "published": "2026-12-14T22:18:11.583",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113962"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150141"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150148"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-113973",
+     "product": "An out-of-bounds write issue was addressed with improved bounds checki",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante corromper la memoria y potencialmente ejecutar código, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, iOS 26.7.4 and iPadOS 26.7.4, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing a maliciously crafted 3D model may lead to memory corruption.",
+     "published": "2026-12-14T22:18:11.700",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113973"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150141"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150142"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150144"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-113990",
+     "product": "This issue was addressed with improved access restrictions",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "This issue was addressed with improved access restrictions. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. Processing a maliciously crafted file may lead to arbitrary code execution.",
+     "published": "2026-12-14T22:18:12.370",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113990"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150144"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150145"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-113992",
+     "product": "An injection issue was addressed with improved validation",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante enviar datos manipulados que el programa no valida bien, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "An injection issue was addressed with improved validation. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. Processing a maliciously crafted file may lead to arbitrary javascript code execution.",
+     "published": "2026-12-14T22:18:12.537",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-113992"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150144"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150145"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-132323",
+     "product": "An out-of-bounds write issue was addressed with improved bounds checki",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante corromper la memoria y potencialmente ejecutar código, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in iOS 26.7.4 and iPadOS 26.7.4, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, visionOS 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+     "published": "2026-12-14T22:18:21.257",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132323"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150141"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150142"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150144"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-132324",
+     "product": "An out-of-bounds write issue was addressed with improved bounds checki",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante corromper la memoria y potencialmente ejecutar código, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4. Processing a maliciously crafted 3D model may lead to memory corruption.",
+     "published": "2026-12-14T22:18:21.360",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132324"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150144"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150145"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-132436",
+     "product": "An out-of-bounds write issue was addressed with improved bounds checki",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante corromper la memoria y potencialmente ejecutar código, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in iOS 26.7.4 and iPadOS 26.7.4, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, macOS Sequoia 15.8.4, macOS Tahoe 26.7.4, visionOS 27.3. Processing a maliciously crafted file may lead to unexpected app termination or arbitrary code execution.",
+     "published": "2026-12-14T22:18:29.810",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132436"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150141"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150142"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150144"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-132512",
+     "product": "An out-of-bounds write issue was addressed with improved bounds checki",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante corromper la memoria y potencialmente ejecutar código, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in HomeView Software Version 27.3, Safari 27.3, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, tvOS 27.3, visionOS 27.3, watchOS 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+     "published": "2026-12-14T22:18:35.103",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132512"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150141"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150146"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150147"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-132519",
+     "product": "An out-of-bounds write issue was addressed with improved bounds checki",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante corromper la memoria y potencialmente ejecutar código, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización del fabricante en cuanto esté disponible y revisa su aviso oficial.",
+     "description_en": "An out-of-bounds write issue was addressed with improved bounds checking. This issue is fixed in Safari 27.3, iOS 26.7.4 and iPadOS 26.7.4, iOS 27.3 and iPadOS 27.3, macOS Golden Gate 27.3, visionOS 27.3. Processing maliciously crafted web content may lead to memory corruption.",
+     "published": "2026-12-14T22:18:35.760",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132519"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150141"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150142"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150143"
+      },
+      {
+       "name": "Apple Security",
+       "url": "https://support.apple.com/en-us/150148"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rd": {
+  "alertas": [
+   {
+    "title": "Explotación de Vulnerabilidad Crítica en React Server Components",
+    "date": "2025-12-23",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-critica-en-react-server-components/",
+    "summary": "Sistemas Afectados React Server Components: Versiones 19.0.0, 19.1.0, 19.1.1 y 19.2.0 paquetes (react-server-dom-webpack,react-server-dom-parcel,react-server-dom-turbopack) Next.js: Versiones 14.3.0-canary.77, 15.x y 16.x Descripción […]",
+    "cves": [
+     "CVE-2025-55182",
+     "CVE-2025-66478"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Explotacion de Vulnerabilidad de Dia Cero en FortiGate",
+    "date": "2025-01-17",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-de-dia-cero-en-fortigate/",
+    "summary": "Sistemas Afectados FortiOS: Versiones 7.0.0 a 7.0.6 y Versiones 7.2.0 a 7.2.1 FortiProxi: Versiones 7.0.0 a 7.0.6 o Versión 7.2.0 […]",
+    "cves": [
+     "CVE-2022-40684"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en productos de Cisco",
+    "date": "2024-01-26",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-productos-de-cisco/",
+    "summary": "Sistemas Afectados Unified Communications Manager (Unified CM) (CSCwd64245) Unified Communications Manager IM & Presence Service (Unified CM IM&P) (CSCwd64276) Unified […]",
+    "cves": [
+     "CVE-2024-20253"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos NetScaler",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-netscaler/",
+    "summary": "Sistemas Afectados NetScaler ADC y NetScaler Gateway 14.1 anteriores a 14.1-12.35 NetScaler ADC y NetScaler Gateway 13.1 anteriores a 13.1-51.15 […]",
+    "cves": [
+     "CVE-2023-6549",
+     "CVE-2023-6548"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en Microsoft SharePoint",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-microsoft-sharepoint/",
+    "summary": "Sistemas Afectados Microsoft SharePoint Server 2019 Descripción Recientemente el equipo de soporte Microsoft ha hecho público la identificación de una […]",
+    "cves": [
+     "CVE-2023-29357"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos Ivanti",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-ivanti/",
+    "summary": "Sistemas Afectados Ivanti ICS 9.x, 22.x e Ivanti Policy Secure Ivanti Connect Secure (9.x, 22.x) e Ivanti Policy Secure Descripción […]",
+    "cves": [
+     "CVE-2023-46805",
+     "CVE-2024-21887"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para enero 2024",
+    "date": "2024-01-17",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Unified Extensible Firmware Interface Windows Themes Windows Online Certificate Status Protocol (OCSP) SnapIn Windows TCP/IP Windows Collaborative Translation Framework […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad alta en Synology Router Manager",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/vulnerabilidad-alta-en-synology-router-manager/",
+    "summary": "Sistemas Afectados Synology Router Manager (SRM) versión 1.3 Synology Router Manager (SRM) versión 1.2 Descripción Recientemente el equipo de soporte […]",
+    "cves": [
+     "CVE-2023-0142"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad en Android para enero 2024",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-en-android-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Android Open Source Project (AOSP) en sus versiones 11, 12, 12L, 13 y 14 Componentes de Google Play, Arm, […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE Cero-Click en Microsoft Windows",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-cero-click-en-microsoft-windows/",
+    "summary": "Sistemas Afectados Microsoft Windows 10.1507 excepto 10.0.10240.20345 Microsoft Windows 10.1607 excepto 10.0.14393.6529 Microsoft Windows 10.1809 excepto 10.0.17763.5206 Microsoft Windows 10.21h2 […]",
+    "cves": [
+     "CVE-2023-35628"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para diciembre 2023",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-diciembre-2023/",
+    "summary": "SISTEMAS AFECTADOS Azure Connected Machine Agent Azure Machine Learning Microsoft Bluetooth Driver Microsoft Dynamics Microsoft Edge (Chromium-based) Microsoft Office Outlook Microsoft […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE en WordPress",
+    "date": "2023-12-08",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-en-wordpress/",
+    "summary": "Sistemas Afectados Versiones de WordPress 6.4.0 a 6.4.1 Descripción El equipo de WordPress Wordfence lanzó la versión 6.4.2 para su […]",
+    "cves": [],
+    "nueva": false
+   }
+  ],
+  "noticias": [
+   {
+    "title": "El CNCS presente en el Congreso Internacional de Educación APRENDO 2026",
+    "date": "2026-11-20",
+    "url": "https://cncs.gob.do/el-cncs-presente-en-el-congreso-internacional-de-educacion-aprendo-2026/",
+    "summary": "Desde el Centro Nacional de Ciberseguridad (CNCS), dependencia de la Dirección Nacional de Inteligencia (DNI), participamos en el Congreso Internacional […]"
+   },
+   {
+    "title": "República Dominicana inaugura CyberWeek@LAC4 2026 para fortalecer la cooperación regional en ciberseguridad",
+    "date": "2026-11-18",
+    "url": "https://cncs.gob.do/republica-dominicana-inaugura-cyberweeklac4-2026-para-fortalecer-la-cooperacion-regional-en-ciberseguridad/",
+    "summary": "Santo Domingo, República Dominicana, 17 de noviembre de 2026. La quinta edición de CyberWeek@LAC4 se inauguró en Santo Domingo bajo […]"
+   },
+   {
+    "title": "Centro Nacional de Ciberseguridad participa en el Séptimo Taller del Programa de Desarrollo de Capacidades Regulatorias en Chile",
+    "date": "2026-11-17",
+    "url": "https://cncs.gob.do/centro-nacional-de-ciberseguridad-participa-en-el-septimo-taller-del-programa-de-desarrollo-de-capacidades-regulatorias-en-chile/",
+    "summary": "Coquimbo, Chile. – El Centro Nacional de Ciberseguridad (CNCS), organismo adscrito a la Dirección Nacional de Inteligencia de la República […]"
+   },
+   {
+    "title": "CNCS fortalece capacidades en PHOENIX ante los nuevos desafíos de ciberseguridad e Inteligencia Artificial",
+    "date": "2026-11-10",
+    "url": "https://cncs.gob.do/cncs-fortalece-capacidades-en-phoenix-ante-los-nuevos-desafios-de-ciberseguridad-e-inteligencia-artificial/",
+    "summary": "Santo Domingo, R.D. — El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), desarrolló de […]"
+   },
+   {
+    "title": "República Dominicana y Chile suscriben acuerdo de cooperación para fortalecer la ciberseguridad",
+    "date": "2026-11-07",
+    "url": "https://cncs.gob.do/republica-dominicana-y-chile-suscriben-acuerdo-de-cooperacion-para-fortalecer-la-ciberseguridad/",
+    "summary": "El memorando establece mecanismos de colaboración para el intercambio de información, la cooperación técnica, la capacitación y el fortalecimiento de […]"
+   },
+   {
+    "title": "De la conciencia a la acción: Supérate fortalece su cultura de ciberseguridad junto al CNCS",
+    "date": "2026-11-05",
+    "url": "https://cncs.gob.do/de-la-conciencia-a-la-accion-superate-fortalece-su-cultura-de-ciberseguridad-junto-al-cncs/",
+    "summary": "Santo Domingo, R.D. — El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   }
+  ],
+  "prensa": [
+   {
+    "title": "RD adopta convenio internacional para combatir la ciberdelincuencia",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZjlCSnpvUGVBNGNsU2NYTG90dnZvQ1NoRWFfQVVqaTFRZW5IZkdmdHVDTG94czYyQzk1ZGR6UWM0cmR0ZThCSzczT1g4NHMyY3RON1Zabm50TTNOZzQ4ZWdGQlh6bzlhNzVEakc1SUZpMTVtbTNld1Z3NUFHekw4MnBvNFNvUEcxYUpYdEpMOVN5d2pMRDhUcF9UNlo2UGw2bmxVUFk2blhzNG9SQ1E3ak1QUVZJMFk5RkxmdG1n?oc=5",
+    "source": "El Caribe",
+    "date": "2026-12-15"
+   },
+   {
+    "title": "JCE reitera que sus bases de datos no han sido vulneradas ante informaciones difundidas en redes sociales",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPMG5hZEhZTC1vNF8zZU9DQ3pteDZ6ZDZnMlZJV0tQOV9FZ2V5MHpxUXM4MFNwM2V3VGhuM1h6blpxVnBKbzd1Rmg5R3RBTnZoNHlsZDk3RnRxLVF0NlBuVEJoNWRXNjNUd1kwVzBKRXl3WUsteERoMEdHTWgwN2RqLWQ3YndaRU5DZGt2LWtVQ3o2X2JrbmVsU0drcllaR1RxMnRFWklIa1pZcUdvTEFXRS1tUVBlS2xMcDFNTGstSUFybFNQcVJkczViU3RYcDlLUnF4cFpkT2hUeUdVcEhsVUdJeUxhQdIB5gFBVV95cUxPMG5hZEhZTC1vNF8zZU9DQ3pteDZ6ZDZnMlZJV0tQOV9FZ2V5MHpxUXM4MFNwM2V3VGhuM1h6blpxVnBKbzd1Rmg5R3RBTnZoNHlsZDk3RnRxLVF0NlBuVEJoNWRXNjNUd1kwVzBKRXl3WUsteERoMEdHTWgwN2RqLWQ3YndaRU5DZGt2LWtVQ3o2X2JrbmVsU0drcllaR1RxMnRFWklIa1pZcUdvTEFXRS1tUVBlS2xMcDFNTGstSUFybFNQcVJkczViU3RYcDlLUnF4cFpkT2hUeUdVcEhsVUdJeUxhQQ?oc=5",
+    "source": "Acento",
+    "date": "2026-12-15"
+   },
+   {
+    "title": "Abuso y vulnerabilidad infantil: cómo proteger a los niños durante las fiestas navideñas",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPY1FaOEdjbzZ0QTRPY2tiQ25sS2FCVm50MGg0eVU1WUVUUWp2N2RVcU9Pd0NmVU40QnlGSzkwTnlPVThXTUhRV1JZc09TYkh5X2tGYkxJVHBQMTlJREQxSnZqSzhaSUFha0s3dUQ2SVdCZUZ3Uk1RM0p3dF9qMEFPekpRaC1XalNYX1A5RUx6ZVhzSV9IdVhTcmYxbWhtQnBYY0ZqQXlSRnMtZTFzSTFtRHJsVURjVXdy?oc=5",
+    "source": "El Nuevo Diario",
+    "date": "2026-12-14"
+   },
+   {
+    "title": "Policía alerta sobre falso bono navideño de RD$5,000 que circula por WhatsApp",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPek5iNVNlZzBaVmRKcVFycTV1dURsTF82ZzQ2UVlUbXpaY1ZNQkFXa1hBSy1VR0hFVHNMTF9ZNE5PVHVXaUt3ZTYtQXdWYU5Zb0ZRV3RnbzhTbTZiTm5reDNNWC1vWXRVV0dYOTRxYjl1TDh5NmFhWmdGLWtsTThCQnc3aVlQczk4YXpnREVuM2xWQdIBmgFBVV95cUxNdEJuWG84RmNZTG4zUE4xR1FxRWRCcTBxSjZEOTRoc2xzY1lYUnphVmtjR0RqUnRfYm5oZTE0Z3lyclJjWnRzZ0JhVXZERGVNWVY5NFlBaFdVc1h4cFNUVXkyTzFVTlk5MFFiSk1CbVpEelU4MzRhR2k1RkNVLXVLczFXQ2JNUmVEaXgwRFBlTWZhZk92NDY5TWZn?oc=5",
+    "source": "CDN",
+    "date": "2026-12-14"
+   },
+   {
+    "title": "Trump otorgó 90 días a agencias federales de EE.UU. para evaluar riesgos de ciberseguridad",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZmpDQVhDSWRJbFdEaVhXRGRuc1Z6VC1fZS1zcWwyZUowSEtDOXAtMjBFeF92YktMN01qOTVoWDJFeGs0ZnRiTTBPRzRtcExDVjR1cU9ydURYSEVMX3RwUnVYakxzM0g3T3ZSZlhJTnhUNUlhTkZIXzVZZm5OMzNsMUhmZFdfeW9nWko4?oc=5",
+    "source": "N Digital",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "República Checa apaga las webs de la Policía y los bomberos ante un ataque informático",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOFFoWXQwR0lwc1FidVBTY2pBOW5VNzhhT3NlUklfaTZaMTFYamJ1a0NLa0VRRHM5bFlZY1ZEa0c1NE5jc1MzYzJyRjhmVDZmLWJFaWxIM1pEaldJSXZhUHkyQWQ0ZktROER0TjRkZGxJM1Jpbm1MWnF5NE93bFFWZU1LbmN1d3g0MVd2Rll3ZkVWclZCTmVXZ2ZaaDdQTGZTb3lsNjFzT1ZyNFlZSWs3QkRBTldSYVY3dm82NGx4N2k5R3PSAcMBQVVfeXFMTThRaFl0MEdJcHNRYnVQU2NqQTluVTc4YU9zZVJJX2k2WjExWGpidWtDS2tFUURzOWxZWWNWRGtHNTROY3NTM2MyckY4ZlQ2Zi1iRWlsSDNaRGpXSUl2YVB5MkFkNGZLUThEdE40ZGRsSTNSaW5tTFpxeTRPd2xRVmVNS25jdXd4NDFXdkZZd2ZFVnJWQk5lV2dmWmg3UExmU295bDYxc09WcjRZWUlrN0JEQU5XUmFWN3ZvNjRseDdpOUdz?oc=5",
+    "source": "Noticias SIN",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "La Organización Nacional de Trasplantes sufre un ciberataque pero no paraliza los procesos",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQU15UXhyYlVOcVl2OG4zQzB0US1QZ3NxUVNzVXBWMHpHajVnMHBObjd4a2hNSHRfUjBCVkdnOUFNUzV2LWhQd3R6UGhqalQ3WG5Lbk8xTS14SGNwR0VxMUltY0cxNHZaZzNqeFcyb2owTnZuRGViVEozV2IzZU00d0p6TmFEY0xhcHJ2QURjZUhKendUakZiRlBBLUJ4SGE0WFlwOHhyeEMyb2VBeFo3UFVWMEVraGhELUNOejRpMTPSAcABQVVfeXFMTkFNeVF4cmJVTnFZdjhuM0MwdFEtUGdzcVFTc1VwVjB6R2o1ZzBwTm43eGtoTUh0X1IwQlZHZzlBTVM1di1oUHd0elBoampUN1huS25PMU0teEhjcEdFcTFJbWNHMTR2WmczanhXMm9qME52bkRlYlRKM1diM2VNNHdKek5hRGNMYXBydkFEY2VISnp3VGpGYkZQQS1CeEhhNFhZcDh4cnhDMm9lQXhaN1BVVjBFa2hoRC1DTno0aTEz?oc=5",
+    "source": "Noticias SIN",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "Gobernador de California pide reforzar sistemas digitales y cifrado por riesgos de IA",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNX204ZEhobHBtc2Z0cExnUk45Ym4wQ0RpMExfMmZzZU5CSnBhODVRTWlxaXhFSUU2bG1reDlFNlk1aDcxLWhZbUZ4WjFlSEFHN1I3aEJISWpDYUdscEp3ZzBnZTM2VlZwTXhLUDkxcl9rcnRJM2xzWjNaNENWcF9EcFNOdzVVcThxdnNpUGxWXzNfTzhiRzRVLXVUQ2RFREhLSWFfRF9iS1FLanpMRmRDaWVCaWZNcDRDTlZPZTk1dVEzVmxmTUHSAcYBQVVfeXFMTV9tOGRIaGxwbXNmdHBMZ1JOOWJuMENEaTBMXzJmc2VOQkpwYTg1UU1pcWl4RUlFNmxta3g5RTZZNWg3MS1oWW1GeFoxZUhBRzdSN2hCSElqQ2FHbHBKd2cwZ2UzNlZWcE14S1A5MXJfa3J0STNsc1ozWjRDVnBfRHBTTnc1VXE4cXZzaVBsVl8zX084Ykc0VS11VENkRURIS0lhX0RfYktRS2p6TEZkQ2llQmlmTXA0Q05WT2U5NXVRM1ZsZk1B?oc=5",
+    "source": "Noticias SIN",
+    "date": "2026-12-11"
+   }
+  ],
+  "avisos": []
+ },
+ "unconfirmed": [],
+ "sources_checked": [
+  {
+   "name": "CISA Known Exploited Vulnerabilities",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "name": "NVD — National Vulnerability Database (NIST)",
+   "url": "https://nvd.nist.gov/"
+  },
+  {
+   "name": "Avisos oficiales de cada fabricante (enlazados en cada vulnerabilidad)",
+   "url": "https://nvd.nist.gov/general/nvd-dashboard"
+  },
+  {
+   "name": "CNCS / CSIRT-RD — alertas de República Dominicana",
+   "url": "https://cncs.gob.do/category/alertas/"
+  },
+  {
+   "name": "Prensa dominicana reconocida (vía Google Noticias)",
+   "url": "https://news.google.com/"
+  }
+ ],
+ "stats": {
+  "nvd_revisados": 936,
+  "confirmadas": 53,
+  "mostradas": 24
+ },
+ "generated_at": "2026-12-15T12:20:03.305Z"
+}
