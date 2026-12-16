@@ -1,0 +1,1075 @@
+{
+ "date": "2026-12-16",
+ "summary": "Hoy se confirmaron 27 vulnerabilidades críticas o altas en tus tecnologías: 18 críticas y 9 altas. Ninguna de las nuevas aparece todavía como explotada. La más importante es CVE-2026-127430 en Vulnerability in the Service Delivery Platform product of Oracle Fusio (CVSS 9.9).",
+ "urgent": [],
+ "sections": [
+  {
+   "tech": "Windows",
+   "items": [
+    {
+     "cve": "CVE-2026-145711",
+     "product": "Relative path traversal in Windows Admin Center allows an authorized a",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Windows",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Relative path traversal in Windows Admin Center allows an authorized attacker to elevate privileges over a network.",
+     "published": "2026-12-15T20:20:58.363",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145711"
+      },
+      {
+       "name": "Microsoft MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145711"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-145712",
+     "product": "Out-of-bounds read in Windows Distributed File System (DFS) allows an ",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 7.8,
+     "exploited": false,
+     "tech": "Windows",
+     "rd": false,
+     "impact": "Permite a un atacante leer memoria a la que no debería tener acceso, con acceso local al equipo, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Out-of-bounds read in Windows Distributed File System (DFS) allows an authorized attacker to elevate privileges locally.",
+     "published": "2026-12-15T20:20:58.540",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145712"
+      },
+      {
+       "name": "Microsoft MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145712"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-145713",
+     "product": "Relative path traversal in Microsoft AutoUpdate (MAU) allows an author",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 7,
+     "exploited": false,
+     "tech": "Windows",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, con acceso local al equipo, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Relative path traversal in Microsoft AutoUpdate (MAU) allows an authorized attacker to elevate privileges locally.",
+     "published": "2026-12-15T20:20:58.747",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145713"
+      },
+      {
+       "name": "Microsoft MSRC",
+       "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145713"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tech": "Linux",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "WordPress",
+   "items": [
+    {
+     "cve": "CVE-2026-135648",
+     "product": "User Frontend – Membership, User Registration, User Profile, User Directory & Content Restriction with Frontend Post Submission (plugin de WordPress)",
+     "versions": "Hasta la 4.3.15 incluida",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 4.3.15; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The User Frontend – Membership, User Registration, User Profile, User Directory & Content Restriction with Frontend Post Submission plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 4.3.15 This is due to an asymmetry between the protected-shortcode guard in the `submit_post` function — which uses `wpuf_normalize_for_shortcode_check()` to perform a literal `stripos()` search for `[wpuf-registration` — and the save path, which additionally calls `strip_shortcodes()` before persisting content via `wp_insert_post()`; a nested `post_content` payload such as `[wpuf-reg[caption]istration role=\"editor\"]` bypasses the guard's literal match, whereupon `strip_shortcodes()` collapses it into a live `[wpuf-registration role=\"editor\"]` shortcode that is stored and rendered unimpeded because the render-time safety net `wpuf_modify_shortcodes()` is never triggered (the frontend submission path does not write the `_edit_last` post meta it requires), and `is_role_allowed_for_registration()` accepts the Editor role by design since its forbidden-capability list omits `unfiltered_html`, `edit_others_posts`, `publish_pages`, `moderate_comments`, and other editor-level capabilities. This makes it possible for unauthenticated attackers to create a publicly accessible registration form that grants any registrant a full Editor account — with capabilities including `unfiltered_html`, `edit_others_posts`, `delete_others_posts`, `publish_pages`, and `moderate_comments` — by publishing a post that renders the attacker-controlled shortcode and completing the resulting registration. Authentication of Subscriber-level or above is required only when the targeted WPUF form does not have guest posting enabled. Successful exploitation gives the attacker control of a distinct, already-privileged editor account; it does not promote the attacker's original account. Exploitation by unauthenticated attackers requires that a WPUF submission form is configured with post_permission='guest_post' (non-default). On a default installation, where that is not configured, the vulnerability requires attackers with subscriber-level access and above.",
+     "published": "2026-12-16T04:17:45.887",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135648"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-user-frontend/tags/4.3.14/includes/Ajax/Frontend_Form_Ajax.php#L135"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-user-frontend/tags/4.3.14/includes/Ajax/Frontend_Form_Ajax.php#L256"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-user-frontend/tags/4.3.14/includes/Frontend/Registration.php#L170"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-user-frontend/tags/4.3.14/includes/Frontend/Registration.php#L367"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-145201",
+     "product": "VikAppointments Services Booking Calendar (plugin de WordPress)",
+     "versions": "Hasta la 1.2.24 incluida",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.2.24; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The VikAppointments Services Booking Calendar plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.2.24 via the getTemplate function. This is due to missing capability checks on the media.dropupload and configuration.mailpreview AJAX tasks, combined with a bypassable pre-dispatch hook and a publicly leaked nonce. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. A valid nonce is publicly emitted on any page rendering the [vikappointments view=\"employeeslist\"] shortcode, and the capability-check callback can be silently skipped by setting option=other in the request, which rewrites the pre-dispatch hook name to an unregistered hook.",
+     "published": "2026-12-16T04:17:47.283",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145201"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://downloads.wordpress.org/plugin/vikappointments.zip"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/vikappointments/tags/1.2.23/admin/controllers/configuration.php#L666"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/vikappointments/tags/1.2.23/admin/controllers/media.php#L215"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/vikappointments/tags/1.2.23/libraries/adapter/event/dispatcher.php#L258"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-141463",
+     "product": "LocalFonts (plugin de WordPress)",
+     "versions": "Hasta la 2.0.1 incluida",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 2.0.1; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The LocalFonts plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 2.0.1 via the lgfl_process_google_font function. This is due to substring-only URL validation that checks only for the literal string 'fonts.googleapis.com/css' anywhere in the URL, combined with no host allowlist, extension allowlist, MIME type check, or scheme restriction on the fetched content written to disk. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. An unauthenticated attacker can inject a malicious URL into the frontend HTML output by reflecting a crafted value through the ?s= search parameter; the plugin's output-buffer scanner detects the spoofed Google Fonts URL and schedules its download via WP-Cron, requiring no authentication, nonce, victim interaction, or non-default configuration.",
+     "published": "2026-12-16T08:19:17.497",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141463"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/browsefyi-local-font-loader-for-google-fonts/tags/2.0.1/localfonts.php#L283"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/browsefyi-local-font-loader-for-google-fonts/tags/2.0.1/localfonts.php#L383"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/browsefyi-local-font-loader-for-google-fonts/tags/2.0.1/localfonts.php#L393"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/browsefyi-local-font-loader-for-google-fonts/tags/2.0.1/localfonts.php#L425"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-125284",
+     "product": "VikAppointments Services Booking Calendar (plugin de WordPress)",
+     "versions": "Hasta la 1.2.23 incluida",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.2.23; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The VikAppointments Services Booking Calendar plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.2.23 via the upload function. This is due to missing executable-extension validation in the upload function, which bypasses WordPress file upload APIs entirely by calling move_uploaded_file() directly without wp_handle_upload(), wp_check_filetype_and_ext(), or any deny-list for executable extensions. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. Exploitation requires the administrator to have enabled Editable Fields and configured a File custom field with a wildcard or permissive extension filter, which is the default behavior.",
+     "published": "2026-12-16T09:17:45.367",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125284"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/vikappointments/tags/1.2.22/libraries/adapter/filesystem/file.php#L66"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/vikappointments/tags/1.2.22/site/controllers/order.php#L652"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/vikappointments/tags/1.2.22/site/helpers/lib.vikappointments.php#L1287"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/vikappointments/tags/1.2.22/site/helpers/libraries/customfields/types/file.php#L125"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-133427",
+     "product": "WP Steam Auth (plugin de WordPress)",
+     "versions": "Hasta la 0.6.4 incluida",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante saltarse la autenticación, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 0.6.4; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The WP Steam Auth plugin for WordPress is vulnerable to Authentication Bypass in all versions up to, and including, 0.6.4. This is due to the plugin's OpenID login callback trusting any OpenID provider named in the request's 'openid.claimed_id' parameter, and not stopping when the returned identity is not a Steam identity: the Steam ID is then empty, the user lookup drops its value filter, and the first user who has linked a Steam account is logged in. This makes it possible for unauthenticated attackers to log in as that user, which is an administrator when an administrator has linked their Steam account. The vulnerability can only be exploited if at least one user has linked a Steam account; the attacker cannot choose which account is taken over.",
+     "published": "2026-12-16T09:17:45.570",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133427"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-steam-auth/tags/0.6.4/library/openid.php#L911"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-steam-auth/tags/0.6.4/wp-steam-auth.php#L106"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-steam-auth/tags/0.6.4/wp-steam-auth.php#L91"
+      },
+      {
+       "name": "Wordfence Intelligence",
+       "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/547a13c8-ec62-4e92-8745-770b961a2290?source=cve"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-121566",
+     "product": "Gravity Forms (plugin de WordPress)",
+     "versions": "Hasta la 3.2.2 incluida",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 3.2.2; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Gravity Forms plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 3.2.2 via the copy_post_image function. This is due to insufficient authorization and input validation in the REST API v1 key derivation, a wp_hash() oracle exposed via an unauthenticated admin-ajax handler, and missing path canonicalization in copy_post_image allowing extension bypass and directory traversal. This makes it possible for unauthenticated attackers to execute code on the server. Exploitation requires the administrator to have enabled the legacy v1 REST API and saved its auto-generated default keys unchanged running it as an admin user (default), and a Gravity Form must be publicly embedded on the front end so the attacker can reach the wp_hash() oracle via the freely obtainable gform_ajax_submission nonce.",
+     "published": "2026-12-16T10:17:48.090",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121566"
+      },
+      {
+       "name": "Wordfence Intelligence",
+       "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/1974dabf-d8e4-48e5-a52a-4c98cc77c53e?source=cve"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-133408",
+     "product": "ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce (plugin de WordPress)",
+     "versions": "Hasta la 2.0.1 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 2.0.1; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 2.0.1 The `create_contact` handler registered on the `POST /erp/v1/crm/contacts` REST endpoint performs no ownership or role check on the attacker-supplied `id` parameter — only a bare `erp_crm_add_contact` capability check — and, unlike its `update_contact` counterpart, does not strip `email` from the data passed to `erp_insert_people()`, which performs an upsert that silently loads any existing people record whose `id` matches and resolves that record's linked WordPress user via `wp_parse_args`. This makes it possible for authenticated attackers with CRM Agent-level access (or any role carrying the `erp_crm_add_contact` capability) to overwrite the account email address of any WordPress user tied to an ERP people record — including the site Administrator — via `wp_update_user()`, and then complete WordPress's standard password-reset flow to that attacker-controlled address to fully take over the Administrator account. Note that although the schema marks `id` as readonly, `WP_REST_Request` still surfaces raw JSON body parameters, so the readonly designation provides no actual enforcement barrier. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
+     "published": "2026-12-16T03:17:49.713",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133408"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/erp/tags/2.0.0/includes/API/ContactsController.php#L177"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/erp/tags/2.0.0/includes/API/ContactsController.php#L295"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/erp/tags/2.0.0/includes/API/ContactsController.php#L42"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/erp/tags/2.0.0/includes/functions-people.php#L518"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-126719",
+     "product": "Quentn WP (plugin de WordPress)",
+     "versions": "Hasta la 1.2.16 incluida",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.2.16; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Quentn WP plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 1.2.16. The `quentn_reset_password()` function, registered on the `login_init` hook and reachable by unauthenticated requests, computes its autologin signature as a raw SHA-256 hash over the undelimited concatenation of the `vu`, `email`, `api_key`, and `force_login` fields — with no separator or length prefix between them — meaning the hash commits only to the total byte sequence and not to individual field boundaries, so a single legitimately issued `qntn_pwd` token is cryptographically valid for every possible partition of those bytes between `vu` and `email`. This makes it possible for unauthenticated attackers to rewrite the JSON blob so the email field resolves via `get_user_by()` to an Administrator account rather than the original recipient, while the same hash value and the already-satisfied expiry check remain valid, causing the `force_login` branch to issue a WordPress authentication cookie for that Administrator and granting full control over the site. Exploitation requires the attacker to possess a single legitimately issued Quentn autologin link for any lower-privilege account on the site, and to know an Administrator email address whose byte sequence can be formed by shifting the `vu`/`email` boundary within the signed concatenated string. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
+     "published": "2026-12-16T08:19:15.280",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126719"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/quentn-wp/tags/1.2.16/includes/class-quentn-wp-reset-password.php#L13"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/quentn-wp/tags/1.2.16/includes/class-quentn-wp-reset-password.php#L25"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/quentn-wp/tags/1.2.16/includes/class-quentn-wp-reset-password.php#L34"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/quentn-wp/tags/1.2.16/includes/class-quentn-wp-reset-password.php#L77"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-151959",
+     "product": "VikAppointments Services Booking Calendar (plugin de WordPress)",
+     "versions": "Hasta la 1.2.24 incluida",
+     "severity": "Alta",
+     "cvss": 7.5,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar consultas SQL y leer o modificar la base de datos, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.2.24; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The VikAppointments Services Booking Calendar plugin for WordPress is vulnerable to generic SQL Injection via the 'import_args[id_employee]' parameter in all versions up to, and including, 1.2.24 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The administrator capability check can be bypassed entirely by supplying a different value for the POST 'option' parameter, which causes the runtime-derived hook name to change and the check to never fire; a valid nonce required by the endpoint is freely available to unauthenticated visitors on any page rendering the [vikappointments view=\"employeeslist\"] shortcode.",
+     "published": "2026-12-16T05:18:52.750",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151959"
+      },
+      {
+       "name": "WordPress.org",
+       "url": "https://downloads.wordpress.org/plugin/vikappointments.zip"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/vikappointments/tags/1.2.23/admin/controllers/export.php#L69"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/vikappointments/tags/1.2.23/libraries/adapter/event/dispatcher.php#L258"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/vikappointments/tags/1.2.23/site/helpers/libraries/import/classes/locations.php#L199"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-120742",
+     "product": "AMP for WP – Accelerated Mobile Pages (plugin de WordPress)",
+     "versions": "Hasta la 1.1.21 incluida",
+     "severity": "Alta",
+     "cvss": 7.2,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar código malicioso (XSS) que se ejecuta en el navegador de quien visita la página, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.1.21; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The AMP for WP – Accelerated Mobile Pages plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.1.21 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the 'AMP Takeover (Beta)' option to be enabled in the plugin settings (Admin → AMP → Settings → General) for the AMP comment rendering path to be active, and the injected comment must be approved by a moderator before the payload is served to visitors.",
+     "published": "2026-12-15T12:19:45.117",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120742"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/accelerated-mobile-pages/tags/1.1.19/components/comments/comments.php#L77"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/accelerated-mobile-pages/tags/1.1.19/components/comments/comments.php#L89"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/accelerated-mobile-pages/tags/1.1.19/templates/custom-sanitizer.php#L108"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/changeset?reponame=&new=3817785%40accelerated-mobile-pages%2Ftags%2F1.1.22&old=3800000%40accelerated-mobile-pages%2Ftags%2F1.1.21"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-126700",
+     "product": "AMP for WP – Accelerated Mobile Pages (plugin de WordPress)",
+     "versions": "Hasta la 1.1.21 incluida",
+     "severity": "Alta",
+     "cvss": 7.2,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar código malicioso (XSS) que se ejecuta en el navegador de quien visita la página, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.1.21; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The AMP for WP – Accelerated Mobile Pages plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.1.21 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that the attacker's comment is auto-approved via WordPress's default 'previously approved comment author' policy, meaning the attacker must have had at least one prior approved comment on the site, and the targeted post must use the Page Builder Comments module.",
+     "published": "2026-12-15T12:19:45.943",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126700"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/accelerated-mobile-pages/tags/1.1.20/pagebuilder/inc/viewShowFrontData.php#L1096"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/accelerated-mobile-pages/tags/1.1.20/pagebuilder/modules/comments-module.php#L13"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/accelerated-mobile-pages/tags/1.1.20/pagebuilder/modules/comments-module.php#L32"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/changeset?reponame=&new=3817785%40accelerated-mobile-pages%2Ftags%2F1.1.22&old=3800000%40accelerated-mobile-pages%2Ftags%2F1.1.21"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-136892",
+     "product": "AMP for WP – Accelerated Mobile Pages (plugin de WordPress)",
+     "versions": "Hasta la 1.1.22 incluida",
+     "severity": "Alta",
+     "cvss": 7.2,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar código malicioso (XSS) que se ejecuta en el navegador de quien visita la página, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.1.22; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The AMP for WP – Accelerated Mobile Pages plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.1.22 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the attacker to have had at least one previously approved comment under the same name and email address, satisfying WordPress's default comment moderation rule and allowing the payload comment to bypass the moderation queue.",
+     "published": "2026-12-15T12:19:50.407",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136892"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/accelerated-mobile-pages/tags/1.1.22/components/comments/comments.php#L90"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/accelerated-mobile-pages/tags/1.1.22/includes/features/functions.php#L306"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/accelerated-mobile-pages/tags/1.1.22/includes/features/functions.php#L314"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/accelerated-mobile-pages/tags/1.1.22/templates/features.php#L8845"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tech": "Otros",
+   "items": [
+    {
+     "cve": "CVE-2026-127430",
+     "product": "Vulnerability in the Service Delivery Platform product of Oracle Fusio",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.9,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante usar funciones críticas sin iniciar sesión, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Service Delivery Platform product of Oracle Fusion Middleware (component: Messaging Enabler).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.0.0. Easily exploitable vulnerability allows low privileged attacker with network access via T3, IIOP to compromise Service Delivery Platform.  While the vulnerability is in Service Delivery Platform, attacks may significantly impact additional products (scope change).  Successful attacks of this vulnerability can result in takeover of Service Delivery Platform. CVSS 3.1 Base Score 9.9 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:13.520",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127430"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127470",
+     "product": "Vulnerability in the Oracle Forms product of Oracle Fusion Middleware ",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.9,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante usar funciones críticas sin iniciar sesión, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle Forms product of Oracle Fusion Middleware (component: Forms Services, C/S, Charmode).  Supported versions that are affected are 12.2.1.19.0 and  14.1.2.0.0. Easily exploitable vulnerability allows low privileged attacker with network access via HTTP to compromise Oracle Forms.  While the vulnerability is in Oracle Forms, attacks may significantly impact additional products (scope change).  Successful attacks of this vulnerability can result in takeover of Oracle Forms. CVSS 3.1 Base Score 9.9 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:19.413",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127470"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127506",
+     "product": "Vulnerability in the Oracle Text component of Oracle Database Server",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.9,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante usar funciones críticas sin iniciar sesión, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle Text component of Oracle Database Server.  Supported versions that are affected are 19.3-19.33,   21.3-21.24 and   23.4.0-23.26.4. Easily exploitable vulnerability allows low privileged attacker having Create Session privilege with network access via Oracle Net to compromise Oracle Text.  While the vulnerability is in Oracle Text, attacks may significantly impact additional products (scope change).  Successful attacks of this vulnerability can result in takeover of Oracle Text. CVSS 3.1 Base Score 9.9 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:24.523",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127506"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127583",
+     "product": "Vulnerability in the Oracle Hyperion Calculation Manager product of Or",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.9,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante usar funciones críticas sin iniciar sesión, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle Hyperion Calculation Manager product of Oracle Hyperion (component: Rules).   The supported version that is affected is 11.2.26. Easily exploitable vulnerability allows low privileged attacker with network access via HTTP to compromise Oracle Hyperion Calculation Manager.  While the vulnerability is in Oracle Hyperion Calculation Manager, attacks may significantly impact additional products (scope change).  Successful attacks of this vulnerability can result in takeover of Oracle Hyperion Calculation Manager. CVSS 3.1 Base Score 9.9 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:36.800",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127583"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127438",
+     "product": "Vulnerability in the Oracle Managed File Transfer product of Oracle Fu",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle Managed File Transfer product of Oracle Fusion Middleware (component: MFT Runtime Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via SOAP to compromise Oracle Managed File Transfer.  Successful attacks of this vulnerability can result in takeover of Oracle Managed File Transfer. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:14.800",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127438"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127448",
+     "product": "Vulnerability in the Oracle Internet Directory product of Oracle Fusio",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:16.387",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127448"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127451",
+     "product": "Vulnerability in the Oracle Internet Directory product of Oracle Fusio",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:16.930",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127451"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127454",
+     "product": "Vulnerability in the Oracle Internet Directory product of Oracle Fusio",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:17.390",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127454"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127463",
+     "product": "Vulnerability in the Oracle Internet Directory product of Oracle Fusio",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:18.790",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127463"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127468",
+     "product": "Vulnerability in the Oracle Forms product of Oracle Fusion Middleware ",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle Forms product of Oracle Fusion Middleware (component: Forms Services, C/S, Charmode).  Supported versions that are affected are 12.2.1.19.0 and  14.1.2.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Forms.  Successful attacks of this vulnerability can result in takeover of Oracle Forms. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:19.117",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127468"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127507",
+     "product": "Vulnerability in the XML Database component of Oracle Database Server",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the XML Database component of Oracle Database Server.  Supported versions that are affected are 19.3-19.32,   21.3-21.24 and   23.4.0-23.26.3. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTPS to compromise XML Database.  Successful attacks of this vulnerability can result in takeover of XML Database. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+     "published": "2026-12-15T22:19:24.710",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127507"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127434",
+     "product": "Vulnerability in the Oracle Business Process Management Suite product ",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.6,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante usar funciones críticas sin iniciar sesión, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle Business Process Management Suite product of Oracle Fusion Middleware (component: Human Workflow).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.0.0. Easily exploitable vulnerability allows low privileged attacker with network access via SOAP to compromise Oracle Business Process Management Suite.  While the vulnerability is in Oracle Business Process Management Suite, attacks may significantly impact additional products (scope change).  Successful attacks of this vulnerability can result in  unauthorized creation, deletion or modification access to critical data or all Oracle Business Process Management Suite accessible data as well as  unauthorized access to critical data or complete access to all Oracle Business Process Management Suite accessible data. CVSS 3.1 Base Score 9.6 (Confidentiality and Integrity impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N).",
+     "published": "2026-12-15T22:19:14.147",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127434"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/cspudec2026.html"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rd": {
+  "alertas": [
+   {
+    "title": "Explotación de Vulnerabilidad Crítica en React Server Components",
+    "date": "2025-12-23",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-critica-en-react-server-components/",
+    "summary": "Sistemas Afectados React Server Components: Versiones 19.0.0, 19.1.0, 19.1.1 y 19.2.0 paquetes (react-server-dom-webpack,react-server-dom-parcel,react-server-dom-turbopack) Next.js: Versiones 14.3.0-canary.77, 15.x y 16.x Descripción […]",
+    "cves": [
+     "CVE-2025-55182",
+     "CVE-2025-66478"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Explotacion de Vulnerabilidad de Dia Cero en FortiGate",
+    "date": "2025-01-17",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-de-dia-cero-en-fortigate/",
+    "summary": "Sistemas Afectados FortiOS: Versiones 7.0.0 a 7.0.6 y Versiones 7.2.0 a 7.2.1 FortiProxi: Versiones 7.0.0 a 7.0.6 o Versión 7.2.0 […]",
+    "cves": [
+     "CVE-2022-40684"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en productos de Cisco",
+    "date": "2024-01-26",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-productos-de-cisco/",
+    "summary": "Sistemas Afectados Unified Communications Manager (Unified CM) (CSCwd64245) Unified Communications Manager IM & Presence Service (Unified CM IM&P) (CSCwd64276) Unified […]",
+    "cves": [
+     "CVE-2024-20253"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos NetScaler",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-netscaler/",
+    "summary": "Sistemas Afectados NetScaler ADC y NetScaler Gateway 14.1 anteriores a 14.1-12.35 NetScaler ADC y NetScaler Gateway 13.1 anteriores a 13.1-51.15 […]",
+    "cves": [
+     "CVE-2023-6549",
+     "CVE-2023-6548"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en Microsoft SharePoint",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-microsoft-sharepoint/",
+    "summary": "Sistemas Afectados Microsoft SharePoint Server 2019 Descripción Recientemente el equipo de soporte Microsoft ha hecho público la identificación de una […]",
+    "cves": [
+     "CVE-2023-29357"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos Ivanti",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-ivanti/",
+    "summary": "Sistemas Afectados Ivanti ICS 9.x, 22.x e Ivanti Policy Secure Ivanti Connect Secure (9.x, 22.x) e Ivanti Policy Secure Descripción […]",
+    "cves": [
+     "CVE-2023-46805",
+     "CVE-2024-21887"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para enero 2024",
+    "date": "2024-01-17",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Unified Extensible Firmware Interface Windows Themes Windows Online Certificate Status Protocol (OCSP) SnapIn Windows TCP/IP Windows Collaborative Translation Framework […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad alta en Synology Router Manager",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/vulnerabilidad-alta-en-synology-router-manager/",
+    "summary": "Sistemas Afectados Synology Router Manager (SRM) versión 1.3 Synology Router Manager (SRM) versión 1.2 Descripción Recientemente el equipo de soporte […]",
+    "cves": [
+     "CVE-2023-0142"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad en Android para enero 2024",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-en-android-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Android Open Source Project (AOSP) en sus versiones 11, 12, 12L, 13 y 14 Componentes de Google Play, Arm, […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE Cero-Click en Microsoft Windows",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-cero-click-en-microsoft-windows/",
+    "summary": "Sistemas Afectados Microsoft Windows 10.1507 excepto 10.0.10240.20345 Microsoft Windows 10.1607 excepto 10.0.14393.6529 Microsoft Windows 10.1809 excepto 10.0.17763.5206 Microsoft Windows 10.21h2 […]",
+    "cves": [
+     "CVE-2023-35628"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para diciembre 2023",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-diciembre-2023/",
+    "summary": "SISTEMAS AFECTADOS Azure Connected Machine Agent Azure Machine Learning Microsoft Bluetooth Driver Microsoft Dynamics Microsoft Edge (Chromium-based) Microsoft Office Outlook Microsoft […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE en WordPress",
+    "date": "2023-12-08",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-en-wordpress/",
+    "summary": "Sistemas Afectados Versiones de WordPress 6.4.0 a 6.4.1 Descripción El equipo de WordPress Wordfence lanzó la versión 6.4.2 para su […]",
+    "cves": [],
+    "nueva": false
+   }
+  ],
+  "noticias": [
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en la UNPHU ante los desafíos de la inteligencia artificial",
+    "date": "2026-12-11",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-la-unphu-ante-los-desafios-de-la-inteligencia-artificial/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   },
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en el Acuario Nacional con charla sobre gobernanza y corresponsabilidad digital",
+    "date": "2026-12-03",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-el-acuario-nacional-con-charla-sobre-gobernanza-y-corresponsabilidad-digital/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   },
+   {
+    "title": "Estudiantes del Colegio Sagrado Paraíso fortalecen sus conocimientos sobre huella digital y prevención del acoso",
+    "date": "2026-11-28",
+    "url": "https://cncs.gob.do/estudiantes-del-colegio-sagrado-paraiso-fortalecen-sus-conocimientos-sobre-huella-digital-y-prevencion-del-acoso/",
+    "summary": "Santo Domingo, R.D. — El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), en conjunto […]"
+   },
+   {
+    "title": "El CNCS presente en el Congreso Internacional de Educación APRENDO 2026",
+    "date": "2026-11-20",
+    "url": "https://cncs.gob.do/el-cncs-presente-en-el-congreso-internacional-de-educacion-aprendo-2026/",
+    "summary": "Desde el Centro Nacional de Ciberseguridad (CNCS), dependencia de la Dirección Nacional de Inteligencia (DNI), participamos en el Congreso Internacional […]"
+   },
+   {
+    "title": "República Dominicana inaugura CyberWeek@LAC4 2026 para fortalecer la cooperación regional en ciberseguridad",
+    "date": "2026-11-18",
+    "url": "https://cncs.gob.do/republica-dominicana-inaugura-cyberweeklac4-2026-para-fortalecer-la-cooperacion-regional-en-ciberseguridad/",
+    "summary": "Santo Domingo, República Dominicana, 17 de noviembre de 2026. La quinta edición de CyberWeek@LAC4 se inauguró en Santo Domingo bajo […]"
+   },
+   {
+    "title": "Centro Nacional de Ciberseguridad participa en el Séptimo Taller del Programa de Desarrollo de Capacidades Regulatorias en Chile",
+    "date": "2026-11-17",
+    "url": "https://cncs.gob.do/centro-nacional-de-ciberseguridad-participa-en-el-septimo-taller-del-programa-de-desarrollo-de-capacidades-regulatorias-en-chile/",
+    "summary": "Coquimbo, Chile. – El Centro Nacional de Ciberseguridad (CNCS), organismo adscrito a la Dirección Nacional de Inteligencia de la República […]"
+   }
+  ],
+  "prensa": [
+   {
+    "title": "Ciberseguridady protección de datos: autoridades advierten sobre riesgos para la seguridad nacional",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWExOQUNFZ2dubTNKVEYtcmRIaF9CdXUzNHF2MGJDc1ZLT1JrZmxVVkZ2cXRJeXdDMXBib3RFcEh6UnY4MTYtWGo5Mkp5RU1PRjVaM0Raa00yRC1RMDRxUF9MT1ZndlJCU3JQSVVicHJ1MXMzN2N2MWxENDhhMjBIZFduWU1lWnpzS29keVV5ZDRQZ2ZvcEZRSEJQR3V4bkdEU1VKZkhEUDMzcFM1U0dyQTZDV2g5RVNLSDRuWUhn?oc=5",
+    "source": "El Dia.com.do",
+    "date": "2026-12-15"
+   },
+   {
+    "title": "Empresas deben reforzar controles de ciberseguridad ante los nuevos riesgos asociados a la IA",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNU2Y5VFc3MThzVkM2TUdFOTZGNlQ3dTFYTndFS2hyM3psc1hvRWRhRXNxampBNTRMTnFMOXZvaU5mZE5ydlJ4LUFBUkZQQlB4TkdkVHhTd1NyN0FyVDRvUHUwUG5lME03YXFEMU5COE1SWUNYb2ZsTWVMVkZFeUVteGRReVdnbWlxOFZzeDhqdVZwbjBTa0R2UExSQVRoVnUtbkZNc0Vkb3JuMTJFTkw4aldQOU5sNjZaNmNFOEl6VWZVVUU?oc=5",
+    "source": "Periódico elDinero",
+    "date": "2026-12-15"
+   },
+   {
+    "title": "JCE reitera que sus bases de datos no han sido vulneradas ante informaciones difundidas en redes sociales",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPMG5hZEhZTC1vNF8zZU9DQ3pteDZ6ZDZnMlZJV0tQOV9FZ2V5MHpxUXM4MFNwM2V3VGhuM1h6blpxVnBKbzd1Rmg5R3RBTnZoNHlsZDk3RnRxLVF0NlBuVEJoNWRXNjNUd1kwVzBKRXl3WUsteERoMEdHTWgwN2RqLWQ3YndaRU5DZGt2LWtVQ3o2X2JrbmVsU0drcllaR1RxMnRFWklIa1pZcUdvTEFXRS1tUVBlS2xMcDFNTGstSUFybFNQcVJkczViU3RYcDlLUnF4cFpkT2hUeUdVcEhsVUdJeUxhQdIB5gFBVV95cUxPMG5hZEhZTC1vNF8zZU9DQ3pteDZ6ZDZnMlZJV0tQOV9FZ2V5MHpxUXM4MFNwM2V3VGhuM1h6blpxVnBKbzd1Rmg5R3RBTnZoNHlsZDk3RnRxLVF0NlBuVEJoNWRXNjNUd1kwVzBKRXl3WUsteERoMEdHTWgwN2RqLWQ3YndaRU5DZGt2LWtVQ3o2X2JrbmVsU0drcllaR1RxMnRFWklIa1pZcUdvTEFXRS1tUVBlS2xMcDFNTGstSUFybFNQcVJkczViU3RYcDlLUnF4cFpkT2hUeUdVcEhsVUdJeUxhQQ?oc=5",
+    "source": "Acento",
+    "date": "2026-12-15"
+   },
+   {
+    "title": "RD adopta convenio internacional para combatir la ciberdelincuencia",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZjlCSnpvUGVBNGNsU2NYTG90dnZvQ1NoRWFfQVVqaTFRZW5IZkdmdHVDTG94czYyQzk1ZGR6UWM0cmR0ZThCSzczT1g4NHMyY3RON1Zabm50TTNOZzQ4ZWdGQlh6bzlhNzVEakc1SUZpMTVtbTNld1Z3NUFHekw4MnBvNFNvUEcxYUpYdEpMOVN5d2pMRDhUcF9UNlo2UGw2bmxVUFk2blhzNG9SQ1E3ak1QUVZJMFk5RkxmdG1n?oc=5",
+    "source": "El Caribe",
+    "date": "2026-12-15"
+   },
+   {
+    "title": "Abuso y vulnerabilidad infantil: cómo proteger a los niños durante las fiestas navideñas",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPY1FaOEdjbzZ0QTRPY2tiQ25sS2FCVm50MGg0eVU1WUVUUWp2N2RVcU9Pd0NmVU40QnlGSzkwTnlPVThXTUhRV1JZc09TYkh5X2tGYkxJVHBQMTlJREQxSnZqSzhaSUFha0s3dUQ2SVdCZUZ3Uk1RM0p3dF9qMEFPekpRaC1XalNYX1A5RUx6ZVhzSV9IdVhTcmYxbWhtQnBYY0ZqQXlSRnMtZTFzSTFtRHJsVURjVXdy?oc=5",
+    "source": "El Nuevo Diario",
+    "date": "2026-12-14"
+   },
+   {
+    "title": "Policía alerta sobre falso bono navideño de RD$5,000 que circula por WhatsApp",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPek5iNVNlZzBaVmRKcVFycTV1dURsTF82ZzQ2UVlUbXpaY1ZNQkFXa1hBSy1VR0hFVHNMTF9ZNE5PVHVXaUt3ZTYtQXdWYU5Zb0ZRV3RnbzhTbTZiTm5reDNNWC1vWXRVV0dYOTRxYjl1TDh5NmFhWmdGLWtsTThCQnc3aVlQczk4YXpnREVuM2xWQdIBmgFBVV95cUxNdEJuWG84RmNZTG4zUE4xR1FxRWRCcTBxSjZEOTRoc2xzY1lYUnphVmtjR0RqUnRfYm5oZTE0Z3lyclJjWnRzZ0JhVXZERGVNWVY5NFlBaFdVc1h4cFNUVXkyTzFVTlk5MFFiSk1CbVpEelU4MzRhR2k1RkNVLXVLczFXQ2JNUmVEaXgwRFBlTWZhZk92NDY5TWZn?oc=5",
+    "source": "CDN",
+    "date": "2026-12-14"
+   },
+   {
+    "title": "Trump otorgó 90 días a agencias federales de EE.UU. para evaluar riesgos de ciberseguridad",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZmpDQVhDSWRJbFdEaVhXRGRuc1Z6VC1fZS1zcWwyZUowSEtDOXAtMjBFeF92YktMN01qOTVoWDJFeGs0ZnRiTTBPRzRtcExDVjR1cU9ydURYSEVMX3RwUnVYakxzM0g3T3ZSZlhJTnhUNUlhTkZIXzVZZm5OMzNsMUhmZFdfeW9nWko4?oc=5",
+    "source": "N Digital",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "República Checa apaga las webs de la Policía y los bomberos ante un ataque informático",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOFFoWXQwR0lwc1FidVBTY2pBOW5VNzhhT3NlUklfaTZaMTFYamJ1a0NLa0VRRHM5bFlZY1ZEa0c1NE5jc1MzYzJyRjhmVDZmLWJFaWxIM1pEaldJSXZhUHkyQWQ0ZktROER0TjRkZGxJM1Jpbm1MWnF5NE93bFFWZU1LbmN1d3g0MVd2Rll3ZkVWclZCTmVXZ2ZaaDdQTGZTb3lsNjFzT1ZyNFlZSWs3QkRBTldSYVY3dm82NGx4N2k5R3PSAcMBQVVfeXFMTThRaFl0MEdJcHNRYnVQU2NqQTluVTc4YU9zZVJJX2k2WjExWGpidWtDS2tFUURzOWxZWWNWRGtHNTROY3NTM2MyckY4ZlQ2Zi1iRWlsSDNaRGpXSUl2YVB5MkFkNGZLUThEdE40ZGRsSTNSaW5tTFpxeTRPd2xRVmVNS25jdXd4NDFXdkZZd2ZFVnJWQk5lV2dmWmg3UExmU295bDYxc09WcjRZWUlrN0JEQU5XUmFWN3ZvNjRseDdpOUdz?oc=5",
+    "source": "Noticias SIN",
+    "date": "2026-12-12"
+   }
+  ],
+  "avisos": []
+ },
+ "unconfirmed": [
+  {
+   "title": "CVE-2026-149611 · XmlEncoder::decode() refuses documents that have a document type",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149611"
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-149628 · UriSigner checks the hash of a URI against its query string",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149628"
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-151738 · The Xml constraint",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151738"
+    }
+   ]
+  }
+ ],
+ "sources_checked": [
+  {
+   "name": "CISA Known Exploited Vulnerabilities",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "name": "NVD — National Vulnerability Database (NIST)",
+   "url": "https://nvd.nist.gov/"
+  },
+  {
+   "name": "Avisos oficiales de cada fabricante (enlazados en cada vulnerabilidad)",
+   "url": "https://nvd.nist.gov/general/nvd-dashboard"
+  },
+  {
+   "name": "CNCS / CSIRT-RD — alertas de República Dominicana",
+   "url": "https://cncs.gob.do/category/alertas/"
+  },
+  {
+   "name": "Prensa dominicana reconocida (vía Google Noticias)",
+   "url": "https://news.google.com/"
+  }
+ ],
+ "stats": {
+  "nvd_revisados": 1171,
+  "confirmadas": 131,
+  "mostradas": 27
+ },
+ "generated_at": "2026-12-16T11:36:31.465Z"
+}
