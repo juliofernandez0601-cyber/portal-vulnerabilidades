@@ -1,0 +1,470 @@
+{
+ "date": "2026-12-17",
+ "summary": "Hoy se confirmaron 4 vulnerabilidades críticas o altas en tus tecnologías: 1 crítica y 3 altas. 1 ya se está explotando según CISA. La más importante es CVE-2026-131524 en Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software (CVSS 10). Además, CISA añadió 7 vulnerabilidades explotadas en los últimos días: revisa la sección urgente.",
+ "urgent": [
+  {
+   "cve": "CVE-2022-32793",
+   "product": "Apple Multiple Products",
+   "note": "Añadida al catálogo de CISA el 2026-12-16 porque ya se usa en ataques. Sigue la acción requerida por CISA.",
+   "sources": [
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2022-26771",
+   "product": "Apple Multiple Products",
+   "note": "Añadida al catálogo de CISA el 2026-12-16 porque ya se usa en ataques. Sigue la acción requerida por CISA.",
+   "sources": [
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2024-3157",
+   "product": "Google Chromium",
+   "note": "Añadida al catálogo de CISA el 2026-12-16 porque ya se usa en ataques. Sigue la acción requerida por CISA.",
+   "sources": [
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2025-54249",
+   "product": "Adobe Experience Manager",
+   "note": "Añadida al catálogo de CISA el 2026-12-16 porque ya se usa en ataques. Sigue la acción requerida por CISA.",
+   "sources": [
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-142383",
+   "product": "Fortinet FortiWeb",
+   "note": "Añadida al catálogo de CISA el 2026-12-16 porque ya se usa en ataques. Sigue la acción requerida por CISA.",
+   "sources": [
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-131524",
+   "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+   "note": "Añadida al catálogo de CISA el 2026-12-16 porque ya se usa en ataques. Sigue la acción requerida por CISA.",
+   "sources": [
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+    }
+   ]
+  },
+  {
+   "cve": "CVE-2026-145705",
+   "product": "Microsoft Windows",
+   "note": "Añadida al catálogo de CISA el 2026-12-16 porque ya se usa en ataques. Sigue la acción requerida por CISA.",
+   "sources": [
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "tech": "Windows",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "Linux",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "WordPress",
+   "items": [
+    {
+     "cve": "CVE-2026-132599",
+     "product": "Avada (tema de WordPress)",
+     "versions": "Hasta la 7.17 incluida",
+     "severity": "Alta",
+     "cvss": 7.2,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar código malicioso (XSS) que se ejecuta en el navegador de quien visita la página, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 7.17; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Avada theme for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting in versions up to, and including, 7.17 via the legacy Flickr widget (class-fusion-widget-flickr.php). The widget emits an inline JSONP callback (jsonFlickrApi) that concatenates `photo.title` returned by the Flickr `flickr.photos.search` API directly into an `<img alt=\"...\">` attribute without HTML-attribute encoding, and subsequently assigns the resulting markup to `container.innerHTML`. Because the title is attacker-chosen (any Flickr user who uploads a photo that ends up in the configured user/group feed), a crafted title such as `\" onload=\"...\" x=\"` breaks out of the `alt` attribute and injects an executable event handler, which fires when the `<img>` loads. The payload is delivered through Flickr, an external service the site has been configured to consume.",
+     "published": "2026-12-16T12:18:19.723",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132599"
+      },
+      {
+       "name": "Wordfence Intelligence",
+       "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/65c20d6e-0192-4cf7-8bf2-10fd1389e0cb?source=cve"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-93397",
+     "product": "UserPro - Community and User Profile WordPress Plugin (plugin de WordPress)",
+     "versions": "Hasta la 5.1.17 incluida",
+     "severity": "Alta",
+     "cvss": 7.2,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar código malicioso (XSS) que se ejecuta en el navegador de quien visita la página, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 5.1.17; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The UserPro - Community and User Profile WordPress Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'gender' parameter in all versions up to, and including, 5.1.17 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nonce check is explicitly skipped when the form template is set to 'register', allowing unauthenticated attackers to submit arbitrary profile field values without a valid CSRF token.",
+     "published": "2026-12-16T12:18:32.860",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93397"
+      },
+      {
+       "name": "Wordfence Intelligence",
+       "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/734ccf69-a30d-4c5d-aea8-02ad2f3e4438?source=cve"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tech": "Otros",
+   "items": [
+    {
+     "cve": "CVE-2026-131524",
+     "product": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+     "versions": "cisco adaptive security appliance software 9.16.1; cisco adaptive security appliance software 9.16.1.28; cisco adaptive security appliance software 9.16.2; cisco adaptive security appliance software 9.16.2.3",
+     "severity": "Crítica",
+     "cvss": 10,
+     "exploited": true,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante desbordar la memoria y potencialmente ejecutar código, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Acción requerida por CISA: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines. Fecha límite de CISA para agencias de EE. UU.: 2026-12-19.",
+     "description_en": "A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.\r\n\r\nThis vulnerability is due to improper handling of an internal buffer. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device.",
+     "published": "2026-12-16T17:17:53.093",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+      },
+      {
+       "name": "CISA KEV (explotada activamente)",
+       "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+       "name": "Cisco Security Advisory",
+       "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-131525",
+     "product": "A vulnerability in the remote access SSL VPN user authentication proce",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 7.4,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "A vulnerability in the remote access SSL VPN user authentication process of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to obtain a remote VPN SSL connection with no authentication required.\r\n\r\nThis vulnerability is due to a logic error during user authentication. An attacker could exploit this vulnerability by authenticating with a password that could be rejected and leave a stale remote access VPN authentication handle. A successful exploit could allow the attacker to reuse the remote access VPN authentication handle and connect with no authentication.",
+     "published": "2026-12-16T17:17:53.360",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131525"
+      },
+      {
+       "name": "Cisco Security Advisory",
+       "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rd": {
+  "alertas": [
+   {
+    "title": "Explotación de Vulnerabilidad Crítica en React Server Components",
+    "date": "2025-12-23",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-critica-en-react-server-components/",
+    "summary": "Sistemas Afectados React Server Components: Versiones 19.0.0, 19.1.0, 19.1.1 y 19.2.0 paquetes (react-server-dom-webpack,react-server-dom-parcel,react-server-dom-turbopack) Next.js: Versiones 14.3.0-canary.77, 15.x y 16.x Descripción […]",
+    "cves": [
+     "CVE-2025-55182",
+     "CVE-2025-66478"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Explotacion de Vulnerabilidad de Dia Cero en FortiGate",
+    "date": "2025-01-17",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-de-dia-cero-en-fortigate/",
+    "summary": "Sistemas Afectados FortiOS: Versiones 7.0.0 a 7.0.6 y Versiones 7.2.0 a 7.2.1 FortiProxi: Versiones 7.0.0 a 7.0.6 o Versión 7.2.0 […]",
+    "cves": [
+     "CVE-2022-40684"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en productos de Cisco",
+    "date": "2024-01-26",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-productos-de-cisco/",
+    "summary": "Sistemas Afectados Unified Communications Manager (Unified CM) (CSCwd64245) Unified Communications Manager IM & Presence Service (Unified CM IM&P) (CSCwd64276) Unified […]",
+    "cves": [
+     "CVE-2024-20253"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos NetScaler",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-netscaler/",
+    "summary": "Sistemas Afectados NetScaler ADC y NetScaler Gateway 14.1 anteriores a 14.1-12.35 NetScaler ADC y NetScaler Gateway 13.1 anteriores a 13.1-51.15 […]",
+    "cves": [
+     "CVE-2023-6549",
+     "CVE-2023-6548"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en Microsoft SharePoint",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-microsoft-sharepoint/",
+    "summary": "Sistemas Afectados Microsoft SharePoint Server 2019 Descripción Recientemente el equipo de soporte Microsoft ha hecho público la identificación de una […]",
+    "cves": [
+     "CVE-2023-29357"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos Ivanti",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-ivanti/",
+    "summary": "Sistemas Afectados Ivanti ICS 9.x, 22.x e Ivanti Policy Secure Ivanti Connect Secure (9.x, 22.x) e Ivanti Policy Secure Descripción […]",
+    "cves": [
+     "CVE-2023-46805",
+     "CVE-2024-21887"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para enero 2024",
+    "date": "2024-01-17",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Unified Extensible Firmware Interface Windows Themes Windows Online Certificate Status Protocol (OCSP) SnapIn Windows TCP/IP Windows Collaborative Translation Framework […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad alta en Synology Router Manager",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/vulnerabilidad-alta-en-synology-router-manager/",
+    "summary": "Sistemas Afectados Synology Router Manager (SRM) versión 1.3 Synology Router Manager (SRM) versión 1.2 Descripción Recientemente el equipo de soporte […]",
+    "cves": [
+     "CVE-2023-0142"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad en Android para enero 2024",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-en-android-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Android Open Source Project (AOSP) en sus versiones 11, 12, 12L, 13 y 14 Componentes de Google Play, Arm, […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE Cero-Click en Microsoft Windows",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-cero-click-en-microsoft-windows/",
+    "summary": "Sistemas Afectados Microsoft Windows 10.1507 excepto 10.0.10240.20345 Microsoft Windows 10.1607 excepto 10.0.14393.6529 Microsoft Windows 10.1809 excepto 10.0.17763.5206 Microsoft Windows 10.21h2 […]",
+    "cves": [
+     "CVE-2023-35628"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para diciembre 2023",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-diciembre-2023/",
+    "summary": "SISTEMAS AFECTADOS Azure Connected Machine Agent Azure Machine Learning Microsoft Bluetooth Driver Microsoft Dynamics Microsoft Edge (Chromium-based) Microsoft Office Outlook Microsoft […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE en WordPress",
+    "date": "2023-12-08",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-en-wordpress/",
+    "summary": "Sistemas Afectados Versiones de WordPress 6.4.0 a 6.4.1 Descripción El equipo de WordPress Wordfence lanzó la versión 6.4.2 para su […]",
+    "cves": [],
+    "nueva": false
+   }
+  ],
+  "noticias": [
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en la UNPHU ante los desafíos de la inteligencia artificial",
+    "date": "2026-12-11",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-la-unphu-ante-los-desafios-de-la-inteligencia-artificial/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   },
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en el Acuario Nacional con charla sobre gobernanza y corresponsabilidad digital",
+    "date": "2026-12-03",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-el-acuario-nacional-con-charla-sobre-gobernanza-y-corresponsabilidad-digital/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   },
+   {
+    "title": "Estudiantes del Colegio Sagrado Paraíso fortalecen sus conocimientos sobre huella digital y prevención del acoso",
+    "date": "2026-11-28",
+    "url": "https://cncs.gob.do/estudiantes-del-colegio-sagrado-paraiso-fortalecen-sus-conocimientos-sobre-huella-digital-y-prevencion-del-acoso/",
+    "summary": "Santo Domingo, R.D. — El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), en conjunto […]"
+   },
+   {
+    "title": "El CNCS presente en el Congreso Internacional de Educación APRENDO 2026",
+    "date": "2026-11-20",
+    "url": "https://cncs.gob.do/el-cncs-presente-en-el-congreso-internacional-de-educacion-aprendo-2026/",
+    "summary": "Desde el Centro Nacional de Ciberseguridad (CNCS), dependencia de la Dirección Nacional de Inteligencia (DNI), participamos en el Congreso Internacional […]"
+   },
+   {
+    "title": "República Dominicana inaugura CyberWeek@LAC4 2026 para fortalecer la cooperación regional en ciberseguridad",
+    "date": "2026-11-18",
+    "url": "https://cncs.gob.do/republica-dominicana-inaugura-cyberweeklac4-2026-para-fortalecer-la-cooperacion-regional-en-ciberseguridad/",
+    "summary": "Santo Domingo, República Dominicana, 17 de noviembre de 2026. La quinta edición de CyberWeek@LAC4 se inauguró en Santo Domingo bajo […]"
+   },
+   {
+    "title": "Centro Nacional de Ciberseguridad participa en el Séptimo Taller del Programa de Desarrollo de Capacidades Regulatorias en Chile",
+    "date": "2026-11-17",
+    "url": "https://cncs.gob.do/centro-nacional-de-ciberseguridad-participa-en-el-septimo-taller-del-programa-de-desarrollo-de-capacidades-regulatorias-en-chile/",
+    "summary": "Coquimbo, Chile. – El Centro Nacional de Ciberseguridad (CNCS), organismo adscrito a la Dirección Nacional de Inteligencia de la República […]"
+   }
+  ],
+  "prensa": [
+   {
+    "title": "CTC y Armada Dominicana firman acuerdo para fortalecer la formación tecnológica del personal naval",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPWFJRLUNjblMyN2JtZTBfdDY5VjFkUHVkYU8tdlZVOWRfXy11MG1uVWdFQlVKX1ZKZUlXLTl6T0R5Z2NfNk55TFZ1Y0RLc1lLVzAwRmJTUnN6bFU4ODFZRksxcjFkV0ExUnotSVMxcGdQMHEwaGliZEJZTVcyWi1zOTV0QUU1TjQ5NDFPX3BtTUl4U3JsWmVCcEJHRTFucGRlbWI3dWltWlp0ZG9Db245eW85b2FESjFCU1lCbDhKdTZpV2k2SFFMLU9oVXc5TzVtWmZMRlFHbVAwLUNn0gHcAUFVX3lxTE9YUlEtQ2NuUzI3Ym1lMF90NjlWMWRQdWRhTy12VlU5ZF9fLXUwbW5VZ0VCVUpfVkplSVctOXpPRHlnY182TnlMVnVjREtzWUtXMDBGYlNSc3psVTg4MVlGSzFyMWRXQTFSei1JUzFwZ1AwcTBoaWJkQllNVzJaLXM5NXRBRTVONDk0MU9fcG1NSXhTcmxaZUJwQkdFMW5wZGVtYjd1aW1aWnRkb0Nvbjl5bzlvYURKMUJTWUJsOEp1NmlXaTZIUUwtT2hVdzlPNW1aZkxGUUdtUDAtQ2c?oc=5",
+    "source": "Acento",
+    "date": "2026-12-17"
+   },
+   {
+    "title": "Éxito turístico no basta: la resiliencia es clave",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPNDdLU3d2aFJKZ2xTX0QzaWRXcmc4c2tyaFEwS1NzREh4ZWZ0VVhFV0JJWi14YW56eVQzcEdfS0tObnZYV2RpLTduUVAwaHJ6bnpZVnpRU1hNY2NlQTduTjhvTXhVdnhpTUJCTnMzbTlKRGRxS0VNcXF5dDdwSmRuSndkd0VaZDjSAYwBQVVfeXFMTVFtOHhjaVpRMDhKRTBGY1o4SFVCM2lKQ0pOVmFpZGZZWGVKZFpFNlVVYjF6ZFViRUJSLVNkWEozNERDVFBPM1N3Wi12Si1LQ1hwRUQyemRGVTcydE9MQmJsQjQ3RTBST0xZTUZ1NnU2N2FKdzZIWnRidU8wemJFakNiOGd5Z1F0ZkItVGs?oc=5",
+    "source": "Hoy Digital",
+    "date": "2026-12-17"
+   },
+   {
+    "title": "CTC y Armada Dominicana sellan alianza para impulsar transformación tecnológica y fortalecer capacidades del personal naval",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOZzIycG9Jb0pCWkNZQ1Z1T2JyYTNJMHUzVnRHRTFJcWV3OUpteGRJbkkzWWZoVUZJeS1tSG8xZmczN3duTlE5eFNmZnByb2VTV0ZRNzVscWlHSGVldkNzS0pxd2gzV1hfQlRrMnlIWmhJS3Vxckh3Uy1UUmd6akZ3UGE0Q0RxVjRKVWgxQ0N6dE5FQjVuWVYtNWl6cjltc2NZaHM5LU8tM2VsSHJtVWxIMTNLajBubl9KMWtJSllGRUMxRU5kbmx2bTlaSGRpWC1mLXpUaW94SnVaVTlTZ0l6UDVJNHUtaDdw?oc=5",
+    "source": "El Nuevo Diario",
+    "date": "2026-12-16"
+   },
+   {
+    "title": "INTEC advierte ausencia de inventario de edificaciones impide medir el riesgo sísmico en RD",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNU3RHd3hjeHpXWWwyNWRCUHE0SzM2NC00S1d4WWZJUmNMZ1FJYzFvMXBONFJKZVd4eUVQaG9kNk53ZDJ3QlFFZGtLTk50Nk9KR0pSWWpPRmp0QUZJOGZYMGp6RHVMRG5CNlc3U0tvTkJpdjlLbnVrS05QbEJtbkNmTVk3S01CQ29YZUhKa0lpZE9ZRnBtZ3lZS05hdXR2Nm5uLWNnTWZUX3ZBWEhzN1NKNjFVamF1c195bTQ2TXlObTYyYmFDUVpR0gHMAUFVX3lxTE90TV94Z0lkNEQ4NmNJLW52Z2VfMHJGdkVnRkgtWVZRLUp0TXl4RzB3dk1Dcjdsd2lQdU1QUkpaX1djTlduUUZNd3RNNEVuaXROTTZJcUNrdEoxSEVpemJBZE56ODF3NnZSbUhIVlYtNGktekp3bG1tZ1FQOHh0a18xUDljaXltUUZSUlZWbUlBTDRRX21iSGtpQTE0VHZTQUpvcEUzVldOQ0FhOGZoUnB3aENqZUkyY0VsbjVJUDkySXdpTlkxREhsQmhpbw?oc=5",
+    "source": "El Nacional — La voz de todos",
+    "date": "2026-12-16"
+   },
+   {
+    "title": "Abinader inaugura extensión del ITLA en Barahona con capacidad para 1,350 estudiantes",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQbjYtSjVObElnZF9ZVTBsdEpGeTk5ZXRraXhxQTdxUGVQV200QzN1S0tYTnhaYlY3bHdLVFN1aXdOS2FaMU82S185MVpSeGZxWmQ5bmh3RlB2Zmo2cXV2eFFhTUptSk1mS2hSWld4Zy02SGpMeHFXNFRfN0xNcnNzOEdNTlBGS1RQLUZzazFMZ3ZNdUlmTGZ0bjhmVWNTRGpOekhXclpoMGhvSmNzOXZIbEcwcG9zVzhRN3ZPUjJYRFViRURqbi1LM2d5S19GMXFr0gHQAUFVX3lxTFBuNi1KNU5sSWdkX1lVMGx0SkZ5OTlldGtpeHFBN3FQZVBXbTRDM3VLS1hOeFpiVjdsd0tUU3Vpd05LYVoxTzZLXzkxWlJ4ZnFaZDluaHdGUHZmajZxdXZ4UWFNSm1KTWZLaFJaV3hnLTZIakx4cVc0VF83TE1yc3M4R01OUEZLVFAtRnNrMUxndk11SWZMZnRuOGZVY1NEak56SFdyWmgwaG9KY3M5dkhsRzBwb3NXOFE3dk9SMlhEVWJFRGpuLUszZ3lLX0YxcWs?oc=5",
+    "source": "Acento",
+    "date": "2026-12-16"
+   },
+   {
+    "title": "Ciberseguridady protección de datos: autoridades advierten sobre riesgos para la seguridad nacional",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWExOQUNFZ2dubTNKVEYtcmRIaF9CdXUzNHF2MGJDc1ZLT1JrZmxVVkZ2cXRJeXdDMXBib3RFcEh6UnY4MTYtWGo5Mkp5RU1PRjVaM0Raa00yRC1RMDRxUF9MT1ZndlJCU3JQSVVicHJ1MXMzN2N2MWxENDhhMjBIZFduWU1lWnpzS29keVV5ZDRQZ2ZvcEZRSEJQR3V4bkdEU1VKZkhEUDMzcFM1U0dyQTZDV2g5RVNLSDRuWUhn?oc=5",
+    "source": "El Dia.com.do",
+    "date": "2026-12-15"
+   },
+   {
+    "title": "Empresas deben reforzar controles de ciberseguridad ante los nuevos riesgos asociados a la IA",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNU2Y5VFc3MThzVkM2TUdFOTZGNlQ3dTFYTndFS2hyM3psc1hvRWRhRXNxampBNTRMTnFMOXZvaU5mZE5ydlJ4LUFBUkZQQlB4TkdkVHhTd1NyN0FyVDRvUHUwUG5lME03YXFEMU5COE1SWUNYb2ZsTWVMVkZFeUVteGRReVdnbWlxOFZzeDhqdVZwbjBTa0R2UExSQVRoVnUtbkZNc0Vkb3JuMTJFTkw4aldQOU5sNjZaNmNFOEl6VWZVVUU?oc=5",
+    "source": "Periódico elDinero",
+    "date": "2026-12-15"
+   },
+   {
+    "title": "RD adopta convenio internacional para combatir la ciberdelincuencia",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZjlCSnpvUGVBNGNsU2NYTG90dnZvQ1NoRWFfQVVqaTFRZW5IZkdmdHVDTG94czYyQzk1ZGR6UWM0cmR0ZThCSzczT1g4NHMyY3RON1Zabm50TTNOZzQ4ZWdGQlh6bzlhNzVEakc1SUZpMTVtbTNld1Z3NUFHekw4MnBvNFNvUEcxYUpYdEpMOVN5d2pMRDhUcF9UNlo2UGw2bmxVUFk2blhzNG9SQ1E3ak1QUVZJMFk5RkxmdG1n?oc=5",
+    "source": "El Caribe",
+    "date": "2026-12-15"
+   }
+  ],
+  "avisos": []
+ },
+ "unconfirmed": [],
+ "sources_checked": [
+  {
+   "name": "CISA Known Exploited Vulnerabilities",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "name": "NVD — National Vulnerability Database (NIST)",
+   "url": "https://nvd.nist.gov/"
+  },
+  {
+   "name": "Avisos oficiales de cada fabricante (enlazados en cada vulnerabilidad)",
+   "url": "https://nvd.nist.gov/general/nvd-dashboard"
+  },
+  {
+   "name": "CNCS / CSIRT-RD — alertas de República Dominicana",
+   "url": "https://cncs.gob.do/category/alertas/"
+  },
+  {
+   "name": "Prensa dominicana reconocida (vía Google Noticias)",
+   "url": "https://news.google.com/"
+  }
+ ],
+ "stats": {
+  "nvd_revisados": 780,
+  "confirmadas": 4,
+  "mostradas": 4
+ },
+ "generated_at": "2026-12-17T11:27:18.694Z"
+}
