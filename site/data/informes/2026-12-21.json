@@ -1,0 +1,635 @@
+{
+ "date": "2026-12-21",
+ "summary": "Hoy se confirmaron 15 vulnerabilidades críticas o altas en tus tecnologías: 5 críticas y 10 altas. Ninguna de las nuevas aparece todavía como explotada. La más importante es CVE-2026-115258 en The Chat AI with Dispatcher WordPress plugin before 2 (CVSS 10).",
+ "urgent": [],
+ "sections": [
+  {
+   "tech": "Windows",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "Linux",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "WordPress",
+   "items": [
+    {
+     "cve": "CVE-2026-115258",
+     "product": "The Chat AI with Dispatcher WordPress plugin before 2",
+     "versions": "Anteriores a la 2.3",
+     "severity": "Crítica",
+     "cvss": 10,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a la versión 2.3 o posterior.",
+     "description_en": "The Chat AI with Dispatcher WordPress plugin before 2.3 does not properly validate a user-supplied file path before deleting the referenced file, allowing unauthenticated users to delete arbitrary files on the server, which can lead to denial of service or, by removing core configuration files, a full site takeover. This requires the Chat AI with Dispatcher WordPress plugin before 2.3's public chat widget to be active.",
+     "published": "2026-12-20T20:26:19.223",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115258"
+      },
+      {
+       "name": "WPScan",
+       "url": "https://wpscan.com/vulnerability/c5cbc758-9968-43f4-9f17-989df66bbe63/"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-115234",
+     "product": "The User Forms WordPress plugin before 1",
+     "versions": "Anteriores a la 1.3",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a la versión 1.3 o posterior.",
+     "description_en": "The User Forms WordPress plugin before 1.3 does not properly restrict which account data can be set during its unauthenticated registration process, allowing an attacker to register an account and simultaneously grant it the administrator role, leading to a full site takeover.",
+     "published": "2026-12-20T20:26:17.027",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115234"
+      },
+      {
+       "name": "WPScan",
+       "url": "https://wpscan.com/vulnerability/af07f62d-3967-4bea-8976-6a6d7f1f95e9/"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-115238",
+     "product": "The WP Roster WordPress plugin before 2",
+     "versions": "Anteriores a la 2.35",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a la versión 2.35 o posterior.",
+     "description_en": "The WP Roster WordPress plugin before 2.35 does not perform any authentication, capability, or ownership check in a function that updates WordPress user accounts, allowing unauthenticated attackers to overwrite any user's email address, including an administrator's, and, via the standard password-reset flow, take over the account and gain full control of the site.",
+     "published": "2026-12-20T20:26:17.297",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115238"
+      },
+      {
+       "name": "WPScan",
+       "url": "https://wpscan.com/vulnerability/3655ec19-da51-4ae1-a4bd-b48def95cb39/"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-128900",
+     "product": "The Photo & Video Reviews for WooCommerce — PVR Media Reviews WordPres",
+     "versions": "Anteriores a la 1.3.8",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a la versión 1.3.8 o posterior.",
+     "description_en": "The Photo & Video Reviews for WooCommerce — PVR Media Reviews WordPress plugin before 1.3.8 does not properly validate the type of files uploaded with reviews, allowing unauthenticated users to upload arbitrary files, including PHP files, and achieve remote code execution.",
+     "published": "2026-12-20T20:43:39.017",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128900"
+      },
+      {
+       "name": "WPScan",
+       "url": "https://wpscan.com/vulnerability/4ccf8efe-14bf-486f-b463-92184a44c743/"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-121488",
+     "product": "The Ninja Job Board WordPress plugin before 2",
+     "versions": "Anteriores a la 2.0.0",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar código malicioso (XSS) que se ejecuta en el navegador de quien visita la página, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Actualiza a la versión 2.0.0 o posterior.",
+     "description_en": "The Ninja Job Board WordPress plugin before 2.0.0 does not validate that file names submitted with an application belong to files it uploaded, and does not escape them when displaying the application to administrators, allowing unauthenticated users to perform Stored Cross-Site Scripting attacks against administrators.",
+     "published": "2026-12-20T20:35:03.717",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121488"
+      },
+      {
+       "name": "WPScan",
+       "url": "https://wpscan.com/vulnerability/14d9a826-bbb5-476a-aca8-497292483fc7/"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-121490",
+     "product": "The Ninja Job Board WordPress plugin before 2",
+     "versions": "Anteriores a la 2.0.0",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar código malicioso (XSS) que se ejecuta en el navegador de quien visita la página, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Actualiza a la versión 2.0.0 o posterior.",
+     "description_en": "The Ninja Job Board WordPress plugin before 2.0.0 does not sanitise and escape job application field values before storing them and displaying them in the admin dashboard, allowing unauthenticated users to perform Stored Cross-Site Scripting attacks against administrators.",
+     "published": "2026-12-20T20:35:03.870",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121490"
+      },
+      {
+       "name": "WPScan",
+       "url": "https://wpscan.com/vulnerability/5b418bd0-4d17-4ad3-88d4-2071aa4ca221/"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-123048",
+     "product": "The Webcake  WordPress plugin before 1",
+     "versions": "Anteriores a la 1.3",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar código malicioso (XSS) que se ejecuta en el navegador de quien visita la página, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Actualiza a la versión 1.3 o posterior.",
+     "description_en": "The Webcake  WordPress plugin before 1.3 does not properly restrict access to one of its page-management endpoints, relying only on a loose comparison of an attacker-supplied API key, allowing unauthenticated users to create, delete and replace published pages and to store arbitrary JavaScript that executes in the sessions of visitors and administrators.",
+     "published": "2026-12-20T20:36:53.910",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123048"
+      },
+      {
+       "name": "WPScan",
+       "url": "https://wpscan.com/vulnerability/ca652fce-9afd-4409-a9d8-d9a3d0f48827/"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-152352",
+     "product": "Cross-Site Request Forgery (CSRF) vulnerability in WPCreatix Media Swe",
+     "versions": "Anteriores a la 1.4.1",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante engañar a un usuario para que haga acciones sin saberlo (CSRF), a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Actualiza a la versión 1.4.1 o posterior.",
+     "description_en": "Cross-Site Request Forgery (CSRF) vulnerability in WPCreatix Media Sweep – WordPress Media Cleaner media-sweep allows Cross Site Request Forgery.This issue affects Media Sweep – WordPress Media Cleaner: from n/a before 1.4.1.",
+     "published": "2026-12-20T21:13:53.343",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152352"
+      },
+      {
+       "name": "Patchstack",
+       "url": "https://patchstack.com/database/wordpress/plugin/media-sweep/vulnerability/wordpress-media-sweep-wordpress-media-cleaner-plugin-1-4-1-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-152378",
+     "product": "Cross-Site Request Forgery (CSRF) vulnerability in WPManageNinja Fluen",
+     "versions": "Anteriores a la 0.4.1",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante engañar a un usuario para que haga acciones sin saberlo (CSRF), a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Actualiza a la versión 0.4.1 o posterior.",
+     "description_en": "Cross-Site Request Forgery (CSRF) vulnerability in WPManageNinja Fluent Connect &#8211; Connect ThriveCart with your WordPress and FluentCRM fluent-connect allows Cross Site Request Forgery.This issue affects Fluent Connect &#8211; Connect ThriveCart with your WordPress and FluentCRM: from n/a before 0.4.1.",
+     "published": "2026-12-20T21:13:55.527",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152378"
+      },
+      {
+       "name": "Patchstack",
+       "url": "https://patchstack.com/database/wordpress/plugin/fluent-connect/vulnerability/wordpress-fluent-connect-connect-thrivecart-with-your-wordpress-and-fluentcrm-plugin-0-4-1-cross-site-request-forgery-csrf-vulnerability?_s_id=cve"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127001",
+     "product": "The Court Reservation  WordPress plugin before 1",
+     "versions": "Anteriores a la 1.12.5",
+     "severity": "Alta",
+     "cvss": 8.6,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar consultas SQL y leer o modificar la base de datos, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a la versión 1.12.5 o posterior.",
+     "description_en": "The Court Reservation  WordPress plugin before 1.12.5 does not properly sanitize and escape a parameter before using it in a SQL statement, allowing unauthenticated users to perform SQL injection attacks and read arbitrary data from the database.",
+     "published": "2026-12-20T20:42:14.660",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127001"
+      },
+      {
+       "name": "WPScan",
+       "url": "https://wpscan.com/vulnerability/56f2784f-fb17-418d-91aa-39eff23ead69/"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127049",
+     "product": "The Library Viewer WordPress plugin before 3",
+     "versions": "Anteriores a la 3.3.2",
+     "severity": "Alta",
+     "cvss": 8.6,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante leer o escribir archivos fuera de las carpetas permitidas, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a la versión 3.3.2 o posterior.",
+     "description_en": "The Library Viewer WordPress plugin before 3.3.2 does not prevent path traversal in its front-end file viewer, allowing unauthenticated users to download arbitrary files from the server, including files outside the WordPress directory, when the viewer is in use on a page. Files whose names contain .php or .ini are refused by default.",
+     "published": "2026-12-20T20:42:16.937",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127049"
+      },
+      {
+       "name": "WPScan",
+       "url": "https://wpscan.com/vulnerability/1521f2ab-258d-4c92-af0c-dfb946babab2/"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-115239",
+     "product": "The WP Roster WordPress plugin before 2",
+     "versions": "Anteriores a la 2.35",
+     "severity": "Alta",
+     "cvss": 8.2,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a la versión 2.35 o posterior.",
+     "description_en": "The WP Roster WordPress plugin before 2.35 does not perform capability, nonce, or ownership checks on one of its member-update actions, allowing unauthenticated attackers to modify any user's profile and write arbitrary user metadata on any account, including overwriting an administrator's stored capabilities to strip their access and lock them out.",
+     "published": "2026-12-20T20:26:17.390",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115239"
+      },
+      {
+       "name": "WPScan",
+       "url": "https://wpscan.com/vulnerability/eb6b95c9-4aba-4777-a98c-5c47b2c98958/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tech": "Otros",
+   "items": [
+    {
+     "cve": "CVE-2026-127465",
+     "product": "Vulnerability in the OpenGrok product of Oracle Open Source Projects",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the OpenGrok product of Oracle Open Source Projects.   The supported version that is affected is 1.15.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise OpenGrok.  Successful attacks of this vulnerability can result in takeover of OpenGrok. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+     "published": "2026-12-20T20:42:52.293",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127465"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/all-oracle-cves-outside-other-oracle-public-documents.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127586",
+     "product": "Vulnerability in the Oracle OCI CLI product of Oracle Open Source Proj",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the Oracle OCI CLI product of Oracle Open Source Projects.   The supported version that is affected is 3.94.1. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle OCI CLI.  Successful attacks require human interaction from a person other than the attacker. Successful attacks of this vulnerability can result in takeover of Oracle OCI CLI. CVSS 3.1 Base Score 8.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H).",
+     "published": "2026-12-20T20:43:03.510",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127586"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/all-oracle-cves-outside-other-oracle-public-documents.html"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-127503",
+     "product": "Vulnerability in the OpenGrok product of Oracle Open Source Projects",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 7.5,
+     "exploited": false,
+     "tech": "Otros",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Aplica la actualización o el parche indicado en el aviso oficial enlazado.",
+     "description_en": "Vulnerability in the OpenGrok product of Oracle Open Source Projects.  Supported versions that are affected are 1.3.9 - 1.14.19. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise OpenGrok.  Successful attacks of this vulnerability can result in  unauthorized access to critical data or complete access to all OpenGrok accessible data. CVSS 3.1 Base Score 7.5 (Confidentiality impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N).",
+     "published": "2026-12-20T20:42:55.663",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127503"
+      },
+      {
+       "name": "Oracle Security Alert",
+       "url": "https://www.oracle.com/security-alerts/all-oracle-cves-outside-other-oracle-public-documents.html"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rd": {
+  "alertas": [
+   {
+    "title": "Explotación de Vulnerabilidad Crítica en React Server Components",
+    "date": "2025-12-23",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-critica-en-react-server-components/",
+    "summary": "Sistemas Afectados React Server Components: Versiones 19.0.0, 19.1.0, 19.1.1 y 19.2.0 paquetes (react-server-dom-webpack,react-server-dom-parcel,react-server-dom-turbopack) Next.js: Versiones 14.3.0-canary.77, 15.x y 16.x Descripción […]",
+    "cves": [
+     "CVE-2025-55182",
+     "CVE-2025-66478"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Explotacion de Vulnerabilidad de Dia Cero en FortiGate",
+    "date": "2025-01-17",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-de-dia-cero-en-fortigate/",
+    "summary": "Sistemas Afectados FortiOS: Versiones 7.0.0 a 7.0.6 y Versiones 7.2.0 a 7.2.1 FortiProxi: Versiones 7.0.0 a 7.0.6 o Versión 7.2.0 […]",
+    "cves": [
+     "CVE-2022-40684"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en productos de Cisco",
+    "date": "2024-01-26",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-productos-de-cisco/",
+    "summary": "Sistemas Afectados Unified Communications Manager (Unified CM) (CSCwd64245) Unified Communications Manager IM & Presence Service (Unified CM IM&P) (CSCwd64276) Unified […]",
+    "cves": [
+     "CVE-2024-20253"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos NetScaler",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-netscaler/",
+    "summary": "Sistemas Afectados NetScaler ADC y NetScaler Gateway 14.1 anteriores a 14.1-12.35 NetScaler ADC y NetScaler Gateway 13.1 anteriores a 13.1-51.15 […]",
+    "cves": [
+     "CVE-2023-6549",
+     "CVE-2023-6548"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en Microsoft SharePoint",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-microsoft-sharepoint/",
+    "summary": "Sistemas Afectados Microsoft SharePoint Server 2019 Descripción Recientemente el equipo de soporte Microsoft ha hecho público la identificación de una […]",
+    "cves": [
+     "CVE-2023-29357"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos Ivanti",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-ivanti/",
+    "summary": "Sistemas Afectados Ivanti ICS 9.x, 22.x e Ivanti Policy Secure Ivanti Connect Secure (9.x, 22.x) e Ivanti Policy Secure Descripción […]",
+    "cves": [
+     "CVE-2023-46805",
+     "CVE-2024-21887"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para enero 2024",
+    "date": "2024-01-17",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Unified Extensible Firmware Interface Windows Themes Windows Online Certificate Status Protocol (OCSP) SnapIn Windows TCP/IP Windows Collaborative Translation Framework […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad alta en Synology Router Manager",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/vulnerabilidad-alta-en-synology-router-manager/",
+    "summary": "Sistemas Afectados Synology Router Manager (SRM) versión 1.3 Synology Router Manager (SRM) versión 1.2 Descripción Recientemente el equipo de soporte […]",
+    "cves": [
+     "CVE-2023-0142"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad en Android para enero 2024",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-en-android-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Android Open Source Project (AOSP) en sus versiones 11, 12, 12L, 13 y 14 Componentes de Google Play, Arm, […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE Cero-Click en Microsoft Windows",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-cero-click-en-microsoft-windows/",
+    "summary": "Sistemas Afectados Microsoft Windows 10.1507 excepto 10.0.10240.20345 Microsoft Windows 10.1607 excepto 10.0.14393.6529 Microsoft Windows 10.1809 excepto 10.0.17763.5206 Microsoft Windows 10.21h2 […]",
+    "cves": [
+     "CVE-2023-35628"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para diciembre 2023",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-diciembre-2023/",
+    "summary": "SISTEMAS AFECTADOS Azure Connected Machine Agent Azure Machine Learning Microsoft Bluetooth Driver Microsoft Dynamics Microsoft Edge (Chromium-based) Microsoft Office Outlook Microsoft […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE en WordPress",
+    "date": "2023-12-08",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-en-wordpress/",
+    "summary": "Sistemas Afectados Versiones de WordPress 6.4.0 a 6.4.1 Descripción El equipo de WordPress Wordfence lanzó la versión 6.4.2 para su […]",
+    "cves": [],
+    "nueva": false
+   }
+  ],
+  "noticias": [
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en la UNPHU ante los desafíos de la inteligencia artificial",
+    "date": "2026-12-11",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-la-unphu-ante-los-desafios-de-la-inteligencia-artificial/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   },
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en el Acuario Nacional con charla sobre gobernanza y corresponsabilidad digital",
+    "date": "2026-12-03",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-el-acuario-nacional-con-charla-sobre-gobernanza-y-corresponsabilidad-digital/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   },
+   {
+    "title": "Estudiantes del Colegio Sagrado Paraíso fortalecen sus conocimientos sobre huella digital y prevención del acoso",
+    "date": "2026-11-28",
+    "url": "https://cncs.gob.do/estudiantes-del-colegio-sagrado-paraiso-fortalecen-sus-conocimientos-sobre-huella-digital-y-prevencion-del-acoso/",
+    "summary": "Santo Domingo, R.D. — El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), en conjunto […]"
+   },
+   {
+    "title": "El CNCS presente en el Congreso Internacional de Educación APRENDO 2026",
+    "date": "2026-11-20",
+    "url": "https://cncs.gob.do/el-cncs-presente-en-el-congreso-internacional-de-educacion-aprendo-2026/",
+    "summary": "Desde el Centro Nacional de Ciberseguridad (CNCS), dependencia de la Dirección Nacional de Inteligencia (DNI), participamos en el Congreso Internacional […]"
+   },
+   {
+    "title": "República Dominicana inaugura CyberWeek@LAC4 2026 para fortalecer la cooperación regional en ciberseguridad",
+    "date": "2026-11-18",
+    "url": "https://cncs.gob.do/republica-dominicana-inaugura-cyberweeklac4-2026-para-fortalecer-la-cooperacion-regional-en-ciberseguridad/",
+    "summary": "Santo Domingo, República Dominicana, 17 de noviembre de 2026. La quinta edición de CyberWeek@LAC4 se inauguró en Santo Domingo bajo […]"
+   },
+   {
+    "title": "Centro Nacional de Ciberseguridad participa en el Séptimo Taller del Programa de Desarrollo de Capacidades Regulatorias en Chile",
+    "date": "2026-11-17",
+    "url": "https://cncs.gob.do/centro-nacional-de-ciberseguridad-participa-en-el-septimo-taller-del-programa-de-desarrollo-de-capacidades-regulatorias-en-chile/",
+    "summary": "Coquimbo, Chile. – El Centro Nacional de Ciberseguridad (CNCS), organismo adscrito a la Dirección Nacional de Inteligencia de la República […]"
+   }
+  ],
+  "prensa": [
+   {
+    "title": "No son los vietnamitas, son las tecnologías",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQzVoS1hBRzhCRFV1X05ka1FfQ1gwS1JGTE5ISXF4OEdWMGFjOG1iVi1meFFzUk02YmhIX3BlSjJFeHlSVUtsYVJiNU1BazQyQ2JHcU42b0ZOUU1mcjV6d2pKdUJZRnF1eU84MmxXWkdVOTdFT29YcGJTTWI2RmNKRklTRVJFaE91dC1hVEcyYmVYV3haQk5leVRBbVhFcUYydkHSAacBQVVfeXFMTmhNbVN5TGxweXRRWHZQNkpqR21SclRiT2UzUlFJNzlFVHJJRWVNbW1LcElLZldHYUJES3FuZGI3N0RpYXJaWk5pRlVDVGxHOFpiMXNSeXY0Z0toMmJmOEpOa2R1M0VEYzhBOURaNnUtY1RqaEFoWlhxWE5uY0c1WGFSU1lIYjlsLU1veUVOeW9kblhZTVZOWTdfalRVeURnRjNINHpEOTQ?oc=5",
+    "source": "Diario Libre",
+    "date": "2026-12-21"
+   },
+   {
+    "title": "¿Qué estudiar en República Dominicana ante los cambios del mercado laboral hacia 2032?",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTUU1cHZzdkUzaWgtel9mOFVTeDVtUWVfMUszRmxYNmcxZVFoR241LTdfNUtMN2tlbjR5c2hrQkZ1YjN4OUVWTy1CWmtGbDhjR244VTB6UUFkTjhEdkpkSzZ2MFhLU3IzU21FV1FHMV9rYWtzV3p3cHk0MDdpVWo0c2dyejhIRU5WM2QyTGZWbWhEbTc5VE5qT2t1bnk3M29oa2tCQjlXYm5NcEppbmtOYjNFZklfWTRTOXRqMNIBwgFBVV95cUxNTllOaXA5c2Q5Q3hhaldobkJkajN0bnByYkRxUlcwb2NxRDNxOWFVYnlOZVBaSDR0TkN3ME40Uk5EWUJ5RS05azlXaUdNZm53UHZYZUZJelhpME5EUktPV1VLNEhjbjJieDl5LUpPbzV1Z05va2lBYTh0MTRHaFVlY0R1YnJpT09NZElLRzNYTnI4VUVOUXZ2cG51b2g1WTVyRG9KenRWYm4zZklUZkdFV1M4NzdmbmtpRU1UZmlCLUdNQQ?oc=5",
+    "source": "Diario Libre",
+    "date": "2026-12-20"
+   },
+   {
+    "title": "Altice anuncia un reforzamiento de la seguridad de sus sistemas tras exposición parcial de datos",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQLUM0aERGWDJveG5Ibkt1Ulc3cW5VMUR3S3RKVXBFV1FDQ2M3S1hkVzZwMVYxeVBBTlVfWW5VZmJUMDZBd3pNWmFxeHJheVFYbTExSURRS0JxeEpYb1Q5TFFtQmRYWVJfRXlBU0xhbEM2Q01mNFgyazZqT1ZTcXlQa29nQ1dsb1FnMTBodzl6SjlMYWcydDVWZ2RHQXp3d1VtSzFuSzdxcWVBT2tOcG1hM2hFb3lwMWswS0t4dVYyLXJUUHFB?oc=5",
+    "source": "El Nuevo Diario",
+    "date": "2026-12-20"
+   },
+   {
+    "title": "Fundación Cruz Jiminián entrega 1,200 raciones alimenticias por Navidad con apoyo de la DASAC",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaHE2eFZhc1RLVjdaSDdNR3NLYVZsMjJrbWZCcFhtZUp3eGdBdHJyeklPS3pxaVZDWm9PZXM4NFl6LTNRZTFiM2dHR0VUanFBMDRaX1BsS3pZUGM2XzVsRllFTU9ueE1iMUgyRGRvUnBVR0tVSHZZeGhra0ttbmJNMGpUTHlYTTVEa2t4bkQ1Q2lxamNDTlNWaTUxU0F1U0MzbXNLX1RSakJWQkNjYUxhSU8yREw?oc=5",
+    "source": "El Dia.com.do",
+    "date": "2026-12-20"
+   },
+   {
+    "title": "Afirman empresas deben reforzar controles de ciberseguridad ante nuevos riesgos por IA",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeVJseDRYalVvclgySzkzVlN6OGg2RXlnNmE4bXhnT0hfd1ltd3h0eXFkaFNMYmxYaWJjQkRqd2lVZUF1c1p4ZS1TS3lyeVJpY0NodEM3WlZKbkVkMU5WZGxTRmVkQzc0Nnc0XzR5MmJZODQyc1JtMk16MmxwZDN4OWZFNFAwUkhPNGlBMEM2WmpWSlF1TkJQcnhTNjYzRkdXZGlPby10R3ZfSlh6ZWZTamY2c0FhMk0?oc=5",
+    "source": "El Nuevo Diario",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "Banco Agrícola administrará fondo para ayudar a privados de libertad con fianzas de hasta RD$20,000",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdkl0UHlKMjJJbzhYcUxIajdnOG4yX1Y3WEltS2xZaHhNNTZaU04tZUJIWnE3aXMwd2ktWVFlVXQwY3BCeEZXSjFXcS1Cd1doVWEtYlJKOVNvcnJ1dk04QjNRdkRQVVdHckFabjFTQ2dTMW1VRWROeGJacVp2ZTFZVUZlM1dEUUlPVDZrVkJrQkdDVTQwaXBfbFlTUm4zQWEzU0MtR1JrUWFueVhHSjJmQUFLX09zc3Y0U1NYUkhsWllMNllzYWk4SVd2NnVOdVFsOXUxbURUdFp1aW_SAdsBQVVfeXFMUHZJdFB5SjIySW84WHFMSGo3ZzhuMl9WN1hJbUtsWWh4TTU2WlNOLWVCSFpxN2lzMHdpLVlRZVV0MGNwQnhGV0oxV3EtQndXaFVhLWJSSjlTb3JydXZNOEIzUXZEUFVXR3JBWm4xU0NnUzFtVUVkTnhiWnFadmUxWVVGZTNXRFFJT1Q2a1ZCa0JHQ1U0MGlwX2xZU1JuM0FhM1NDLUdSa1FhbnlYR0oyZkFBS19Pc3N2NFNTWFJIbFpZTDZZc2FpOElXdjZ1TnVRbDl1MW1EVHRadWlv?oc=5",
+    "source": "Acento",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "Mujeres lideran más del 60 % de las mipymes en República Dominicana",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTmtrYm5uUFN3SjRoZFR3X2FMNjZiODk2WnVvczNfQzNuRVc4WmJhdzh2NkpCTDU5OEFtRDBJY2oyRF84NS1BOFlDNU1yWmY2dFZVeW5mYTVjaWdEQ2FKaVVPNjlGRkxMczFXSGlhRDhfVm81QkZJdDNDRGpnRzlyWkRCSjJOOWN2bEVjbkZxalE3UlJFcmNHcjhn?oc=5",
+    "source": "N Digital",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "Hábitat Dominicana beneficia a más de 15 mil personas en 2026",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORUtaTGZrTmJKZ3RJd2VrRFJybHFIVjJmSGtWT1poNFk4SFhxbzhJUjNWRHpmMjZIY0tqMkJsQWNYcFh3ZFpwSVpqNkRQNlJaaENxa1J3bzUzcVVvdlB4TkR5UDNGNDJLUUs2Sy1IaGg2djhJYmR1WVh1bWdIb2hHSkw2blJ4dm9NaUdYMtIBlAFBVV95cUxOQjRWbGVlbzZyLVVLWEdRV2JtVWxpUk9uMkJ6eGRWRk9wZ3V2UC1qTktuWXJIcEhTQzNvTU1YMzVDNkVscEVieWVzWTBzR2toSzhYN19heW1JNE9RZHY2VHp2NEx1WXBSUGphS3lWTHJJZkVhTXkzT29BQjhwa1RIMHZnNzVyYlBLOE5pdGpnRndzYVlW?oc=5",
+    "source": "CDN",
+    "date": "2026-12-18"
+   }
+  ],
+  "avisos": []
+ },
+ "unconfirmed": [
+  {
+   "title": "CVE-2026-155377 · A flaw existed in the linuxkm (wolfSSL Linux kernel module) km_pkcs1_s",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155377"
+    }
+   ]
+  }
+ ],
+ "sources_checked": [
+  {
+   "name": "CISA Known Exploited Vulnerabilities",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "name": "NVD — National Vulnerability Database (NIST)",
+   "url": "https://nvd.nist.gov/"
+  },
+  {
+   "name": "Avisos oficiales de cada fabricante (enlazados en cada vulnerabilidad)",
+   "url": "https://nvd.nist.gov/general/nvd-dashboard"
+  },
+  {
+   "name": "CNCS / CSIRT-RD — alertas de República Dominicana",
+   "url": "https://cncs.gob.do/category/alertas/"
+  },
+  {
+   "name": "Prensa dominicana reconocida (vía Google Noticias)",
+   "url": "https://news.google.com/"
+  }
+ ],
+ "stats": {
+  "nvd_revisados": 658,
+  "confirmadas": 39,
+  "mostradas": 15
+ },
+ "generated_at": "2026-12-21T11:37:36.397Z"
+}
