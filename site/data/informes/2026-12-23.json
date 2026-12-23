@@ -1,0 +1,1123 @@
+{
+ "date": "2026-12-23",
+ "summary": "Hoy se confirmaron 24 vulnerabilidades críticas o altas en tus tecnologías: 2 críticas y 22 altas. Ninguna de las nuevas aparece todavía como explotada. La más importante es CVE-2026-146269 en Kernel de Linux (smb) (CVSS 9.8). Además, CISA añadió 1 vulnerabilidad explotada en los últimos días: revisa la sección urgente.",
+ "urgent": [
+  {
+   "cve": "CVE-2026-145459",
+   "product": "Apple iOS and iPadOS",
+   "note": "Añadida al catálogo de CISA el 2026-12-22 porque ya se usa en ataques. Sigue la acción requerida por CISA.",
+   "sources": [
+    {
+     "name": "CISA KEV",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "tech": "Windows",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "Linux",
+   "items": [
+    {
+     "cve": "CVE-2026-146269",
+     "product": "Kernel de Linux (smb)",
+     "versions": "no disponible",
+     "severity": "Crítica",
+     "cvss": 9.8,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: don't use server->smbd_conn without a reference or lock\n\nsmbd_get_parameters(), smbd_register_mr() and smbd_debug_proc_show()\nused server->smbd_conn without any locking, while\ncifs_abort_connection() can destroy it via smbd_destroy() at any\ntime, which frees the smbd_connection and releases the smbdirect\nsocket.\n\nsmbd_register_mr() now uses the new smbd_get_socket() and\nsmbd_put_socket(), which take and drop a reference on the socket of\nserver->smbd_conn under server->srv_lock via smbdirect_socket_get()\nand smbdirect_socket_put(). Once the connection is destroyed, the\nsocket is no longer connected, so\nsmbdirect_connection_register_mr_io() fails gracefully. A registered\nmr has its own reference counting.\n\nsmbd_debug_proc_show() is called with cifs_tcp_ses_lock held, so it\nholds server->srv_lock instead, which prevents server->smbd_conn from\nbeing destroyed.\n\nsmbd_get_parameters() returned a pointer into the socket, which can't\nbe kept valid for the callers. Now it copies the parameters into a\ncaller-provided struct under server->srv_lock, so each caller gets its\nown stable snapshot. If there's no connection (anymore), the snapshot\nis filled with zeros. This also fixes a possible NULL pointer\ndereference in smb2_negotiate_wsize() and smb2_negotiate_rsize(),\nwhich called smbd_get_parameters(server->smbd_conn) without checking\nserver->smbd_conn, e.g. during a reconnect. The per-caller snapshot\nalso avoids a torn read, where a concurrent connection drop could zero\nthe parameters mid-use, e.g. underflowing a zero\nmax_fragmented_send_size in those functions or reading max_frmr_depth\nas 0.\n\nsmbd_send() is called under cifs_server_lock(), so it uses\nsmbdirect_socket_get_current_parameters() directly.",
+     "published": "2026-12-22T14:19:32.770",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146269"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/34e616231b295ba71371d4dfcf47f677639e7597"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/715fc832e42553716b16b8564f9128cf50a797cf"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146257",
+     "product": "Kernel de Linux (smb)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: smbdirect: don't let MR work requests miss the QP drain\n\nsmbdirect_connection_register_mr_io() and\nsmbdirect_connection_deregister_mr_io() check sc->status under\nmr->mutex and then post IB_WR_REG_MR or IB_WR_LOCAL_INV.\nsmbdirect_socket_destroy() changes the status and drains the QP\nwithout that mutex, it only waits for it later in\nsmbdirect_connection_destroy_mr_list():\n\nCPU0                     CPU1\nregister_mr_io()\n  mutex_lock(&mr->mutex)\n  status == CONNECTED\n                         smbdirect_socket_destroy()\n                           status = DISCONNECTED\n                           ib_drain_qp()\n                           destroy_mr_list()\n                             mutex_lock(&mr->mutex) [waits]\n  ib_post_send(REG_MR)\n  mutex_unlock(&mr->mutex)\n                             disable_locked(mr)\n                             mr->socket = NULL\n                             kref_put(&mr->kref)\n<send cq>\nmr_io_register_done()\n  schedule_cleanup(mr->socket == NULL)\n\nThe work request posted after the drain is flushed asynchronously, so\nits completion handler passes the NULL mr->socket to\nsmbdirect_socket_schedule_cleanup(), and if the caller already dropped\nthe last reference of the mr, the cqe is part of freed memory. The\nsame happens with IB_WR_LOCAL_INV from\nsmbdirect_connection_deregister_mr_io().\n\nTake and release each mr->mutex in smbdirect_socket_destroy() after\nthe status changed and before ib_drain_qp(), so a work request posted\nafter a status check that still saw CONNECTED is posted before the\ndrain, which then also runs its completion while the mr is still\nattached. Later callers see the new status under the mutex and don't\npost anything.",
+     "published": "2026-12-22T14:19:31.477",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146257"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/6fea946cc9b6c433003e6bdd0afcda49f15e3082"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/7ef6c4018d92c0856be64266d34cfeac46a81cdc"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146264",
+     "product": "Kernel de Linux (smb)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: smbdirect: don't deregister an MR before its registration completed\n\nIf the connection is no longer connected,\nsmbdirect_connection_deregister_mr_io() disables the mr right away,\nwhich deregisters mr->mr and unmaps its pages. But the QP is only\ndrained later by smbdirect_socket_destroy(), so the IB_WR_REG_MR that\nsmbdirect_connection_register_mr_io() posted for it may still be\npending:\n\nCPU0                                  CPU1\nsmbdirect_connection_register_mr_io()\n  ib_post_send(IB_WR_REG_MR)\n                                      smbdirect_socket_schedule_cleanup()\n                                        sc->status = SMBDIRECT_SOCKET_ERROR\nsmbdirect_connection_deregister_mr_io()\n  smbdirect_mr_io_disable_locked()\n    ib_dereg_mr(mr->mr)\n    ib_dma_unmap_sg()\n                                      the device processes or flushes\n                                      the IB_WR_REG_MR of the freed mr\n\nE.g. the cifs client deregisters the mr of a read or write that failed\nto send its request because the connection is being torn down, before\nsmbd_destroy() drained the QP. Providers like rxe keep the ib_mr\npointer of a pending IB_WR_REG_MR and use it when processing it.\n\nThe same happens if posting the IB_WR_LOCAL_INV fails.\n\nAs the IB_WR_REG_MR is signaled, count the posted ones that are not\nyet completed in mr->reg_pending and wait until it's 0 without holding\nmr->mutex before the mr is disabled. It's a counter and not a\ncompletion, as the IB_WR_REG_MR of an earlier registration of the same\nmr may not be polled yet, if the peer invalidated the mr remotely and\nit was registered again. The completions come from the device or from\nthe drain in smbdirect_socket_destroy(), which can take mr->mutex while\nwe wait.\n\nAlso read mr->socket only under mr->mutex, after checking that the mr\nis not disabled, as smbdirect_connection_destroy_mr_list() clears it.",
+     "published": "2026-12-22T14:19:32.240",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146264"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/653e9b9cc5c3189a1a06f90cb85dea2ba9e0d995"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/889adf190f6b1796d3c665d787d3e001f255d4af"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146267",
+     "product": "Kernel de Linux (smb)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: smbdirect: introduce smbdirect_connection_invalidate_rkey() and its logic\n\nWe remember all smbdirect_mr_io structures with their base_tag\nin a per connection xarray to find them again.\n\nThis keeps track of remote invalidations done by the peer\nand skips the IB_WR_LOCAL_INV in such a case.\n\nNote we now ignore the 'need_invalidate' argument\nof smbdirect_connection_register_mr_io(), it will\nbe removed in a follow up commit.\n\nThe logic to let the caller decide and pass in\n'need_invalidate' is wrong as there can be errors\nin the server, so that it may skip the remote invalidation.\n\nNow we explicitly track remote invalidations by\nlooking at the IB_WC_WITH_INVALIDATE flag in\nsmbdirect_connection_recv_io_done().\n\nRemote invalidations we can't match are only logged at the info\nlevel: they are races with our own deregistration or keys we don't\ntrack, the MR is then invalidated locally as before, and as error\nmessages a peer could flood the log with them.\n\nsmbdirect_mr_io_disable_locked() clears need_invalidate under\nsc->mr_io.all.lock before it deregisters mr->mr, so a concurrent\nsmbdirect_connection_invalidate_rkey() for a receive with\nIB_WC_WITH_INVALIDATE never looks at a deregistered mr->mr.",
+     "published": "2026-12-22T14:19:32.543",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146267"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/3258f5edc0944c0e75950adcfc879959b47b760c"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/48ef8375e28fa24b94b360c15cbc0a4c5469f331"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146275",
+     "product": "Kernel de Linux (smb)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: compress: fix LZ77 match length on big-endian\n\nlz77_match_len() XORs two 64-bit words read with get_unaligned() and\ntakes count_trailing_zeros(diff) >> 3 as the number of equal leading\nbytes. That is only right when the words are read little-endian. On a\nbig-endian machine the lowest bits hold the last byte of the word, so\nthe result counts equal bytes from the wrong end and can be longer or\nshorter than the real match.\n\nA longer result makes the compressor emit a match that is not in the\ndata. A shorter one is worse. smb_lz77_compress() only checks that the\nfirst four bytes match, so when one of bytes 4-7 differs,\nlz77_match_len() can return 0, 1 or 2, and lz77_encode_match() computes\nlen - 3, which wraps. A length of 0 leaves @srcp where it is, the next\nlookup finds that same position, and the rest of the input is encoded\nas one match at distance 0. A length of 1 or 2 is encoded in 9 or 10\nbytes while the input advances by 1 or 2 bytes. The main loop does not\ncheck @dstp against the end of the buffer, because\nsmb_lz77_compressed_alloc_size() is meant to cover the worst case, so\ninput that hits this often writes far past the buffer.\n\nksmbd compresses READ responses, SMB2 header included, for any client\nthat negotiates LZ77 and sets SMB2_READFLAG_REQUEST_COMPRESSED. On a\nbig-endian server the header alone usually produces such a match, and\nthe response does not decompress to the file data. Most of the header\nfields involved are copied from the request, so a user who can write a\nfile can choose them so that the compressor reaches the file data and\noverflows a kernel heap buffer. The SMB client compresses WRITE data\nwith the same code.\n\nRead the words little-endian. Little-endian builds are unchanged.",
+     "published": "2026-12-22T14:19:33.497",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146275"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/1adebd887220015c3f32b5cdbe6f915370b8d0d8"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/9b62aa64ed00237526f4ac67358d742e192c7a00"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/a3607aba98ff084bbdf55ef5d1fc45509ec822cf"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/dc0634953db1a606ae86c2a7cfe573a7f43c2005"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146327",
+     "product": "Kernel de Linux (nvme-multipath)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-multipath: delete the ANATT timer after draining ana_work\n\nnvme_mpath_stop() deletes the ANATT timer before cancelling ana_work.\nAn ana_work that is already past its controller state check can still\nread the ANA log and arm the timer after the timer was deleted. The\ncontroller is then freed with the timer armed, and nvme_anatt_timeout()\ndereferences the freed controller when it fires.\n\nCancel ana_work before deleting the timer so it cannot be armed again.\nAlso delete the timer in nvme_mpath_uninit() after draining ana_work:\ncommit 9b657c565984 (\"nvme: stop asynchronous event work before ANA\nteardown\") added the work drain there because ana_work has multiple\nproducers and nvme_mpath_stop() is skipped once ana_log_buf is NULL.\nThe timer needs the same treatment before the ANA resources are freed.",
+     "published": "2026-12-22T14:19:39.943",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146327"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/083775310ce4fa21fa80f82b852f85de05f30329"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/63b6eb4810ba60249c83f4622716bae203d2640b"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/e94fe4e097ed27d7b11a40153de15772f7af4def"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146330",
+     "product": "Kernel de Linux (nvme-fc)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-fc: fix use-after-free in nvme_fc_match_disconn_ls()\n\nCommit b71cbcf7d170e (\"nvme-fc: don't hold rport lock when putting ctrl\")\ndropped the rport lock inside the loop to put the reference of a\nnon-matching controller, because nvme_fc_ctrl_free() takes the rport\nlock to unlink the controller. But no iterator is sound across that\ndrop: with list_for_each_entry_safe() the prefetched next entry can be\nfreed in the window, and with a plain iterator the loop's own\nnvme_fc_ctrl_put() can be the final reference, freeing the current\nentry before the iterator reads its ->next pointer.\n\nThe reference dance is unnecessary in the first place. An entry cannot\nleave ctrl_list while rport->lock is held, as the final put unlinks it\nunder that very lock, so association_id can be inspected under\nctrl->lock without holding a reference. Take a reference only for the\nmatching controller, still under the rport lock, and hand it to the\ncaller as before. The loop then no longer needs to drop the lock at\nall, which also removes the reason the lock was dropped for in the\nfirst place.",
+     "published": "2026-12-22T14:19:40.290",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146330"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/02b9aa085f50f0a97d3e52a45a2eea86fbb79be2"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/2d712b9bfd7a56b914f57516dfe570e38b923cae"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/3b8e3e58b6b190f9b9c410cded9d7eceb66a100e"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/afad2704354ac23d518c73fb1d9b1ced65df5d57"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146304",
+     "product": "Kernel de Linux (wifi)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: nxpwifi: validate tid in the RX reorder-table lookup\n\nThe RX reorder code uses the tid passed by its callers to index the\nMAX_NUM_TID-sized rx_reorder_tbl_ptr[] and rx_reorder_tbl_lock[]\narrays.  Several callers take the tid from a received frame or from a\nfirmware event and never validate it, so a tid >= MAX_NUM_TID accesses\nthe arrays out of bounds.\n\nValidate tid in nxpwifi_11n_get_rx_reorder_tbl() itself, so that every\ncaller is covered.  Also validate it at the entry of\nnxpwifi_11n_create_rx_reorder_tbl(): when the lookup returns NULL, the\ncreate path adds a new entry to the tid-indexed rx_reorder_tbl_ptr[]\nlist, which the lookup check cannot cover.\n\nIn nxpwifi_11n_rx_reorder_pkt(), the out-of-window drop check bounds\nseq_num by TWOPOW11 rather than by win_size.  The window advance that\nfollows keeps the computed pkt_index within win_size, but it does not\ntrigger when win_size == 1, so pkt_index can still run past the\nwin_size-sized tbl->rx_reorder_ptr[] flex array.  Bound pkt_index by\nwin_size before the array access.",
+     "published": "2026-12-22T14:19:37.173",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146304"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/04ce15fe9d4bc261009408c2139955fd6518eb27"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/50c68a1b51426e00c6b27cb2361947708287f85a"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146310",
+     "product": "Kernel de Linux (wifi)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: nxpwifi: bound the pairwise-cipher OUI walk to the IE length\n\nnxpwifi_search_oui_in_ie() walks as many 4-byte cipher suites as the\npairwise count in the RSN or WPA element of a beacon says, without\nchecking the count against the element length. An AP can send a short\nelement with a large count and make the walk read up to 1020 bytes past\nthe end of the kmemdup()ed beacon buffer.\n\nPass the number of element bytes available at the suite list and reject\na count that does not fit, as commit e667aee1c192 (\"wifi: mwifiex: bound\nthe pairwise-cipher OUI walk to the IE length\") did for mwifiex.",
+     "published": "2026-12-22T14:19:37.800",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146310"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/96b20f09d6545a16c5bdbf6b42d5628f55c7fbcb"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/f6d742916d3209ec101bcb1aed069dc93a8bc50d"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146249",
+     "product": "Kernel de Linux (drm/amdgpu)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 7.8,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, con acceso local al equipo, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdgpu: switch vm->tlb_seq to dma_fence_chain handling v4\n\nThe vm->tlb_seq handling for per VMID based TLB invalidation was always\nrather fragile and relied on grabbing the dma_fence spinlock to make sure\nthat callbacks executed in the right order. Otherwise it could happen that\ndifferent callbacks raced with each other (e.g. callback 1 starting\nworker while callback 2 incremented the sequence which is read by\nworker).\n\nAlan now pointed out that even this doesn't work correctly because\ndifferent PTDE/PTE updates might use different locks and their signaling\nis not necessarily in the same order and on the same GPU.\n\nDitch the whole approach and drop the callback, instead use a\ndma_fence_chain to track all PDE/PTE updates and just iterate over them\nto get the last completed one when asked. Also make sure that PDE updates\nuse the same path as PTE updates for consistency.\n\nThis not only fixes rare GPU page faults in the kernel queues but also\npotentially issues with the user queues should a PDE update make a TLB\ninvalidation necessary.\n\nv2: also handle the case where the chain head is already signaled as\n    pointed out by Alan.\nv3: keep stub fence and add NULL pointer check for CPU update\nv4: fix memory leak in amdgpu_vm_update_pdes and improve GC.\n\n(cherry picked from commit d4ff70871a0040681ae577f1a617d54a18cd152c)",
+     "published": "2026-12-22T14:19:30.497",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146249"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/512bf5c2e57d4b4a139fdc3ab055e069630ac897"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/c59b0a0e858292043a357e66c238e8a8d15afdfa"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146253",
+     "product": "Kernel de Linux (udp)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 7.8,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, con acceso local al equipo, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nudp: only quit inuse scan early on identical SO_REUSEPORT sockets\n\nCommit df560056d960 (\"udp: inuse checks can quit early for reuseport\")\noptimized udp_lib_lport_inuse() and udp_lib_lport_inuse2() to return 0\nimmediately upon encountering the first same-UID SO_REUSEPORT socket\nthat matches under wildcard conflict rules.\n\nHowever, a socket that matches under wildcard rules (or shares only a\nrelaxed subset of bind attributes) does not guarantee that the remaining\nsockets in hslot->head or hslot2->head are conflict-free for the new\nsocket. Because IPv4 UDP sockets prepend to the head of the hash chain,\nan unprivileged local user can bind a non-conflicting SO_REUSEPORT\nsocket (e.g., 127.0.0.2:PORT) ahead of another user's exclusive\n127.0.0.1:PORT UDP listener, then bind 0.0.0.0:PORT (returning early on\n127.0.0.2:PORT without reaching the exclusive listener), and finally\nbind 127.0.0.1:PORT at the head of hslot2->head to intercept cross-UID\nUDP datagrams.\n\nOnly take the O(1) early exit when sk and sk2 share the exact same\nconflict domain (sk_family, ipv6_only_sock(), sk_bound_dev_if,\nsk_reuse, and exact receive address via inet_rcv_saddr_equal() with\nmatch_wildcard=false), and continue scanning the hash chain otherwise.\nThis preserves O(1) bind scaling for identical SO_REUSEPORT groups while\npreventing cross-UID conflict checks from being skipped.\n\nThis issue was discovered with an AI-assisted code review tool (ARTIST)\nand reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without\nkernel modifications or error injection; a standalone reproducer is\navailable on request. This revised exact-match fastpath patch was\ncompile-tested with -Werror and checked with checkpatch.pl --strict; it\nhas not yet been runtime-tested against the reproducer or kernel\nselftests.",
+     "published": "2026-12-22T14:19:31.040",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146253"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/4c12ee54adde78eb77e4ba0e91c2736df3cee6cf"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/d77700039d09479f81f0bc8b73002af8ec95d3f7"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/d9a0161cfc6ada586c691a9ada3936c672d37df9"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-146303",
+     "product": "Kernel de Linux (misc)",
+     "versions": "no disponible",
+     "severity": "Alta",
+     "cvss": 7.8,
+     "exploited": false,
+     "tech": "Linux",
+     "rd": false,
+     "impact": "Permite a un atacante comprometer el producto afectado, con acceso local al equipo, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Instala la actualización de seguridad del kernel de tu distribución (Ubuntu, Debian, Red Hat, SUSE…) y reinicia el equipo. El parche oficial está enlazado abajo.",
+     "description_en": "In the Linux kernel, the following vulnerability has been resolved:\n\nmisc: fastrpc: avoid duplicate DMA mappings in fastrpc_create_maps()\n\nDMA handles passed as invoke arguments (scalars beyond nbufs) may refer\nto the same dma_buf fd as an input/output buffer argument. Taking an\nextra reference for such DMA handle maps leads to duplicate mappings and\nan unbalanced reference count, since DMA handle maps are released\nseparately when the DSP returns the fd through the fdlist.\n\nFix this by not taking an extra reference for DMA handle arguments\n(take_ref = false) and tagging them with FASTRPC_MAP_DMA_HANDLE. As\nthese maps are borrowed references, fastrpc_get_args() re-validates the\nmap via fastrpc_map_lookup() before dereferencing it, so it is not used\nafter being freed. fastrpc_put_args() only releases maps flagged as\nFASTRPC_MAP_DMA_HANDLE and clears the flag to guarantee the map is freed\nexactly once.",
+     "published": "2026-12-22T14:19:37.073",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146303"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/2c63a72be4d33b806288947c514d41516626a7c3"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/74f6b5d3dfdfe1924a892827b8e7413428c9de5d"
+      },
+      {
+       "name": "Parche del kernel Linux",
+       "url": "https://git.kernel.org/stable/c/f116b7202308edfe857ce95e9de5f806fbb6448e"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tech": "WordPress",
+   "items": [
+    {
+     "cve": "CVE-2026-144413",
+     "product": "WooCommerce Multiple Email Recipients (plugin de WordPress)",
+     "versions": "Hasta la 1.2.16 incluida",
+     "severity": "Crítica",
+     "cvss": 9.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.2.16; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 1.2.16 This is due to the `add_multiple_email_recipients()` function falling back to reading the `_wmep_email_2` parameter directly from `$_REQUEST` — without any capability check or ownership verification — when the target user has no stored `_wmep_email_*` user meta, allowing the attacker-controlled address to be appended to the `$to` recipient string passed to `wp_mail()`. The only protective gate is a WooCommerce lost-password nonce printed on the public unauthenticated form, which is not bound to any specific user and can therefore be scraped and replayed in a single request without any victim interaction. This makes it possible for unauthenticated attackers to inject their own email address into the `customer_reset_password` email flow — which has additional recipients enabled by default — receive the password-reset message containing the reset key, user ID, and login for any targeted account including administrators, and use it to reset that account's password and achieve full account takeover. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
+     "published": "2026-12-23T07:18:06.143",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144413"
+      },
+      {
+       "name": "Wordfence Intelligence",
+       "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d8f6237d-8542-48c1-9ba7-cdaf68d051f0?source=cve"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-118520",
+     "product": "Bookster – Appointment Booking Management System (plugin de WordPress)",
+     "versions": "Hasta la 3.3.0 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 3.3.0; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Bookster – Appointment Booking Management System plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 3.3.0 via the '<any JSON key with sanitize_callback>' parameter parameter. This is due to missing allow-list validation of the attacker-supplied sanitize_callback key in QueryBuilder::sanitize_value() before passing it to call_user_func_array(). This makes it possible for authenticated attackers, with subscriber-level access and above, to execute code on the server. A subscriber-level user can satisfy the ownership precondition by first creating their own Bookster customer record via POST /wp-json/bookster/v1/as-customer/profile, after which no additional configuration or interaction is required.",
+     "published": "2026-12-23T03:18:18.357",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118520"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/bookster/tags/3.3.0/src/Controllers/AsCustomersController.php#L189"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/bookster/tags/3.3.0/src/Models/Database/QueryBuilder.php#L124"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/bookster/tags/3.3.0/src/Models/Database/QueryBuilder.php#L768"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/bookster/tags/3.3.0/src/Services/AppointmentsService.php#L50"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-109451",
+     "product": "WP EasyCart: Shopping Cart and eCommerce Store (plugin de WordPress)",
+     "versions": "Hasta la 6.0.9 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 6.0.9; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The WP EasyCart: Shopping Cart and eCommerce Store plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 6.0.9 via the `ecv2_role_assign`, `ecv2_role_toggle_access`, and `ecv2_role_save` AJAX endpoints. This is due to the role-editor handlers authorizing solely on the plugin-defined `wpec_users` capability — without replicating the `admin_access` guard that the sibling user editor enforces in `wp_easycart_admin_user_table.php` — making `manage_options` or any equivalent administrative check entirely absent from these mutation paths. This makes it possible for authenticated attackers with WP EasyCart Store Manager-level access (a plugin-defined custom role that holds `wpec_users` but explicitly not `manage_options`) and above to escalate their privileges to EasyCart administrator by using `ecv2_role_assign` to move any user account into the built-in admin role (`role_id=1`, `admin_access=1`), or by using `ecv2_role_toggle_access` / `ecv2_role_save` to flip `admin_access` on any existing role. Exploitation is trivial for any Store Manager: the Users ▸ Roles screen is reachable with the `wpec_users` capability, and the required `wp-easycart-rolev2` nonce is emitted directly in the page HTML, meaning a single crafted POST request to `ecv2_role_assign` is sufficient to complete the escalation.",
+     "published": "2026-12-23T05:19:42.300",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109451"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-easycart/tags/6.0.4/admin/inc/wp_easycart_admin.php#L265"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-easycart/tags/6.0.4/admin/inc/wp_easycart_admin_user_role_table.php#L218"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-easycart/tags/6.0.4/admin/inc/wp_easycart_admin_user_role_table.php#L252"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/wp-easycart/tags/6.0.4/admin/inc/wp_easycart_admin_user_role_table.php#L283"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-147763",
+     "product": "GiveWP – Donation Plugin and Fundraising Platform (plugin de WordPress)",
+     "versions": "Hasta la 4.21.1 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 4.21.1; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The GiveWP – Donation Plugin and Fundraising Platform plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 4.21.1 This is due to the `give_action=preview_email` endpoint reading the target `user_id` directly from the GET parameter in `Give_Email_Notification::preview_email_template_tags()` and passing it to `give_get_reset_password_url()` — which calls WordPress core's `get_password_reset_key()` for any user the requester names and echoes the resulting `wp-login.php?action=rp&key=...&login=<victim>` URL back in the preview HTML response — without any ownership or authorization check verifying that the requesting user has rights over the targeted account; `absint()` is applied to the parameter but only coerces it to an integer and does not restrict which user ID may be targeted. This makes it possible for authenticated attackers with GiveWP Manager-level access (the `manage_give_settings` capability) and above to supply an arbitrary `user_id` — such as `1` for an administrator — receive a cryptographically valid password reset URL in the response, and use it to set a new password and take over that administrator account. The endpoint is gated by the `manage_give_settings` capability and a `give-preview-email` nonce, but both are freely available to the GiveWP Manager custom role via the Give email settings page; that role intentionally lacks the `edit_users` and `promote_users` capabilities WordPress would normally require to act on another user's account. Successful exploitation gives the attacker control of a distinct, already-privileged administrator account; it does not promote the attacker's original account.",
+     "published": "2026-12-23T05:19:53.020",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147763"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/give/tags/4.20.0.1/includes/admin/emails/abstract-email-notification.php#L873"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/give/tags/4.20.0.1/includes/admin/emails/abstract-email-notification.php#L939"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/give/tags/4.20.0.1/includes/admin/emails/class-email-notification-util.php#L216"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/give/tags/4.20.0.1/includes/admin/emails/class-email-notifications.php#L313"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-15504",
+     "product": "Challan Pro (plugin de WordPress)",
+     "versions": "Hasta la 5.0.1 incluida",
+     "severity": "Alta",
+     "cvss": 8.8,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante subir archivos peligrosos, como scripts, al servidor, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 5.0.1; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Challan Pro plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 5.0.1 via the woo_invoice_font_download_ajax function. This is due to insufficient file type validation that only blocks .zip files and lack of capability checks on the AJAX handler. This makes it possible for authenticated attackers, with subscriber-level access and above, to upload files that may be executable, which makes remote code execution possible. The required nonce can be obtained by any authenticated user from the My Account Orders page, and the default .htaccess protection can be bypassed by uploading a malicious .htaccess file first.",
+     "published": "2026-12-23T07:18:09.060",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15504"
+      },
+      {
+       "name": "Wordfence Intelligence",
+       "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/0cd9c6ba-606a-4337-b1e0-5dd95c67b1c5?source=cve"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-149704",
+     "product": "Easy PayPal Events & Tickets (plugin de WordPress)",
+     "versions": "Hasta la 1.4.3 incluida",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante engañar a un usuario para que haga acciones sin saberlo (CSRF), a través de internet o la red, sin necesidad de usuario ni contraseña, si la víctima hace clic o abre algo.",
+     "solution": "Actualiza a una versión posterior a la 1.4.3; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Easy PayPal Events & Tickets plugin for WordPress is vulnerable to Cross-Site Request Forgery in all versions up to, and including, 1.4.3. This is due to missing or incorrect nonce validation on the wpeevent_plugin_orders function. This makes it possible for unauthenticated attackers to permanently force-delete any post, page, or order by supplying an arbitrary post ID via a forged request via a forged request granted they can trick a site administrator into performing an action such as clicking on a link.",
+     "published": "2026-12-23T04:17:55.180",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149704"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/easy-paypal-events-tickets/tags/1.4.3/includes/private_orders.php#L253"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/easy-paypal-events-tickets/tags/1.4.3/includes/private_orders.php#L610"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/easy-paypal-events-tickets/tags/1.4.3/includes/private_orders.php#L625"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/changeset?reponame=&old=3876053%40easy-paypal-events-tickets&new=3876053%40easy-paypal-events-tickets"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-126718",
+     "product": "Tablesome Table – Contact Form DB – WPForms, CF7, Gravity, Forminator, Fluent (plugin de WordPress)",
+     "versions": "Hasta la 1.3.0 incluida",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante obtener más privilegios de los que debería, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 1.3.0; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Tablesome Table – Contact Form DB – WPForms, CF7, Gravity, Forminator, Fluent plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 1.3.0 This is due to the WP_User_Creation workflow action retrieving the role value directly from the attacker-controlled `wpforms[fields][<role_field_id>]` POST parameter and validating it only with `get_role()` — which merely confirms the role name exists on the site rather than restricting it to safe self-registration roles — before passing it to `wp_insert_user()`, with no `current_user_can()` check anywhere in the chain because the action is triggered from the public WPForms frontend submission hook `wpforms_process_entry_save`. This makes it possible for unauthenticated attackers to register a new account bearing the Administrator role, granting full site control including the `manage_options`, `edit_users`, `install_plugins`, and `unfiltered_html` capabilities. Exploitation requires a site administrator to have configured a Tablesome workflow with an 'Add New WP User' action where the role property mapping uses `source_type='trigger_source'` pointing to a field on a publicly accessible WPForms form. Successful exploitation causes the attacker's own account to receive the complete Administrator role.",
+     "published": "2026-12-23T05:19:45.470",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126718"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/tablesome/tags/1.2.16/workflow-library/actions/wp-user-creation.php#L135"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/tablesome/tags/1.2.16/workflow-library/actions/wp-user-creation.php#L47"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/tablesome/tags/1.2.16/workflow-library/triggers/wp-forms.php#L143"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/changeset/3842386/tablesome/trunk/workflow-library/actions/wp-user-creation.php"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-147727",
+     "product": "Modula Image Gallery – Photo Grid & Video Gallery (plugin de WordPress)",
+     "versions": "Hasta la 3.0.22 incluida",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante leer o escribir archivos fuera de las carpetas permitidas, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 3.0.22; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Modula Image Gallery – Photo Grid & Video Gallery plugin for WordPress is vulnerable to unauthorized file deletion in all versions up to, and including, 3.0.22 The vulnerability exists because the `maybe_delete_folder_import_source()` function's authorization gate — `Modula_Folder_Import_Path::authorize_import()` — fails to perform any ownership check on the user-supplied `file` parameter when the path resolves to NULL (an \"orphan\"), returning `true` unconditionally; this occurs because Modula crop derivatives recorded in `image_meta.resized_images` and image-optimizer derivatives such as `.webp` siblings are absent from the attachment catalog built by `resolve_folder_import_attachment()`, causing them to always resolve as orphans. This makes it possible for authenticated attackers with Author-level access and above to delete valid-image files under `wp-content/uploads` that belong to other users — specifically Modula crop derivatives and optimizer derivative files whose URLs are publicly advertised in srcset output — causing cross-user integrity and availability loss of site imagery. Exploitation requires the attacker to own or convert a gallery to Beta status to satisfy the `is_beta_gallery` permission callback on the `/modula/v2/gallery/{id}/upload/import-media-file` REST endpoint; files outside `wp-content/uploads`, including `wp-config.php`, and non-image files cannot be deleted due to the realpath confinement and `media_handle_sideload` image-validation check.",
+     "published": "2026-12-23T05:19:52.587",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147727"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/modula-best-grid-gallery/"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/modula-best-grid-gallery/tags/3.0.22/includes/admin/helpers/class-modula-folder-import-path.php#L180"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/modula-best-grid-gallery/tags/3.0.22/includes/admin/helpers/class-modula-gallery-upload.php#L2099"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/modula-best-grid-gallery/tags/3.0.22/includes/admin/helpers/class-modula-gallery-upload.php#L287"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-147759",
+     "product": "Post to Google My Business (Google Business Profile) (plugin de WordPress)",
+     "versions": "Hasta la 3.6.4 incluida",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante hacer acciones para las que no tiene permiso, a través de internet o la red, con una cuenta de bajo nivel, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 3.6.4; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Post to Google My Business (Google Business Profile) plugin for WordPress is vulnerable to Missing Authorization in versions up to, and including, 3.6.4 This is due to the process_bulk_action() function in the SubPostListAjaxSubscriber class not restricting deletions to subposts the user is authorized to delete — the handler's verify_request() gate only confirms the user can edit some attacker-supplied parent_id, but the loop then force-deletes every ID in post_ids[] without checking that each targeted subpost's post_parent matches that parent_id or that the user otherwise owns the subpost. This makes it possible for authenticated attackers, with contributor-level access and above, to delete arbitrary mbp-google-subposts records, including those belonging to administrators and other higher-privileged users.",
+     "published": "2026-12-23T05:19:52.810",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147759"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/post-to-google-my-business/tags/3.5.8/src/PostTypes/AbstractRepository.php#L77"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/post-to-google-my-business/tags/3.5.8/src/Subscriber/SubPostListAjaxSubscriber.php#L37"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/post-to-google-my-business/tags/3.5.8/src/Subscriber/SubPostListAjaxSubscriber.php#L42"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/post-to-google-my-business/tags/3.5.8/templates/metabox.php#L43"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-149718",
+     "product": "Activity Logs, User Activity Tracking, Multisite Activity Log from PublishPress (plugin de WordPress)",
+     "versions": "Hasta la 3.3.15 incluida",
+     "severity": "Alta",
+     "cvss": 8.1,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante enviar datos manipulados que ejecutan código al procesarse, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 3.3.15; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Activity Logs, User Activity Tracking, Multisite Activity Log from PublishPress plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 3.3.15 via deserialization of untrusted input . This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. The comment_post hook fires unconditionally after comment insertion regardless of moderation status, and the core comment logger is active by default, meaning any site with at least one post open to public comments is reachable without authentication.",
+     "published": "2026-12-23T05:19:55.737",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149718"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.14/Core/Services/Logtivity_Logger.php#L179"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.14/Loggers/Core/Logtivity_Comment.php#L151"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.14/Loggers/Core/Logtivity_Comment.php#L55"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/logtivity/tags/3.3.14/Loggers/Core/Logtivity_Comment.php#L78"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-115511",
+     "product": "Pods – Custom Content Types and Fields (plugin de WordPress)",
+     "versions": "Hasta la 3.3.9.2 incluida",
+     "severity": "Alta",
+     "cvss": 7.5,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar consultas SQL y leer o modificar la base de datos, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 3.3.9.2; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Pods – Custom Content Types and Fields plugin for WordPress is vulnerable to generic SQL Injection via the '_pods_id[sql]' parameter in all versions up to, and including, 3.3.9.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. This is possible because the AJAX dispatcher treats process_form as having custom_nonce=true with no priv entry, causing both the login/nonce gate and the capability gate to be bypassed entirely before attacker-supplied SQL reaches execution, with the handler's own nonce checks running only after the query has already completed.",
+     "published": "2026-12-23T04:17:50.443",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115511"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/pods/tags/3.3.9.2/classes/PodsAPI.php#L11796"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/pods/tags/3.3.9.2/classes/PodsAdmin.php#L4291"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/pods/tags/3.3.9.2/classes/PodsAdmin.php#L62"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/pods/tags/3.3.9.2/classes/PodsData.php#L2658"
+      }
+     ]
+    },
+    {
+     "cve": "CVE-2026-136940",
+     "product": "Newsletters (plugin de WordPress)",
+     "versions": "Hasta la 4.18.3 incluida",
+     "severity": "Alta",
+     "cvss": 7.5,
+     "exploited": false,
+     "tech": "WordPress",
+     "rd": false,
+     "impact": "Permite a un atacante inyectar consultas SQL y leer o modificar la base de datos, a través de internet o la red, sin necesidad de usuario ni contraseña, sin que la víctima haga nada.",
+     "solution": "Actualiza a una versión posterior a la 4.18.3; si aún no existe, desactiva o elimina el componente mientras tanto.",
+     "description_en": "The Newsletters plugin for WordPress is vulnerable to time-based SQL Injection via the 'fieldsconditions' parameter in all versions up to, and including, 4.18.3 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+     "published": "2026-12-23T04:17:52.963",
+     "sources": [
+      {
+       "name": "NVD (NIST)",
+       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136940"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/newsletters-lite/tags/4.18.3/helpers/db.php#L930"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/newsletters-lite/tags/4.18.3/models/subscriber.php#L1139"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/newsletters-lite/tags/4.18.3/models/subscriber.php#L1506"
+      },
+      {
+       "name": "Cambio en el código del plugin (WordPress.org)",
+       "url": "https://plugins.trac.wordpress.org/browser/newsletters-lite/tags/4.18.3/models/subscriber.php#L721"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tech": "Otros",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  }
+ ],
+ "rd": {
+  "alertas": [
+   {
+    "title": "Explotación de Vulnerabilidad Crítica en React Server Components",
+    "date": "2025-12-23",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-critica-en-react-server-components/",
+    "summary": "Sistemas Afectados React Server Components: Versiones 19.0.0, 19.1.0, 19.1.1 y 19.2.0 paquetes (react-server-dom-webpack,react-server-dom-parcel,react-server-dom-turbopack) Next.js: Versiones 14.3.0-canary.77, 15.x y 16.x Descripción […]",
+    "cves": [
+     "CVE-2025-55182",
+     "CVE-2025-66478"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Explotacion de Vulnerabilidad de Dia Cero en FortiGate",
+    "date": "2025-01-17",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-de-dia-cero-en-fortigate/",
+    "summary": "Sistemas Afectados FortiOS: Versiones 7.0.0 a 7.0.6 y Versiones 7.2.0 a 7.2.1 FortiProxi: Versiones 7.0.0 a 7.0.6 o Versión 7.2.0 […]",
+    "cves": [
+     "CVE-2022-40684"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en productos de Cisco",
+    "date": "2024-01-26",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-productos-de-cisco/",
+    "summary": "Sistemas Afectados Unified Communications Manager (Unified CM) (CSCwd64245) Unified Communications Manager IM & Presence Service (Unified CM IM&P) (CSCwd64276) Unified […]",
+    "cves": [
+     "CVE-2024-20253"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos NetScaler",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-netscaler/",
+    "summary": "Sistemas Afectados NetScaler ADC y NetScaler Gateway 14.1 anteriores a 14.1-12.35 NetScaler ADC y NetScaler Gateway 13.1 anteriores a 13.1-51.15 […]",
+    "cves": [
+     "CVE-2023-6549",
+     "CVE-2023-6548"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en Microsoft SharePoint",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-microsoft-sharepoint/",
+    "summary": "Sistemas Afectados Microsoft SharePoint Server 2019 Descripción Recientemente el equipo de soporte Microsoft ha hecho público la identificación de una […]",
+    "cves": [
+     "CVE-2023-29357"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos Ivanti",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-ivanti/",
+    "summary": "Sistemas Afectados Ivanti ICS 9.x, 22.x e Ivanti Policy Secure Ivanti Connect Secure (9.x, 22.x) e Ivanti Policy Secure Descripción […]",
+    "cves": [
+     "CVE-2023-46805",
+     "CVE-2024-21887"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para enero 2024",
+    "date": "2024-01-17",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Unified Extensible Firmware Interface Windows Themes Windows Online Certificate Status Protocol (OCSP) SnapIn Windows TCP/IP Windows Collaborative Translation Framework […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad alta en Synology Router Manager",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/vulnerabilidad-alta-en-synology-router-manager/",
+    "summary": "Sistemas Afectados Synology Router Manager (SRM) versión 1.3 Synology Router Manager (SRM) versión 1.2 Descripción Recientemente el equipo de soporte […]",
+    "cves": [
+     "CVE-2023-0142"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad en Android para enero 2024",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-en-android-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Android Open Source Project (AOSP) en sus versiones 11, 12, 12L, 13 y 14 Componentes de Google Play, Arm, […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE Cero-Click en Microsoft Windows",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-cero-click-en-microsoft-windows/",
+    "summary": "Sistemas Afectados Microsoft Windows 10.1507 excepto 10.0.10240.20345 Microsoft Windows 10.1607 excepto 10.0.14393.6529 Microsoft Windows 10.1809 excepto 10.0.17763.5206 Microsoft Windows 10.21h2 […]",
+    "cves": [
+     "CVE-2023-35628"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para diciembre 2023",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-diciembre-2023/",
+    "summary": "SISTEMAS AFECTADOS Azure Connected Machine Agent Azure Machine Learning Microsoft Bluetooth Driver Microsoft Dynamics Microsoft Edge (Chromium-based) Microsoft Office Outlook Microsoft […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE en WordPress",
+    "date": "2023-12-08",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-en-wordpress/",
+    "summary": "Sistemas Afectados Versiones de WordPress 6.4.0 a 6.4.1 Descripción El equipo de WordPress Wordfence lanzó la versión 6.4.2 para su […]",
+    "cves": [],
+    "nueva": false
+   }
+  ],
+  "noticias": [
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en el sector industrial mediante charla virtual coordinada con el MICM",
+    "date": "2026-12-21",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-el-sector-industrial-mediante-charla-virtual-coordinada-con-el-micm/",
+    "summary": "Santo Domingo, R.D. El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la charla […]"
+   },
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en la UNPHU ante los desafíos de la inteligencia artificial",
+    "date": "2026-12-11",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-la-unphu-ante-los-desafios-de-la-inteligencia-artificial/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   },
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en el Acuario Nacional con charla sobre gobernanza y corresponsabilidad digital",
+    "date": "2026-12-03",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-el-acuario-nacional-con-charla-sobre-gobernanza-y-corresponsabilidad-digital/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   },
+   {
+    "title": "La ciberseguridad es tarea de todos: CNCS promueve la corresponsabilidad digital entre colaboradores de INDOTEL",
+    "date": "2026-12-02",
+    "url": "https://cncs.gob.do/la-ciberseguridad-es-tarea-de-todos-cncs-promueve-la-corresponsabilidad-digital-entre-colaboradores-de-indotel/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió de […]"
+   },
+   {
+    "title": "Estudiantes del Colegio Sagrado Paraíso fortalecen sus conocimientos sobre huella digital y prevención del acoso",
+    "date": "2026-11-28",
+    "url": "https://cncs.gob.do/estudiantes-del-colegio-sagrado-paraiso-fortalecen-sus-conocimientos-sobre-huella-digital-y-prevencion-del-acoso/",
+    "summary": "Santo Domingo, R.D. — El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), en conjunto […]"
+   },
+   {
+    "title": "El CNCS presente en el Congreso Internacional de Educación APRENDO 2026",
+    "date": "2026-11-20",
+    "url": "https://cncs.gob.do/el-cncs-presente-en-el-congreso-internacional-de-educacion-aprendo-2026/",
+    "summary": "Desde el Centro Nacional de Ciberseguridad (CNCS), dependencia de la Dirección Nacional de Inteligencia (DNI), participamos en el Congreso Internacional […]"
+   }
+  ],
+  "prensa": [
+   {
+    "title": "¿Se les paga menos a los trabajadores haitianos?",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1MOHdOVmpLYlJJZDZDSzFKNjNoYnR4bXhmV2FaUFhLZHMxay1MNzVLMFpVeGc0MXJ6RG01RllzRWJpeWJ3VkxLdzd1Y1M3ZEdvTG13dFFsRU5JaUROeXRsRllVeDVoZEM4WnZoZmhWZWhkZjBrazlj?oc=5",
+    "source": "El Dia.com.do",
+    "date": "2026-12-22"
+   },
+   {
+    "title": "Empresas prevén aumentar inversión en ciberseguridad ante riesgos de la IA",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYk1xdm1QNlFmV0d4ZkEyVWdKSWpUZXpVXzEwMXJib1EzYlF6QVlJaF9Lekl6ZGhOalBGdDhFeEo0SVM2ZnVaUTViSk1aVVMyMkVrOENVVGxqZXhuYzVuY25FMk0yRUVEWk5TMGdxUE5vWm1PWklmSTFscEhqRlBQLWVzMXpqN19yQ2F2c25OeGxqOVJpUk9laXZSME45d2JrNUdSVURTaXBwZw?oc=5",
+    "source": "Periódico elDinero",
+    "date": "2026-12-21"
+   },
+   {
+    "title": "No son los vietnamitas, son las tecnologías",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQzVoS1hBRzhCRFV1X05ka1FfQ1gwS1JGTE5ISXF4OEdWMGFjOG1iVi1meFFzUk02YmhIX3BlSjJFeHlSVUtsYVJiNU1BazQyQ2JHcU42b0ZOUU1mcjV6d2pKdUJZRnF1eU84MmxXWkdVOTdFT29YcGJTTWI2RmNKRklTRVJFaE91dC1hVEcyYmVYV3haQk5leVRBbVhFcUYydkHSAacBQVVfeXFMTmhNbVN5TGxweXRRWHZQNkpqR21SclRiT2UzUlFJNzlFVHJJRWVNbW1LcElLZldHYUJES3FuZGI3N0RpYXJaWk5pRlVDVGxHOFpiMXNSeXY0Z0toMmJmOEpOa2R1M0VEYzhBOURaNnUtY1RqaEFoWlhxWE5uY0c1WGFSU1lIYjlsLU1veUVOeW9kblhZTVZOWTdfalRVeURnRjNINHpEOTQ?oc=5",
+    "source": "Diario Libre",
+    "date": "2026-12-21"
+   },
+   {
+    "title": "¿Qué estudiar en República Dominicana ante los cambios del mercado laboral hacia 2032?",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTUU1cHZzdkUzaWgtel9mOFVTeDVtUWVfMUszRmxYNmcxZVFoR241LTdfNUtMN2tlbjR5c2hrQkZ1YjN4OUVWTy1CWmtGbDhjR244VTB6UUFkTjhEdkpkSzZ2MFhLU3IzU21FV1FHMV9rYWtzV3p3cHk0MDdpVWo0c2dyejhIRU5WM2QyTGZWbWhEbTc5VE5qT2t1bnk3M29oa2tCQjlXYm5NcEppbmtOYjNFZklfWTRTOXRqMNIBwgFBVV95cUxNTllOaXA5c2Q5Q3hhaldobkJkajN0bnByYkRxUlcwb2NxRDNxOWFVYnlOZVBaSDR0TkN3ME40Uk5EWUJ5RS05azlXaUdNZm53UHZYZUZJelhpME5EUktPV1VLNEhjbjJieDl5LUpPbzV1Z05va2lBYTh0MTRHaFVlY0R1YnJpT09NZElLRzNYTnI4VUVOUXZ2cG51b2g1WTVyRG9KenRWYm4zZklUZkdFV1M4NzdmbmtpRU1UZmlCLUdNQQ?oc=5",
+    "source": "Diario Libre",
+    "date": "2026-12-20"
+   },
+   {
+    "title": "Fundación Cruz Jiminián entrega 1,200 raciones alimenticias por Navidad con apoyo de la DASAC",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaHE2eFZhc1RLVjdaSDdNR3NLYVZsMjJrbWZCcFhtZUp3eGdBdHJyeklPS3pxaVZDWm9PZXM4NFl6LTNRZTFiM2dHR0VUanFBMDRaX1BsS3pZUGM2XzVsRllFTU9ueE1iMUgyRGRvUnBVR0tVSHZZeGhra0ttbmJNMGpUTHlYTTVEa2t4bkQ1Q2lxamNDTlNWaTUxU0F1U0MzbXNLX1RSakJWQkNjYUxhSU8yREw?oc=5",
+    "source": "El Dia.com.do",
+    "date": "2026-12-20"
+   },
+   {
+    "title": "Afirman empresas deben reforzar controles de ciberseguridad ante nuevos riesgos por IA",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeVJseDRYalVvclgySzkzVlN6OGg2RXlnNmE4bXhnT0hfd1ltd3h0eXFkaFNMYmxYaWJjQkRqd2lVZUF1c1p4ZS1TS3lyeVJpY0NodEM3WlZKbkVkMU5WZGxTRmVkQzc0Nnc0XzR5MmJZODQyc1JtMk16MmxwZDN4OWZFNFAwUkhPNGlBMEM2WmpWSlF1TkJQcnhTNjYzRkdXZGlPby10R3ZfSlh6ZWZTamY2c0FhMk0?oc=5",
+    "source": "El Nuevo Diario",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "Mujeres lideran más del 60 % de las mipymes en República Dominicana",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTmtrYm5uUFN3SjRoZFR3X2FMNjZiODk2WnVvczNfQzNuRVc4WmJhdzh2NkpCTDU5OEFtRDBJY2oyRF84NS1BOFlDNU1yWmY2dFZVeW5mYTVjaWdEQ2FKaVVPNjlGRkxMczFXSGlhRDhfVm81QkZJdDNDRGpnRzlyWkRCSjJOOWN2bEVjbkZxalE3UlJFcmNHcjhn?oc=5",
+    "source": "N Digital",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "Hábitat Dominicana beneficia a más de 15 mil personas en 2026",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORUtaTGZrTmJKZ3RJd2VrRFJybHFIVjJmSGtWT1poNFk4SFhxbzhJUjNWRHpmMjZIY0tqMkJsQWNYcFh3ZFpwSVpqNkRQNlJaaENxa1J3bzUzcVVvdlB4TkR5UDNGNDJLUUs2Sy1IaGg2djhJYmR1WVh1bWdIb2hHSkw2blJ4dm9NaUdYMtIBlAFBVV95cUxOQjRWbGVlbzZyLVVLWEdRV2JtVWxpUk9uMkJ6eGRWRk9wZ3V2UC1qTktuWXJIcEhTQzNvTU1YMzVDNkVscEVieWVzWTBzR2toSzhYN19heW1JNE9RZHY2VHp2NEx1WXBSUGphS3lWTHJJZkVhTXkzT29BQjhwa1RIMHZnNzVyYlBLOE5pdGpnRndzYVlW?oc=5",
+    "source": "CDN",
+    "date": "2026-12-18"
+   }
+  ],
+  "avisos": []
+ },
+ "unconfirmed": [
+  {
+   "title": "CVE-2026-121278 · Adobe Experience Manager is affected by an Improper Limitation of a Pa",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121278"
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-140227 · Photoshop Desktop is affected by an out-of-bounds write vulnerability ",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140227"
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-140228 · Photoshop Desktop is affected by a Stack-based Buffer Overflow vulnera",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140228"
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-119015 · Adobe Experience Manager Forms is affected by an Improper Control of G",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119015"
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-119016 · Adobe Experience Manager Forms is affected by a Deserialization of Unt",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119016"
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-132867 · Adobe Experience Manager Forms is affected by an Improper Limitation o",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132867"
+    }
+   ]
+  },
+  {
+   "title": "CVE-2026-71358 · Adobe Experience Manager Forms is affected by a Server-Side Request Fo",
+   "reason": "Solo aparece en NVD; todavía no hay aviso del fabricante ni otra fuente oficial que lo confirme.",
+   "sources": [
+    {
+     "name": "NVD (NIST)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-71358"
+    }
+   ]
+  }
+ ],
+ "sources_checked": [
+  {
+   "name": "CISA Known Exploited Vulnerabilities",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "name": "NVD — National Vulnerability Database (NIST)",
+   "url": "https://nvd.nist.gov/"
+  },
+  {
+   "name": "Avisos oficiales de cada fabricante (enlazados en cada vulnerabilidad)",
+   "url": "https://nvd.nist.gov/general/nvd-dashboard"
+  },
+  {
+   "name": "CNCS / CSIRT-RD — alertas de República Dominicana",
+   "url": "https://cncs.gob.do/category/alertas/"
+  },
+  {
+   "name": "Prensa dominicana reconocida (vía Google Noticias)",
+   "url": "https://news.google.com/"
+  }
+ ],
+ "stats": {
+  "nvd_revisados": 1454,
+  "confirmadas": 73,
+  "mostradas": 24
+ },
+ "generated_at": "2026-12-23T11:33:01.749Z"
+}
