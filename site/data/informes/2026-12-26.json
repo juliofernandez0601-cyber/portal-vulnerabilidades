@@ -1,0 +1,258 @@
+{
+ "date": "2026-12-26",
+ "summary": "Hoy no se publicó ninguna vulnerabilidad crítica o alta confirmada para tus tecnologías.",
+ "urgent": [],
+ "sections": [
+  {
+   "tech": "Windows",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "Linux",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "WordPress",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  },
+  {
+   "tech": "Otros",
+   "items": [],
+   "empty_note": "No se publicó hoy ninguna vulnerabilidad crítica o alta confirmada para esta tecnología."
+  }
+ ],
+ "rd": {
+  "alertas": [
+   {
+    "title": "Explotación de Vulnerabilidad Crítica en React Server Components",
+    "date": "2025-12-23",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-critica-en-react-server-components/",
+    "summary": "Sistemas Afectados React Server Components: Versiones 19.0.0, 19.1.0, 19.1.1 y 19.2.0 paquetes (react-server-dom-webpack,react-server-dom-parcel,react-server-dom-turbopack) Next.js: Versiones 14.3.0-canary.77, 15.x y 16.x Descripción […]",
+    "cves": [
+     "CVE-2025-55182",
+     "CVE-2025-66478"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Explotacion de Vulnerabilidad de Dia Cero en FortiGate",
+    "date": "2025-01-17",
+    "url": "https://cncs.gob.do/explotacion-de-vulnerabilidad-de-dia-cero-en-fortigate/",
+    "summary": "Sistemas Afectados FortiOS: Versiones 7.0.0 a 7.0.6 y Versiones 7.2.0 a 7.2.1 FortiProxi: Versiones 7.0.0 a 7.0.6 o Versión 7.2.0 […]",
+    "cves": [
+     "CVE-2022-40684"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en productos de Cisco",
+    "date": "2024-01-26",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-productos-de-cisco/",
+    "summary": "Sistemas Afectados Unified Communications Manager (Unified CM) (CSCwd64245) Unified Communications Manager IM & Presence Service (Unified CM IM&P) (CSCwd64276) Unified […]",
+    "cves": [
+     "CVE-2024-20253"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos NetScaler",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-netscaler/",
+    "summary": "Sistemas Afectados NetScaler ADC y NetScaler Gateway 14.1 anteriores a 14.1-12.35 NetScaler ADC y NetScaler Gateway 13.1 anteriores a 13.1-51.15 […]",
+    "cves": [
+     "CVE-2023-6549",
+     "CVE-2023-6548"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica en Microsoft SharePoint",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-en-microsoft-sharepoint/",
+    "summary": "Sistemas Afectados Microsoft SharePoint Server 2019 Descripción Recientemente el equipo de soporte Microsoft ha hecho público la identificación de una […]",
+    "cves": [
+     "CVE-2023-29357"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Múltiples vulnerabilidades en productos Ivanti",
+    "date": "2024-01-25",
+    "url": "https://cncs.gob.do/multiples-vulnerabilidades-en-productos-ivanti/",
+    "summary": "Sistemas Afectados Ivanti ICS 9.x, 22.x e Ivanti Policy Secure Ivanti Connect Secure (9.x, 22.x) e Ivanti Policy Secure Descripción […]",
+    "cves": [
+     "CVE-2023-46805",
+     "CVE-2024-21887"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para enero 2024",
+    "date": "2024-01-17",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Unified Extensible Firmware Interface Windows Themes Windows Online Certificate Status Protocol (OCSP) SnapIn Windows TCP/IP Windows Collaborative Translation Framework […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad alta en Synology Router Manager",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/vulnerabilidad-alta-en-synology-router-manager/",
+    "summary": "Sistemas Afectados Synology Router Manager (SRM) versión 1.3 Synology Router Manager (SRM) versión 1.2 Descripción Recientemente el equipo de soporte […]",
+    "cves": [
+     "CVE-2023-0142"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad en Android para enero 2024",
+    "date": "2024-01-09",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-en-android-para-enero-2024/",
+    "summary": "SISTEMAS AFECTADOS Android Open Source Project (AOSP) en sus versiones 11, 12, 12L, 13 y 14 Componentes de Google Play, Arm, […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE Cero-Click en Microsoft Windows",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-cero-click-en-microsoft-windows/",
+    "summary": "Sistemas Afectados Microsoft Windows 10.1507 excepto 10.0.10240.20345 Microsoft Windows 10.1607 excepto 10.0.14393.6529 Microsoft Windows 10.1809 excepto 10.0.17763.5206 Microsoft Windows 10.21h2 […]",
+    "cves": [
+     "CVE-2023-35628"
+    ],
+    "nueva": false
+   },
+   {
+    "title": "Actualizaciones de seguridad de Microsoft para diciembre 2023",
+    "date": "2023-12-27",
+    "url": "https://cncs.gob.do/actualizaciones-de-seguridad-de-microsoft-para-diciembre-2023/",
+    "summary": "SISTEMAS AFECTADOS Azure Connected Machine Agent Azure Machine Learning Microsoft Bluetooth Driver Microsoft Dynamics Microsoft Edge (Chromium-based) Microsoft Office Outlook Microsoft […]",
+    "cves": [],
+    "nueva": false
+   },
+   {
+    "title": "Vulnerabilidad crítica de RCE en WordPress",
+    "date": "2023-12-08",
+    "url": "https://cncs.gob.do/vulnerabilidad-critica-de-rce-en-wordpress/",
+    "summary": "Sistemas Afectados Versiones de WordPress 6.4.0 a 6.4.1 Descripción El equipo de WordPress Wordfence lanzó la versión 6.4.2 para su […]",
+    "cves": [],
+    "nueva": false
+   }
+  ],
+  "noticias": [
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en el sector industrial mediante charla virtual coordinada con el MICM",
+    "date": "2026-12-21",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-el-sector-industrial-mediante-charla-virtual-coordinada-con-el-micm/",
+    "summary": "Santo Domingo, R.D. El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la charla […]"
+   },
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en la UNPHU ante los desafíos de la inteligencia artificial",
+    "date": "2026-12-11",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-la-unphu-ante-los-desafios-de-la-inteligencia-artificial/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   },
+   {
+    "title": "CNCS fortalece la cultura de ciberseguridad en el Acuario Nacional con charla sobre gobernanza y corresponsabilidad digital",
+    "date": "2026-12-03",
+    "url": "https://cncs.gob.do/cncs-fortalece-la-cultura-de-ciberseguridad-en-el-acuario-nacional-con-charla-sobre-gobernanza-y-corresponsabilidad-digital/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió la […]"
+   },
+   {
+    "title": "La ciberseguridad es tarea de todos: CNCS promueve la corresponsabilidad digital entre colaboradores de INDOTEL",
+    "date": "2026-12-02",
+    "url": "https://cncs.gob.do/la-ciberseguridad-es-tarea-de-todos-cncs-promueve-la-corresponsabilidad-digital-entre-colaboradores-de-indotel/",
+    "summary": "Santo Domingo, R.D. – El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), impartió de […]"
+   },
+   {
+    "title": "Estudiantes del Colegio Sagrado Paraíso fortalecen sus conocimientos sobre huella digital y prevención del acoso",
+    "date": "2026-11-28",
+    "url": "https://cncs.gob.do/estudiantes-del-colegio-sagrado-paraiso-fortalecen-sus-conocimientos-sobre-huella-digital-y-prevencion-del-acoso/",
+    "summary": "Santo Domingo, R.D. — El Centro Nacional de Ciberseguridad (CNCS), parte de la Dirección Nacional de Inteligencia (DNI), en conjunto […]"
+   },
+   {
+    "title": "El CNCS presente en el Congreso Internacional de Educación APRENDO 2026",
+    "date": "2026-11-20",
+    "url": "https://cncs.gob.do/el-cncs-presente-en-el-congreso-internacional-de-educacion-aprendo-2026/",
+    "summary": "Desde el Centro Nacional de Ciberseguridad (CNCS), dependencia de la Dirección Nacional de Inteligencia (DNI), participamos en el Congreso Internacional […]"
+   }
+  ],
+  "prensa": [
+   {
+    "title": "Iberia e Ikea se suman a la oleada de ciberataques contra empresas en España",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNeTl3RWF1dGt1NmxfZV93OHFyLWp5NUF2SGJJSVBLcWhycWRnMGR1N2lwcGZ2ODZNZTI5UGZlX3JZVjFzc3ktcjNBYTc3RWxfbWdPY1AzeGE1dnMwMzhFYmRFOUFjN09SYlNXbGZvYUVVNGxybXBDc1BGS19uUVJpcks3YVVpVEd2UVUzdkliUXphOGJ6VUxXOGhMZlJ3RW56a1U2RG11OFpORDQxUmtSb0paaDVrbmJpZ0RFLVhYUTl5RUnSAcMBQVVfeXFMTXk5d0VhdXRrdTZsX2Vfdzhxci1qeTVBdkhiSUlQS3FocnFkZzBkdTdpcHBmdjg2TWUyOVBmZV9yWVYxc3N5LXIzQWE3N0VsX21nT2NQM3hhNXZzMDM4RWJkRTlBYzdPUmJTV2xmb2FFVTRscm1wQ3NQRktfblFSaXJLN2FVaVRHdlFVM3ZJYlF6YThielVMVzhoTGZSd0VuemtVNkRtdThaTkQ0MVJrUm9KWmg1a25iaWdERS1YWFE5eUVJ?oc=5",
+    "source": "Acento",
+    "date": "2026-12-26"
+   },
+   {
+    "title": "Ikea informa de un ciberataque que ha expuesto los datos de algunos de sus clientes",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOYTJ3ZjYzSXRpUndObi1xck1IbHUwZzhMSzJ6anFueWh5clc5alNxUGVOQ3RQeEhoak5CSngwcXh4TTRXWVVab3VaZGJrdk5oSlI0NXUxSGVNNUlfS2hUclFPQmJCSjZtWjdzOTRjSTIxSThIREVtLV9YaXBLRndSOGxRcHZqWGlON2QtRTFBUnVqTUVJVGZGWTdKZU1OUEcteWt3WHpwSldRMGh1c1VzTGJrS3ZKcHE4YkxraDNKTdIBxwFBVV95cUxNWG5TS1cwbWZaamw4ZHBIZE5wRktCU3JyUE0yZy16NHkyZFd3aWQ4SGxQbllnWHVlSGFRTFo2Z3cwZlBaUnhVVjRRcWg5cE81ZU1HeURITDVEVnIxQ1VpWW96ZGdwZDZkT3lSSHBtT3lES3R1alNLd1pvZVpwZWZEVHZuVWc3SzEtZW9LR3Y3V0F4eGl5MEFncnVCbENKaEgwMWZuWWRKWGVxMVBERE1wT3dWS2V2VnljV1R1d2l2YVp3NEJSTkww?oc=5",
+    "source": "Noticias SIN",
+    "date": "2026-12-25"
+   },
+   {
+    "title": "¿Se les paga menos a los trabajadores haitianos?",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1MOHdOVmpLYlJJZDZDSzFKNjNoYnR4bXhmV2FaUFhLZHMxay1MNzVLMFpVeGc0MXJ6RG01RllzRWJpeWJ3VkxLdzd1Y1M3ZEdvTG13dFFsRU5JaUROeXRsRllVeDVoZEM4WnZoZmhWZWhkZjBrazlj?oc=5",
+    "source": "El Dia.com.do",
+    "date": "2026-12-22"
+   },
+   {
+    "title": "Empresas prevén aumentar inversión en ciberseguridad ante riesgos de la IA",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYk1xdm1QNlFmV0d4ZkEyVWdKSWpUZXpVXzEwMXJib1EzYlF6QVlJaF9Lekl6ZGhOalBGdDhFeEo0SVM2ZnVaUTViSk1aVVMyMkVrOENVVGxqZXhuYzVuY25FMk0yRUVEWk5TMGdxUE5vWm1PWklmSTFscEhqRlBQLWVzMXpqN19yQ2F2c25OeGxqOVJpUk9laXZSME45d2JrNUdSVURTaXBwZw?oc=5",
+    "source": "Periódico elDinero",
+    "date": "2026-12-21"
+   },
+   {
+    "title": "Supérate abre nuevas oficinas en Villa Bisonó y Puñal, Santiago",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWHJYSkdXWDhIS2ctNmpfSFpLLS03eTlQMmMwTHctdlhYYi1BcjBqOUJocmoyQm1wTnloMWJzS3d0VEQtZmpLRHFlMHB1aU5TRWZrejJJOWhMcFJUS25ON0VHQ3lfVVlxZEJYdnRwU1FURHRQN2UtMGpGbTI0bUttV0hfR0haV1lyZDBIVjYxWEZKd2xQd2hyYkVpQzhCZVFZOFZrWA?oc=5",
+    "source": "Presidencia de la República Dominicana",
+    "date": "2026-12-21"
+   },
+   {
+    "title": "¿Qué estudiar en República Dominicana ante los cambios del mercado laboral hacia 2032?",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTUU1cHZzdkUzaWgtel9mOFVTeDVtUWVfMUszRmxYNmcxZVFoR241LTdfNUtMN2tlbjR5c2hrQkZ1YjN4OUVWTy1CWmtGbDhjR244VTB6UUFkTjhEdkpkSzZ2MFhLU3IzU21FV1FHMV9rYWtzV3p3cHk0MDdpVWo0c2dyejhIRU5WM2QyTGZWbWhEbTc5VE5qT2t1bnk3M29oa2tCQjlXYm5NcEppbmtOYjNFZklfWTRTOXRqMNIBwgFBVV95cUxNTllOaXA5c2Q5Q3hhaldobkJkajN0bnByYkRxUlcwb2NxRDNxOWFVYnlOZVBaSDR0TkN3ME40Uk5EWUJ5RS05azlXaUdNZm53UHZYZUZJelhpME5EUktPV1VLNEhjbjJieDl5LUpPbzV1Z05va2lBYTh0MTRHaFVlY0R1YnJpT09NZElLRzNYTnI4VUVOUXZ2cG51b2g1WTVyRG9KenRWYm4zZklUZkdFV1M4NzdmbmtpRU1UZmlCLUdNQQ?oc=5",
+    "source": "Diario Libre",
+    "date": "2026-12-20"
+   },
+   {
+    "title": "Fundación Cruz Jiminián entrega 1,200 raciones alimenticias por Navidad con apoyo de la DASAC",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaHE2eFZhc1RLVjdaSDdNR3NLYVZsMjJrbWZCcFhtZUp3eGdBdHJyeklPS3pxaVZDWm9PZXM4NFl6LTNRZTFiM2dHR0VUanFBMDRaX1BsS3pZUGM2XzVsRllFTU9ueE1iMUgyRGRvUnBVR0tVSHZZeGhra0ttbmJNMGpUTHlYTTVEa2t4bkQ1Q2lxamNDTlNWaTUxU0F1U0MzbXNLX1RSakJWQkNjYUxhSU8yREw?oc=5",
+    "source": "El Dia.com.do",
+    "date": "2026-12-20"
+   }
+  ],
+  "avisos": []
+ },
+ "unconfirmed": [],
+ "sources_checked": [
+  {
+   "name": "CISA Known Exploited Vulnerabilities",
+   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+  },
+  {
+   "name": "NVD — National Vulnerability Database (NIST)",
+   "url": "https://nvd.nist.gov/"
+  },
+  {
+   "name": "Avisos oficiales de cada fabricante (enlazados en cada vulnerabilidad)",
+   "url": "https://nvd.nist.gov/general/nvd-dashboard"
+  },
+  {
+   "name": "CNCS / CSIRT-RD — alertas de República Dominicana",
+   "url": "https://cncs.gob.do/category/alertas/"
+  },
+  {
+   "name": "Prensa dominicana reconocida (vía Google Noticias)",
+   "url": "https://news.google.com/"
+  }
+ ],
+ "stats": {
+  "nvd_revisados": 194,
+  "confirmadas": 0,
+  "mostradas": 0
+ },
+ "generated_at": "2026-12-26T11:22:41.376Z"
+}
